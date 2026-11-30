@@ -5,18 +5,17 @@ import {
   effectiveProviderId,
   forgetDetection,
   listModels,
-  pickAdapter,
   PROVIDER_LABELS,
   PROVIDER_ORDER,
   sniffProvider,
 } from "./providers/index.js";
-import { DEFAULT_SYSTEM_PROMPT, SEARCH_ASK_HINT, SUMMARY_TOOLS_PROMPT, TOOLS_PROMPT } from "./src/prompt.js";
+import { DEFAULT_SYSTEM_PROMPT, SEARCH_NUDGE, withToolGuidance } from "./src/prompt.js";
 import { parseSettings, settingsSchema, FOLLOWUP_MIN_TOKENS } from "./src/settings.js";
 import { buildSources, buildUserPrompt, buildPanelHtml, summaryCacheKey } from "./src/panel.js";
 import { runStream } from "./src/pipeline.js";
 import { cleanChatMessages } from "./src/messages.js";
 import { asksToSearch } from "./src/intent.js";
-import { forgetMcp, mcpEnabled } from "./src/mcp.js";
+import { forgetMcp } from "./src/mcp.js";
 
 const AI_SUMMARY_ID = "ai-summary-slot";
 const MODEL_FIELD_KEY = "model";
@@ -48,24 +47,14 @@ const resolveCache = (ctx) => {
   return null;
 };
 
-const toolsAvailable = () =>
-  mcpEnabled(_settings.mcp) && Boolean(pickAdapter(_settings.provider, _settings.openAICompatProvider).supportsTools);
-
-const withToolsPrompt = (system) => (toolsAvailable() ? `${system}\n\n${TOOLS_PROMPT}` : system);
-
-const buildSummaryMsgs = (query, sources, tools) => {
-  const base = _settings.systemPrompt || DEFAULT_SYSTEM_PROMPT;
-  return [
-    { role: "system", content: tools ? `${base}\n\n${SUMMARY_TOOLS_PROMPT}` : base },
-    { role: "user", content: buildUserPrompt(query, sources, tools) },
-  ];
-};
+const summaryMessages = (query, results) => [
+  { role: ChatRole.System, content: _settings.systemPrompt || DEFAULT_SYSTEM_PROMPT },
+  { role: ChatRole.User, content: buildUserPrompt(query, buildSources(results)) },
+];
 
 const withChatTools = (messages) => {
-  if (!toolsAvailable() || messages[0]?.role !== ChatRole.System) return messages;
   const lastAsk = messages.findLast((m) => m.role === ChatRole.User)?.content;
-  const hint = asksToSearch(lastAsk) ? [{ role: ChatRole.System, content: SEARCH_ASK_HINT }] : [];
-  return [{ ...messages[0], content: withToolsPrompt(messages[0].content) }, ...messages.slice(1), ...hint];
+  return withToolGuidance(messages, asksToSearch(lastAsk) ? SEARCH_NUDGE : "");
 };
 
 const providerOptions = () =>
@@ -202,18 +191,15 @@ export const routes = [
       if (!_settings.model) return jsonError("AI summary not configured", 400);
       if (_settings.questionMarkOnly && !query.endsWith("?")) return jsonError("Question-only mode", 403);
       const language = pickLanguage(body.language);
-      const sources = buildSources(results);
-      const tools = toolsAvailable();
-      return runStream(
-        buildSummaryMsgs(query, sources, tools),
-        _settings.maxTokens,
-        `${summaryCacheKey(query, results)}${language ? `|${language}` : ""}${tools ? "|evidence-v2-tools" : "|evidence-v2"}`,
-        _settings,
-        _summaryCache,
-        query,
+      return runStream({
+        messages: summaryMessages(query, results),
+        maxTokens: _settings.maxTokens,
+        cacheKey: `${summaryCacheKey(query, results)}${language ? `|${language}` : ""}`,
+        settings: _settings,
+        cache: _summaryCache,
+        sessionSeed: query,
         language,
-        sources,
-      );
+      });
     },
   },
   {
@@ -231,17 +217,16 @@ export const routes = [
         return jsonError("Missing messages", 400);
       }
       if (!_settings.model) return jsonError("AI summary not configured", 400);
-      const sources = Array.isArray(body.sources) ? body.sources.slice(-MAX_CHAT_SOURCES) : [];
-      return runStream(
-        withChatTools(messages),
-        Math.max(_settings.maxTokens, FOLLOWUP_MIN_TOKENS),
-        null,
-        _settings,
-        _summaryCache,
-        String(messages[0]?.content ?? ""),
-        pickLanguage(body.language),
-        sources,
-      );
+      return runStream({
+        messages,
+        withTools: withChatTools,
+        maxTokens: Math.max(_settings.maxTokens, FOLLOWUP_MIN_TOKENS),
+        settings: _settings,
+        cache: _summaryCache,
+        sessionSeed: String(messages[0]?.content ?? ""),
+        language: pickLanguage(body.language),
+        sources: Array.isArray(body.sources) ? body.sources.slice(-MAX_CHAT_SOURCES) : [],
+      });
     },
   },
 ];

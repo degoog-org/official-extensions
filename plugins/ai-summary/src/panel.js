@@ -1,17 +1,9 @@
 import { createHash } from "node:crypto";
-import { SUMMARY_EVIDENCE_HINT } from "./prompt.js";
+import { hostOf } from "./sources.js";
 
 export const MAX_SOURCES = 6;
 
 const STACK_LIMIT = 3;
-
-const hostname = (url) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-};
 
 const escapeHtml = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -22,18 +14,15 @@ export const buildSources = (results, signFaviconUrl) =>
     title: r.title || "",
     url: r.url,
     snippet: r.snippet || "",
-    host: hostname(r.url),
+    host: hostOf(r.url),
     favicon: signFaviconUrl ? signFaviconUrl(r.url) : "",
   }));
 
-export const buildUserPrompt = (query, sources, tools = false) => {
-  const block = sources.map((s) => {
-    const heading = `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}`;
-    const url = tools && /^https?:\/\//i.test(s.url || "") ? `\nURL: ${s.url}` : "";
-    return `${heading}${url}\n${s.snippet}`;
-  }).join("\n\n");
-  const hint = tools ? `\n\n${SUMMARY_EVIDENCE_HINT}` : "";
-  return `Query: ${query.trim()}\n\nSearch results:\n${block}${hint}`;
+export const buildUserPrompt = (query, sources) => {
+  const block = sources
+    .map((s) => `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}\n${s.snippet}`)
+    .join("\n\n");
+  return `Query: ${query.trim()}\n\nSearch results:\n${block}`;
 };
 
 export const summaryCacheKey = (query, results) => {
@@ -75,21 +64,31 @@ const titleHtml = (t) =>
   `<span>${escapeHtml(t("ai-summary-slot.badge"))}</span>` +
   "</div>";
 
+const toggleHtml = (t, sources, hidden = false) =>
+  `<button class="glance-ai-sources-toggle" type="button" aria-expanded="false"${hidden ? " hidden" : ""}>` +
+  `<span class="glance-ai-stack">${stackHtml(sources)}</span>` +
+  `<span class="glance-ai-sources-label">${escapeHtml(countLabel(t, sources.length))}</span>` +
+  "</button>";
+
+const railHtml = (sources, newTab, cls = "glance-ai-rail") =>
+  `<div class="${cls}" hidden>${sources.map((s) => railCard(s, newTab)).join("")}</div>`;
+
+const turnTemplateHtml = (t) =>
+  '<template class="glance-ai-turn-template">' +
+  '<div class="glance-ai-turn">' +
+  '<div class="glance-ai-turn-head" hidden>' +
+  '<span class="glance-ai-activity"></span>' +
+  toggleHtml(t, [], true) +
+  "</div>" +
+  railHtml([], false, "glance-ai-rail glance-ai-rail--turn") +
+  '<div class="glance-ai-reply"></div>' +
+  "</div>" +
+  "</template>";
+
 export const sourcesHtml = (t, sources, newTab = false) => {
   const title = titleHtml(t);
   if (!sources.length) return `<div class="glance-ai-head">${title}</div>`;
-  return (
-    '<div class="glance-ai-head">' +
-    title +
-    '<button class="glance-ai-sources-toggle" type="button" aria-expanded="false">' +
-    `<span class="glance-ai-stack">${stackHtml(sources)}</span>` +
-    `<span class="glance-ai-sources-label">${escapeHtml(countLabel(t, sources.length))}</span>` +
-    "</button>" +
-    "</div>" +
-    '<div class="glance-ai-rail" hidden>' +
-    sources.map((s) => railCard(s, newTab)).join("") +
-    "</div>"
-  );
+  return `<div class="glance-ai-head">${title}${toggleHtml(t, sources)}</div>${railHtml(sources, newTab)}`;
 };
 
 export const buildPanelHtml = (t, query, sources, hideOnError, enableInputStyling, openLinksInNewTab) => {
@@ -120,9 +119,9 @@ export const buildPanelHtml = (t, query, sources, hideOnError, enableInputStylin
     "</div>" +
     '<div class="glance-ai-chat" hidden>' +
     '<div class="glance-ai-messages"></div>' +
+    turnTemplateHtml(t) +
     `<div class="${inputWrapClass}">` +
     '<textarea class="glance-ai-input degoog-input degoog-input--chat" placeholder="{{ t:ai-summary-slot.follow-up-placeholder }}" rows="1"></textarea>' +
-    "</div>" +
     "</div>" +
     "</div>" +
     '<button class="glance-ai-collapse" type="button" hidden>{{ t:ai-summary-slot.show-less }}</button>' +

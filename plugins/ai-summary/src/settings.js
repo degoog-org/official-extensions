@@ -200,7 +200,7 @@ export const settingsSchema = [
     advanced: true,
     placeholder: "http://degoog-mcp:4443/mcp",
     description:
-      "Optional. A [degoog MCP](https://github.com/degoog-org/mcp) endpoint. When set, OpenAI-style providers can run more searches and read result pages before and during follow-ups. Blank keeps the summary to the results on the page.",
+      "Optional. A [degoog MCP](https://github.com/degoog-org/mcp) endpoint. When set, follow-up replies can run more searches and read result pages, with every provider except Perplexity. The summary always works from the results on the page. The model needs tool calling.",
   },
   {
     key: "mcpAuthToken",

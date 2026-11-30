@@ -1,5 +1,5 @@
-import { ChunkKind, pickAdapter, sessionTag } from "../providers/index.js";
-import { mcpEnabled } from "./mcp.js";
+import { adapterSupportsTools, ChunkKind, pickAdapter, sessionTag } from "../providers/index.js";
+import { listTools, mcpEnabled } from "./mcp.js";
 import { newSourceBook, runToolLoop } from "./tools.js";
 
 const LOG_NS = "ai-summary:pipeline";
@@ -25,8 +25,6 @@ const pump = async (iter, controller) => {
   let errored = false;
   let finishReason;
   let text = "";
-  const found = [];
-  const tools = [];
   for await (const ch of iter) {
     if (ch.kind === ChunkKind.Discard) {
       text = "";
@@ -39,10 +37,8 @@ const pump = async (iter, controller) => {
     } else if (ch.kind === ChunkKind.ToolStatus) {
       writeSse(controller, "tool", ch.status);
     } else if (ch.kind === ChunkKind.ToolResult) {
-      tools.push(ch.result);
       writeSse(controller, "tool_result", ch.result);
     } else if (ch.kind === ChunkKind.Sources) {
-      found.push(...ch.sources);
       writeSse(controller, "sources", { sources: ch.sources });
     } else if (ch.kind === ChunkKind.Error) {
       errored = true;
@@ -51,39 +47,31 @@ const pump = async (iter, controller) => {
       finishReason = ch.finishReason;
     }
   }
-  return { finishReason, errored, text, found, tools };
+  return { finishReason, errored, text };
 };
 
-const CACHE_WITH_SOURCES = "ai-summary:v2:";
-
-const _toCache = (text, found, tools) =>
-  found.length || tools.length ? CACHE_WITH_SOURCES + JSON.stringify({ text, found, tools }) : text;
-
-const _list = (v) => (Array.isArray(v) ? v : []);
-
-const _fromCache = (cached) => {
-  if (typeof cached !== "string" || !cached.startsWith(CACHE_WITH_SOURCES)) return { text: cached, found: [], tools: [] };
+const _toolsFor = async (settings, signal) => {
+  if (!adapterSupportsTools(settings.provider, settings.openAICompatProvider) || !mcpEnabled(settings.mcp)) return [];
   try {
-    const parsed = JSON.parse(cached.slice(CACHE_WITH_SOURCES.length));
-    return { text: String(parsed.text ?? ""), found: _list(parsed.found), tools: _list(parsed.tools) };
+    return await listTools(settings.mcp, signal);
   } catch (err) {
-    console.warn(LOG_NS, "unreadable cached summary", err);
-    return { text: "", found: [], tools: [] };
+    console.warn(LOG_NS, "MCP tools unavailable, answering without them", err?.message ?? err);
+    return [];
   }
 };
 
-export const runStream = (
+export const runStream = ({
   messages,
+  withTools = null,
   maxTokens,
-  cacheKey,
+  cacheKey = null,
   settings,
   cache,
   sessionSeed = "",
   language = "",
   sources = [],
-) => {
+}) => {
   const adapter = pickAdapter(settings.provider, settings.openAICompatProvider);
-  const toolsOn = Boolean(adapter.supportsTools) && mcpEnabled(settings.mcp);
   const abort = new AbortController();
   const timeout = setTimeout(() => abort.abort(), settings.timeoutMs);
   let cancelled = false;
@@ -99,16 +87,13 @@ export const runStream = (
         if (cacheKey && cache) {
           const cached = await cache.get(cacheKey);
           if (cached) {
-            const hit = _fromCache(cached);
-            if (hit.text) {
-              if (hit.found.length) writeSse(controller, "sources", { sources: hit.found });
-              for (const result of hit.tools) writeSse(controller, "tool_result", result);
-              writeSse(controller, "delta", { text: hit.text });
-              writeSse(controller, "done", { finishReason: "cache", tools: toolsOn });
-              return;
-            }
+            writeSse(controller, "delta", { text: cached });
+            writeSse(controller, "done", { finishReason: "cache" });
+            return;
           }
         }
+        const tools = withTools ? await _toolsFor(settings, abort.signal) : [];
+        const toolsOn = tools.length > 0;
         if (settings.disableThinking) {
           watchdog = setTimeout(() => {
             console.warn(LOG_NS, "no text within window, aborting");
@@ -134,8 +119,10 @@ export const runStream = (
         };
         const iter = toolsOn
           ? runToolLoop({
-              streamRound: (history, tools, toolChoice) => adapter.stream(config, history, { ...opts, tools, toolChoice }),
-              messages,
+              streamRound: (history, offered, toolChoice) =>
+                adapter.stream(config, history, { ...opts, tools: offered, toolChoice }),
+              messages: withTools(messages),
+              tools,
               mcp: settings.mcp,
               book: newSourceBook(sources),
               signal: abort.signal,
@@ -158,7 +145,7 @@ export const runStream = (
         }
         if (cacheKey && cache) {
           try {
-            await cache.set(cacheKey, _toCache(out.text, out.found, out.tools));
+            await cache.set(cacheKey, out.text);
           } catch (err) {
             console.warn(LOG_NS, "cache set failed", err);
           }

@@ -1,7 +1,7 @@
 import { resolveProviderBaseUrl } from "./base-url.js";
 import { withExtras } from "./headers.js";
 import { readSse } from "./sse.js";
-import { ChunkKind, TokenParam } from "./types.js";
+import { ChatRole, ChunkKind, TokenParam } from "./types.js";
 
 const THINK_OPEN = "<think>";
 const THINK_CLOSE = "</think>";
@@ -75,8 +75,25 @@ const _collectToolCall = (calls, delta) => {
 
 const _finishedCalls = (calls) =>
   calls
-    .filter((c) => c?.name)
-    .map((c, i) => ({ id: c.id || `call_${i}`, name: c.name, arguments: c.arguments || "{}" }));
+    .filter((c) => c?.name.trim())
+    .map((c, i) => ({ id: c.id || `call_${i}`, name: c.name.trim(), arguments: c.arguments || "{}" }));
+
+const _toOpenAIMessage = (m) => {
+  if (m.toolCalls?.length) {
+    return {
+      role: ChatRole.Assistant,
+      content: m.content || null,
+      tool_calls: m.toolCalls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.arguments } })),
+    };
+  }
+  if (m.role === ChatRole.Tool) return { role: ChatRole.Tool, tool_call_id: m.toolCallId, content: m.content };
+  return m;
+};
+
+const _toolFields = (opts) =>
+  opts.tools?.length
+    ? { tools: opts.tools.map((tool) => ({ type: "function", function: tool })), tool_choice: opts.toolChoice }
+    : {};
 
 export const basicOpenAIBody = (_config, messages, opts) => ({
   model: _config.model,
@@ -106,9 +123,9 @@ export const createOpenAIChatAdapter = ({
       method: "POST",
       headers: withExtras(stdHeaders, config),
       body: JSON.stringify({
-        ...buildBody(config, messages, opts),
+        ...buildBody(config, messages.map(_toOpenAIMessage), opts),
         ...(opts.disableThinking ? thinkingOff : {}),
-        ...(opts.tools?.length ? { tools: opts.tools, tool_choice: opts.toolChoice || "auto" } : {}),
+        ..._toolFields(opts),
       }),
       signal: opts.signal,
     });

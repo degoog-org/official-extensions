@@ -14,6 +14,8 @@
   const STRAY_CITE_RE = /(^|[^\w\]])[ \t]*\[(?:N|S\d+)\][ \t]*(?=(.?))/gm;
 
   const INNER_TAG_RE = /<\|inner_prefix\|>[\s\S]*?(?:<\|inner_suffix\|>\s*(?:\{[\s\S]*\}\s*$)?|$)|<\|[a-z_]+\|>/g;
+  const TOOL_MARKUP_RE = /<tool_call(?:\s[^>]*)?>[\s\S]*?(?:<\/tool_call>|$)/gi;
+  const WEB_URL_RE = /^https?:\/\//i;
 
   const dropStrayCites = (text) =>
     text.replace(STRAY_CITE_RE, (_, before, next) => {
@@ -90,14 +92,20 @@
     return t(`ai-summary-slot.${status.key}`, { detail: status.detail || "" });
   };
 
+  const asSource = (src) => {
+    const i = Number(src?.i);
+    if (!Number.isInteger(i) || typeof src.u !== "string" || !WEB_URL_RE.test(src.u)) return null;
+    return { i, u: src.u, t: String(src.t || ""), h: String(src.h || ""), s: String(src.s || ""), f: "" };
+  };
+
+  const listOf = (v) => (Array.isArray(v) ? v : []);
+
   const addSources = (incoming) => {
-    if (!Array.isArray(incoming)) return;
     const known = new Set(sources.map((s) => s.i));
-    for (const src of incoming) {
-      const i = Number(src?.i);
-      if (!Number.isInteger(i) || known.has(i) || typeof src.u !== "string" || !/^https?:\/\//i.test(src.u)) continue;
-      known.add(i);
-      sources.push({ i, u: src.u, t: String(src.t || ""), h: String(src.h || ""), s: String(src.s || ""), f: "" });
+    for (const src of listOf(incoming).map(asSource)) {
+      if (!src || known.has(src.i)) continue;
+      known.add(src.i);
+      sources.push(src);
     }
   };
 
@@ -145,7 +153,7 @@
     );
 
   const renderRich = (text) => {
-    const enriched = injectCites(injectMarks(dropStrayCites(text.replace(INNER_TAG_RE, ""))));
+    const enriched = injectCites(injectMarks(dropStrayCites(text.replace(INNER_TAG_RE, "").replace(TOOL_MARKUP_RE, ""))));
     const md = window.__degoogMd;
     if (md) return md.block(enriched);
     return escapeHtml(enriched).replace(/\n/g, "<br>");
@@ -371,7 +379,7 @@
     if (pages === 1) parts.push(t("ai-summary-slot.activity-read-one"));
     else if (pages > 1) parts.push(t("ai-summary-slot.activity-read-n", { n: pages }));
     else if (reads.length) parts.push(t("ai-summary-slot.activity-read-failed"));
-    if (!parts.length && state.done && state.toolsOn && state.showNone) parts.push(t("ai-summary-slot.activity-none"));
+    if (!parts.length && state.done && state.toolsOn) parts.push(t("ai-summary-slot.activity-none"));
     return parts.join(" · ");
   };
 
@@ -418,8 +426,8 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
 
-  const newTracker = ({ statusEl, head, toggle, rail, stackEl, labelEl, skip = new Set(), baseCount = 0, showNone = false }) => {
-    const state = { live: null, results: [], picked: new Map(), done: false, toolsOn: false, showNone };
+  const newTracker = ({ statusEl, head, toggle, rail, stackEl, labelEl }) => {
+    const state = { live: null, results: [], picked: new Map(), done: false, toolsOn: false };
     const render = () => {
       const text = activityText(state);
       statusEl.textContent = text;
@@ -428,10 +436,10 @@
       const entries = [...state.picked.values()];
       rail.querySelectorAll(".glance-ai-rail-card--tool").forEach((card) => card.remove());
       entries.forEach((entry) => rail.appendChild(toolCard(entry)));
-      if (labelEl) labelEl.textContent = sitesLabel(baseCount + entries.length);
-      if (stackEl && !baseCount) stackEl.replaceChildren(...entries.slice(0, 3).map((e) => stackBubble(e.src)));
-      if (toggle) toggle.hidden = !baseCount && !entries.length;
-      if (head) head.hidden = !text && !entries.length;
+      labelEl.textContent = sitesLabel(entries.length);
+      stackEl.replaceChildren(...entries.slice(0, 3).map((e) => stackBubble(e.src)));
+      toggle.hidden = !entries.length;
+      head.hidden = !text && !entries.length;
     };
     return {
       start: (status) => {
@@ -442,13 +450,12 @@
         if (!result || typeof result !== "object") return;
         state.live = null;
         state.results.push(result);
-        for (const src of Array.isArray(result.sources) ? result.sources : []) {
-          const i = Number(src?.i);
-          if (!Number.isInteger(i) || skip.has(i) || typeof src.u !== "string" || !/^https?:\/\//i.test(src.u)) continue;
-          const entry = state.picked.get(i) ?? { src: { ...src, i }, read: false, found: false, cited: false };
+        for (const src of listOf(result.sources).map(asSource)) {
+          if (!src) continue;
+          const entry = state.picked.get(src.i) ?? { src, read: false, found: false, cited: false };
           if (result.key === "tool-read") entry.read = true;
           if (result.key === "tool-search") entry.found = true;
-          state.picked.set(i, entry);
+          state.picked.set(src.i, entry);
         }
         render();
       },
@@ -463,44 +470,24 @@
     };
   };
 
-  const followUpTurn = () => {
-    const turn = el("div", "glance-ai-turn");
-    const head = el("div", "glance-ai-turn-head");
-    head.hidden = true;
-    const statusEl = el("span", "glance-ai-activity");
-    const toggle = el("button", "glance-ai-sources-toggle");
-    toggle.type = "button";
-    toggle.hidden = true;
-    toggle.setAttribute("aria-expanded", "false");
-    const stackEl = el("span", "glance-ai-stack");
-    const labelEl = el("span", "glance-ai-sources-label");
-    toggle.append(stackEl, labelEl);
-    head.append(statusEl, toggle);
-    const rail = el("div", "glance-ai-rail glance-ai-rail--turn");
-    rail.hidden = true;
+  const followUpTurn = (box) => {
+    const turn = box.querySelector(".glance-ai-turn-template")?.content.firstElementChild?.cloneNode(true);
+    if (!turn) {
+      const reply = el("div", "glance-ai-reply");
+      return { turn: reply, reply, tracker: null };
+    }
+    const toggle = turn.querySelector(".glance-ai-sources-toggle");
+    const rail = turn.querySelector(".glance-ai-rail");
     bindRail(toggle, rail);
-    const reply = el("div", "glance-ai-reply");
-    turn.append(head, rail, reply);
-    return { turn, reply, tracker: newTracker({ statusEl, head, toggle, rail, stackEl, labelEl, showNone: true }) };
-  };
-
-  const summaryTracker = (box) => {
-    const head = box.querySelector(".glance-ai-head");
-    const rail = box.querySelector(".glance-ai-rail");
-    const toggle = box.querySelector(".glance-ai-sources-toggle");
-    if (!head || !rail || !toggle) return null;
-    const statusEl = el("div", "glance-ai-activity glance-ai-activity--summary");
-    statusEl.hidden = true;
-    rail.after(statusEl);
-    const base = parseSrcs(box);
-    return newTracker({
-      statusEl,
+    const tracker = newTracker({
+      statusEl: turn.querySelector(".glance-ai-activity"),
+      head: turn.querySelector(".glance-ai-turn-head"),
       toggle,
       rail,
-      labelEl: box.querySelector(".glance-ai-sources-label"),
-      skip: new Set(base.map((s) => Number(s.i))),
-      baseCount: base.length,
+      stackEl: turn.querySelector(".glance-ai-stack"),
+      labelEl: turn.querySelector(".glance-ai-sources-label"),
     });
+    return { turn, reply: turn.querySelector(".glance-ai-reply"), tracker };
   };
 
   const MAX_SUMMARY_HEIGHT = 160;
@@ -579,9 +566,8 @@
       url: SUMMARY_URL,
       payload: { query, results, language: browserLanguage() },
       target,
-      tracker: summaryTracker(box),
       onFirstText: () => {
-        stopTyping ??= playFx("typing");
+        stopTyping = playFx("typing");
         target.dataset.state = "streaming";
         target.innerHTML = writingHtml();
       },
@@ -639,12 +625,12 @@
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        sendFollowUp(input, messagesEl);
+        sendFollowUp(box, input, messagesEl);
       }
     });
   };
 
-  const sendFollowUp = async (input, messagesEl) => {
+  const sendFollowUp = async (box, input, messagesEl) => {
     const text = input.value.trim();
     if (!text || followUpBusy) return;
     followUpBusy = true;
@@ -657,7 +643,7 @@
     input.value = "";
     autoResize(input);
 
-    const { turn, reply, tracker } = followUpTurn();
+    const { turn, reply, tracker } = followUpTurn(box);
     reply.dataset.state = "pending";
     reply.innerHTML = skeletonHtml();
     messagesEl.appendChild(turn);
@@ -794,12 +780,7 @@
   const initRail = (box) => {
     const toggle = box.querySelector(".glance-ai-sources-toggle");
     const rail = box.querySelector(".glance-ai-rail");
-    if (!toggle || !rail) return;
-    toggle.addEventListener("click", () => {
-      const open = rail.hidden;
-      rail.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    if (toggle && rail) bindRail(toggle, rail);
   };
 
   const bootBox = (box) => {

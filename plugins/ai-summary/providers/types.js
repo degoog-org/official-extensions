@@ -49,6 +49,11 @@ export const ChatRole = Object.freeze({
   Tool: "tool",
 });
 
+export const ToolChoice = Object.freeze({
+  Auto: "auto",
+  None: "none",
+});
+
 export const OPENAI_DEFAULT_BASE = "https://api.openai.com/v1";
 export const OPENROUTER_DEFAULT_BASE = "https://openrouter.ai/api/v1";
 export const OLLAMA_DEFAULT_BASE = "http://localhost:11434";
