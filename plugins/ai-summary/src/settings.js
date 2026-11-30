@@ -206,7 +206,6 @@ export const settingsSchema = [
     label: "Degoog MCP token",
     type: "password",
     secret: true,
-    advanced: true,
     visibleWhen: { key: "mcpUrl", notEquals: "" },
     placeholder: "Leave blank if the MCP has no token",
     description: "Sent as a bearer token to the MCP above, only from this server.",
