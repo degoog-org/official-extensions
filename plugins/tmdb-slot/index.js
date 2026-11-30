@@ -50,9 +50,11 @@ const _hasMediaIntent = (query, patterns) => {
 
 const TITLE_SEPARATORS = /[^\p{L}\p{N}\p{S}'#]+/u;
 
+const _normTitle = (s) => (s || "").toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'").trim();
+
 const _titleSimilarity = (query, title) => {
-  const q = query.toLowerCase().trim();
-  const t = (title || "").toLowerCase().trim();
+  const q = _normTitle(query);
+  const t = _normTitle(title);
   if (!t) return 0;
   if (t === q) return 1;
   const qWords = q.split(TITLE_SEPARATORS).filter(Boolean);
@@ -593,9 +595,11 @@ export const slot = {
           titles[i].some((title) => _isConfidentMatch(searchTerm, { ...r, title }, true)),
         );
       }
-      const exact = matches.filter((r) => _titlesOf(r).some((title) => _titleSimilarity(searchTerm, title) >= 1));
-      matches = (exact.length ? exact : matches)
-        .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+      const exact = new Set(
+        matches.filter((r) => _titlesOf(r).some((title) => _titleSimilarity(searchTerm, title) >= 1)),
+      );
+      matches = matches
+        .sort((a, b) => exact.has(b) - exact.has(a) || (b.popularity || 0) - (a.popularity || 0))
         .slice(0, MAX_TABS);
       if (matches.length === 0) return { title: "", html: "" };
 
