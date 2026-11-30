@@ -15,8 +15,8 @@
     {
       "path": "plugins/ai-summary",
       "name": "AI Summary",
-      "description": "Summarizes search results. Works with OpenAI-compatible APIs, OpenAI, OpenRouter, Ollama, llama.cpp, vLLM, LM Studio, Gemini, Anthropic, and Perplexity.",
-      "version": "1.9.0",
+      "description": "Summarizes search results. Works with OpenAI-compatible APIs, OpenAI, OpenRouter, Ollama, llama.cpp, vLLM, LM Studio, Gemini, Anthropic, and Perplexity. Optional degoog MCP lets OpenAI-style providers search and read pages.",
+      "version": "1.10.0",
       "type": "slot",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [

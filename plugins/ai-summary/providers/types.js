@@ -16,6 +16,11 @@ export const ChunkKind = Object.freeze({
   Thinking: "thinking",
   Done: "done",
   Error: "error",
+  ToolCalls: "tool_calls",
+  ToolStatus: "tool_status",
+  Sources: "sources",
+  ToolResult: "tool_result",
+  Discard: "discard",
 });
 
 export const TokenParam = Object.freeze({
@@ -41,6 +46,7 @@ export const ChatRole = Object.freeze({
   System: "system",
   User: "user",
   Assistant: "assistant",
+  Tool: "tool",
 });
 
 export const OPENAI_DEFAULT_BASE = "https://api.openai.com/v1";

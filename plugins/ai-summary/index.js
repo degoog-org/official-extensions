@@ -5,15 +5,18 @@ import {
   effectiveProviderId,
   forgetDetection,
   listModels,
+  pickAdapter,
   PROVIDER_LABELS,
   PROVIDER_ORDER,
   sniffProvider,
 } from "./providers/index.js";
-import { DEFAULT_SYSTEM_PROMPT } from "./src/prompt.js";
+import { DEFAULT_SYSTEM_PROMPT, SEARCH_ASK_HINT, SUMMARY_TOOLS_PROMPT, TOOLS_PROMPT } from "./src/prompt.js";
 import { parseSettings, settingsSchema, FOLLOWUP_MIN_TOKENS } from "./src/settings.js";
 import { buildSources, buildUserPrompt, buildPanelHtml, summaryCacheKey } from "./src/panel.js";
 import { runStream } from "./src/pipeline.js";
 import { cleanChatMessages } from "./src/messages.js";
+import { asksToSearch } from "./src/intent.js";
+import { forgetMcp, mcpEnabled } from "./src/mcp.js";
 
 const AI_SUMMARY_ID = "ai-summary-slot";
 const MODEL_FIELD_KEY = "model";
@@ -23,6 +26,7 @@ const SHORT_TTL_MS = 2 * 60 * 1000;
 const ROUTE_STREAM = "/stream";
 const ROUTE_CHAT = "/chat";
 const ROUTE_ANIMATIONS = "/animations.js";
+const MAX_CHAT_SOURCES = 60;
 
 let _settings = parseSettings({});
 let _summaryCache = null;
@@ -44,12 +48,24 @@ const resolveCache = (ctx) => {
   return null;
 };
 
-const buildSummaryMsgs = (query, results) => {
-  const sources = buildSources(results);
+const toolsAvailable = () =>
+  mcpEnabled(_settings.mcp) && Boolean(pickAdapter(_settings.provider, _settings.openAICompatProvider).supportsTools);
+
+const withToolsPrompt = (system) => (toolsAvailable() ? `${system}\n\n${TOOLS_PROMPT}` : system);
+
+const buildSummaryMsgs = (query, sources, tools) => {
+  const base = _settings.systemPrompt || DEFAULT_SYSTEM_PROMPT;
   return [
-    { role: "system", content: _settings.systemPrompt || DEFAULT_SYSTEM_PROMPT },
-    { role: "user", content: buildUserPrompt(query, sources) },
+    { role: "system", content: tools ? `${base}\n\n${SUMMARY_TOOLS_PROMPT}` : base },
+    { role: "user", content: buildUserPrompt(query, sources, tools) },
   ];
+};
+
+const withChatTools = (messages) => {
+  if (!toolsAvailable() || messages[0]?.role !== ChatRole.System) return messages;
+  const lastAsk = messages.findLast((m) => m.role === ChatRole.User)?.content;
+  const hint = asksToSearch(lastAsk) ? [{ role: ChatRole.System, content: SEARCH_ASK_HINT }] : [];
+  return [{ ...messages[0], content: withToolsPrompt(messages[0].content) }, ...messages.slice(1), ...hint];
 };
 
 const providerOptions = () =>
@@ -119,6 +135,7 @@ export const slot = {
   configure(s) {
     _settings = parseSettings(s ?? {});
     forgetDetection(_settings.baseUrl);
+    forgetMcp();
   },
 
   async getFieldOptions(key, values) {
@@ -185,14 +202,17 @@ export const routes = [
       if (!_settings.model) return jsonError("AI summary not configured", 400);
       if (_settings.questionMarkOnly && !query.endsWith("?")) return jsonError("Question-only mode", 403);
       const language = pickLanguage(body.language);
+      const sources = buildSources(results);
+      const tools = toolsAvailable();
       return runStream(
-        buildSummaryMsgs(query, results),
+        buildSummaryMsgs(query, sources, tools),
         _settings.maxTokens,
-        `${summaryCacheKey(query, results)}${language ? `|${language}` : ""}`,
+        `${summaryCacheKey(query, results)}${language ? `|${language}` : ""}${tools ? "|evidence-v2-tools" : "|evidence-v2"}`,
         _settings,
         _summaryCache,
         query,
         language,
+        sources,
       );
     },
   },
@@ -211,14 +231,16 @@ export const routes = [
         return jsonError("Missing messages", 400);
       }
       if (!_settings.model) return jsonError("AI summary not configured", 400);
+      const sources = Array.isArray(body.sources) ? body.sources.slice(0, MAX_CHAT_SOURCES) : [];
       return runStream(
-        messages,
+        withChatTools(messages),
         Math.max(_settings.maxTokens, FOLLOWUP_MIN_TOKENS),
         null,
         _settings,
         _summaryCache,
         String(messages[0]?.content ?? ""),
         pickLanguage(body.language),
+        sources,
       );
     },
   },

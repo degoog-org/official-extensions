@@ -40,6 +40,27 @@ Pick the provider first, and the settings below it change to match. Each provide
 | Answer in the visitor's language | Perplexity only, on by default. Sends the browser's language as `language_preference` |
 | Timeout / Max tokens | Defaults `180` seconds and `2048` tokens. Reasoning models need budget for thinking *and* answer |
 | Custom system prompt | Advanced. Blank uses the built-in one |
+| Degoog MCP URL / token | Advanced. Lets OpenAI-style providers search and read pages, see below |
+
+## Search and read with degoog MCP
+
+Set **Degoog MCP URL** (advanced) to a [degoog MCP](https://github.com/degoog-org/mcp) sidecar, for example `http://degoog-mcp:4443/mcp` in the [`mcp.yml`](https://github.com/degoog-org/degoog/blob/main/docker-compose-examples/mcp.yml) compose example, and its token if it has one. The summary and the follow-up chat can then call two of its tools:
+
+- `search` runs another degoog search when the results on the page don't cover the question.
+- `scrape` reads a result page when its snippet is too thin.
+
+The first summary sees each result URL when tools are available. It can answer directly from sufficient snippets, or read a relevant page first when the query needs details missing from its snippet. The *N sites* badge counts sources, not pages fetched.
+
+If a follow-up asks for a search (*search*, *look it up*, *google*, *find out*, *on the web*), a short note after it reminds the model to call `search`. The model still decides; nothing is forced, so it works with servers such as LM Studio that only accept `tool_choice` values `auto`, `none` and `required`. Stray `[S1]`/`[N]` markers and leaked `<|inner_…|>` reasoning tags are dropped before display.
+
+This works with the OpenAI-style providers: OpenAI compatible, OpenAI, OpenRouter, llama.cpp, vLLM and LM Studio. Others ignore the setting. The model needs tool calling. Each tool step shows while it runs (*Searching for …*, *Reading …*). When it finishes, the answer says what ran: *Searched the web*, *Read 2 pages*, *Searched the web, no results* or *Web search failed*, and a follow-up that used no tool says *No new search*. Every follow-up that used a tool gets its own sources bar, the same *N sites* button and cards as the summary, with each card marked *Read*, *Found by search* and *Cited*. Pages found while writing the summary are added to its bar. Pages the model finds this way get the next citation numbers after the page's own results, with hover cards like the rest.
+
+Rules worth knowing:
+
+- Up to 4 tool rounds per answer. After that the model has to answer with what it has.
+- No URL here means nothing changes: one pass over the results on the page, as before.
+- If the MCP is down the summary still runs, without tools, and the server logs a warning.
+- Tool calls add the MCP's own time (a search, a page fetch) on top of the model.
 
 ## Token limit parameter
 

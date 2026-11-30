@@ -68,6 +68,7 @@ export const parseSettings = (raw) => {
     hideOnError: asBool(raw["hideOnError"]),
     enableInputStyling: asBool(raw["enableInputStyling"]),
     openLinksInNewTab: asBool(raw["openLinksInNewTab"]),
+    mcp: { url: asStr(raw["mcpUrl"]).trim(), authToken: asStr(raw["mcpAuthToken"]).trim() },
     sendBrowserLanguage: asBoolOr(raw["sendBrowserLanguage"], true),
   };
 };
@@ -191,6 +192,25 @@ export const settingsSchema = [
     label: "Enable input styling",
     type: "toggle",
     description: "Adds a rotating rainbow border to the follow-up input while it has focus. Purely for show.",
+  },
+  {
+    key: "mcpUrl",
+    label: "Degoog MCP URL",
+    type: "url",
+    advanced: true,
+    placeholder: "http://degoog-mcp:4443/mcp",
+    description:
+      "Optional. A [degoog MCP](https://github.com/degoog-org/mcp) endpoint. When set, OpenAI-style providers can run more searches and read result pages before and during follow-ups. Blank keeps the summary to the results on the page.",
+  },
+  {
+    key: "mcpAuthToken",
+    label: "Degoog MCP token",
+    type: "password",
+    secret: true,
+    advanced: true,
+    visibleWhen: { key: "mcpUrl", notEquals: "" },
+    placeholder: "Leave blank if the MCP has no token",
+    description: "Sent as a bearer token to the MCP above, only from this server.",
   },
   {
     key: "extraHeaders",

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { SUMMARY_EVIDENCE_HINT } from "./prompt.js";
 
 export const MAX_SOURCES = 6;
 
@@ -25,11 +26,14 @@ export const buildSources = (results, signFaviconUrl) =>
     favicon: signFaviconUrl ? signFaviconUrl(r.url) : "",
   }));
 
-export const buildUserPrompt = (query, sources) => {
-  const block = sources
-    .map((s) => `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}\n${s.snippet}`)
-    .join("\n\n");
-  return `Query: ${query.trim()}\n\nSearch results:\n${block}`;
+export const buildUserPrompt = (query, sources, tools = false) => {
+  const block = sources.map((s) => {
+    const heading = `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}`;
+    const url = tools && /^https?:\/\//i.test(s.url || "") ? `\nURL: ${s.url}` : "";
+    return `${heading}${url}\n${s.snippet}`;
+  }).join("\n\n");
+  const hint = tools ? `\n\n${SUMMARY_EVIDENCE_HINT}` : "";
+  return `Query: ${query.trim()}\n\nSearch results:\n${block}${hint}`;
 };
 
 export const summaryCacheKey = (query, results) => {
