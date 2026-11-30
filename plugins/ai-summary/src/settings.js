@@ -68,6 +68,7 @@ export const parseSettings = (raw) => {
     hideOnError: asBool(raw["hideOnError"]),
     enableInputStyling: asBool(raw["enableInputStyling"]),
     openLinksInNewTab: asBool(raw["openLinksInNewTab"]),
+    mcp: { url: asStr(raw["mcpUrl"]).trim(), authToken: asStr(raw["mcpAuthToken"]).trim() },
     sendBrowserLanguage: asBoolOr(raw["sendBrowserLanguage"], true),
   };
 };
@@ -193,6 +194,23 @@ export const settingsSchema = [
     description: "Adds a rotating rainbow border to the follow-up input while it has focus. Purely for show.",
   },
   {
+    key: "mcpUrl",
+    label: "Degoog MCP URL",
+    type: "url",
+    placeholder: "http://degoog-mcp:4443/mcp",
+    description:
+      "Optional. A [degoog MCP](https://github.com/degoog-org/mcp) endpoint. When set, follow-up replies can run more searches and read result pages, with every provider except Perplexity. The summary always works from the results on the page. The model needs tool calling.",
+  },
+  {
+    key: "mcpAuthToken",
+    label: "Degoog MCP token",
+    type: "password",
+    secret: true,
+    visibleWhen: { key: "mcpUrl", notEquals: "" },
+    placeholder: "Leave blank if the MCP has no token",
+    description: "Sent as a bearer token to the MCP above, only from this server.",
+  },
+  {
     key: "extraHeaders",
     label: "Extra request headers",
     type: "textarea",
@@ -211,10 +229,10 @@ export const settingsSchema = [
   },
   {
     key: "systemPrompt",
-    label: "Custom system prompt",
+    label: "System prompt",
     type: "textarea",
     advanced: true,
-    placeholder: DEFAULT_SYSTEM_PROMPT,
-    description: "Replaces the built-in system prompt. Leave blank to keep it.",
+    default: DEFAULT_SYSTEM_PROMPT,
+    description: "Sent before the search results when writing the summary. Edit it freely, or clear it to go back to the built-in one.",
   },
 ];

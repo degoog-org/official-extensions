@@ -1,7 +1,7 @@
 import { resolveProviderBaseUrl } from "./base-url.js";
 import { withExtras } from "./headers.js";
 import { readSse } from "./sse.js";
-import { ChunkKind, TokenParam } from "./types.js";
+import { ChatRole, ChunkKind, TokenParam } from "./types.js";
 
 const THINK_OPEN = "<think>";
 const THINK_CLOSE = "</think>";
@@ -65,6 +65,36 @@ export const GENERIC_THINKING_OFF = Object.freeze({
   chat_template_kwargs: { enable_thinking: false },
 });
 
+const _collectToolCall = (calls, delta) => {
+  const slot = Number.isInteger(delta.index) ? delta.index : calls.length;
+  const call = (calls[slot] ??= { id: "", name: "", arguments: "" });
+  if (delta.id) call.id = delta.id;
+  if (delta.function?.name) call.name += delta.function.name;
+  if (delta.function?.arguments) call.arguments += delta.function.arguments;
+};
+
+const _finishedCalls = (calls) =>
+  calls
+    .filter((c) => c?.name.trim())
+    .map((c, i) => ({ id: c.id || `call_${i}`, name: c.name.trim(), arguments: c.arguments || "{}" }));
+
+const _toOpenAIMessage = (m) => {
+  if (m.toolCalls?.length) {
+    return {
+      role: ChatRole.Assistant,
+      content: m.content || null,
+      tool_calls: m.toolCalls.map((c) => ({ id: c.id, type: "function", function: { name: c.name, arguments: c.arguments } })),
+    };
+  }
+  if (m.role === ChatRole.Tool) return { role: ChatRole.Tool, tool_call_id: m.toolCallId, content: m.content };
+  return m;
+};
+
+const _toolFields = (opts) =>
+  opts.tools?.length
+    ? { tools: opts.tools.map((tool) => ({ type: "function", function: tool })), tool_choice: opts.toolChoice }
+    : {};
+
 export const basicOpenAIBody = (_config, messages, opts) => ({
   model: _config.model,
   messages,
@@ -93,8 +123,9 @@ export const createOpenAIChatAdapter = ({
       method: "POST",
       headers: withExtras(stdHeaders, config),
       body: JSON.stringify({
-        ...buildBody(config, messages, opts),
+        ...buildBody(config, messages.map(_toOpenAIMessage), opts),
         ...(opts.disableThinking ? thinkingOff : {}),
+        ..._toolFields(opts),
       }),
       signal: opts.signal,
     });
@@ -116,6 +147,7 @@ export const createOpenAIChatAdapter = ({
       return;
     }
     const split = makeSplitter();
+    const toolCalls = [];
     let finishReason;
     let textOut = false;
     let stopped = false;
@@ -134,6 +166,8 @@ export const createOpenAIChatAdapter = ({
       const reason = pickReason(choice.delta);
       if (reason) yield { kind: ChunkKind.Thinking, text: reason };
 
+      for (const delta of choice.delta?.tool_calls ?? []) _collectToolCall(toolCalls, delta);
+
       const raw = choice.delta?.content;
       if (raw) {
         const parts = split(raw);
@@ -151,11 +185,11 @@ export const createOpenAIChatAdapter = ({
       if (choice.finish_reason) finishReason = choice.finish_reason;
     }
 
-    if (!textOut) {
-      console.warn(logNs, "no text emitted", { finishReason });
-    }
+    const calls = _finishedCalls(toolCalls);
+    if (calls.length) yield { kind: ChunkKind.ToolCalls, calls };
+    else if (!textOut) console.warn(logNs, "no text emitted", { finishReason });
     yield { kind: ChunkKind.Done, finishReason: stopped ? "stop" : finishReason };
   };
 
-  return { id, stream, settings };
+  return { id, stream, settings, supportsTools: true };
 };

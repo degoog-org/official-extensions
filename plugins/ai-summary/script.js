@@ -11,10 +11,22 @@
   const CITE_RUN_RE = new RegExp(`${CITE_GROUP}(?:[ \\t]*,?[ \\t]*${CITE_GROUP})*`, "g");
   const HIGHLIGHT_MAX = 200;
   const HIGHLIGHT_RE = /==([^=]+)==/g;
+  const STRAY_CITE_RE = /(^|[^\w\]])[ \t]*\[(?:N|S\d+)\][ \t]*(?=(.?))/gm;
+
+  const INNER_TAG_RE = /<\|inner_prefix\|>[\s\S]*?(?:<\|inner_suffix\|>\s*(?:\{[\s\S]*\}\s*$)?|$)|<\|[a-z_]+\|>/g;
+  const TOOL_MARKUP_RE = /<tool_call(?:\s[^>]*)?>[\s\S]*?(?:<\/tool_call>|$)/gi;
+  const WEB_URL_RE = /^https?:\/\//i;
+
+  const dropStrayCites = (text) =>
+    text.replace(STRAY_CITE_RE, (_, before, next) => {
+      const keep = before === "\n" || before === "" || /\s/.test(before) ? before : before + " ";
+      return /[.,;:!?)]/.test(next) || next === "" || next === "\n" ? keep.trimEnd() : keep;
+    });
 
   let history = [];
   let sources = [];
   let newTab = false;
+  let followUpBusy = false;
   let animations = null;
 
   const loadAnimations = () =>
@@ -80,6 +92,30 @@
     });
   };
 
+  const TOOL_KEYS = new Set(["tool-search", "tool-read", "tool-other"]);
+
+  const toolLine = (status) => {
+    if (!status || !TOOL_KEYS.has(status.key)) return "";
+    return t(`ai-summary-slot.${status.key}`, { detail: status.detail || "" });
+  };
+
+  const asSource = (src) => {
+    const i = Number(src?.i);
+    if (!Number.isInteger(i) || typeof src.u !== "string" || !WEB_URL_RE.test(src.u)) return null;
+    return { i, u: src.u, t: String(src.t || ""), h: String(src.h || ""), s: String(src.s || ""), f: "" };
+  };
+
+  const listOf = (v) => (Array.isArray(v) ? v : []);
+
+  const addSources = (incoming) => {
+    const known = new Set(sources.map((s) => s.i));
+    for (const src of listOf(incoming).map(asSource)) {
+      if (!src || known.has(src.i)) continue;
+      known.add(src.i);
+      sources.push(src);
+    }
+  };
+
   const pickSrcs = (nums) => {
     const map = new Map(sources.map((s) => [s.i, s]));
     const seen = new Set();
@@ -138,7 +174,7 @@
     );
 
   const renderRich = (text) => {
-    const enriched = injectCites(injectMarks(text));
+    const enriched = injectCites(injectMarks(dropStrayCites(text.replace(INNER_TAG_RE, "").replace(TOOL_MARKUP_RE, ""))));
     const md = window.__degoogMd;
     if (md) return md.block(enriched);
     return escapeHtml(enriched).replace(/\n/g, "<br>");
@@ -229,7 +265,11 @@
       } catch { }
       if (evt === "delta") handlers.onDelta(parsed.text || "");
       else if (evt === "thinking") handlers.onThinking(parsed.text || "");
-      else if (evt === "done") handlers.onDone(parsed.finishReason);
+      else if (evt === "tool") handlers.onTool(parsed);
+      else if (evt === "tool_result") handlers.onToolResult(parsed);
+      else if (evt === "discard") handlers.onDiscard();
+      else if (evt === "sources") addSources(parsed.sources);
+      else if (evt === "done") handlers.onDone(parsed);
       else if (evt === "error") handlers.onError(parsed.message || "Stream error");
       evt = undefined;
       data = "";
@@ -254,11 +294,12 @@
     flush();
   };
 
-  const runStream = ({ url, payload, onFirstText, onComplete, onFail, target, thinkAnchor, thinkPos }) => {
+  const runStream = ({ url, payload, onFirstText, onComplete, onFail, target, thinkAnchor, thinkPos, tracker }) => {
     let textBuf = "";
     let thinkBuf = "";
     let started = false;
     let thinking = null;
+    const transientRoot = thinkPos === "before" && thinkAnchor?.parentNode ? thinkAnchor.parentNode : target;
 
     let paintFrame = 0;
     const schedulePaint = () => {
@@ -277,7 +318,7 @@
       onDelta: (chunk) => {
         if (!started) {
           started = true;
-          clearTransient(target);
+          clearTransient(transientRoot);
           thinking = null;
           onFirstText();
         }
@@ -294,18 +335,38 @@
         thinking.stream.textContent = thinkBuf;
         thinking.stream.scrollTop = thinking.stream.scrollHeight;
       },
-      onDone: () => {
+      onTool: (status) => {
+        tracker?.start(status);
+        const line = toolLine(status);
+        if (line) handlers.onThinking((thinkBuf ? "\n" : "") + line);
+      },
+      onToolResult: (result) => {
+        addSources(result?.sources);
+        tracker?.result(result);
+      },
+      onDiscard: () => {
+        if (!started) return;
         cancelPaint();
-        clearTransient(target);
+        started = false;
+        textBuf = "";
+        thinkBuf = "";
+        target.innerHTML = skeletonHtml();
+      },
+      onDone: (info) => {
+        cancelPaint();
+        clearTransient(transientRoot);
         if (!textBuf.trim()) {
+          tracker?.finish("", info);
           onFail(t("ai-summary-slot.no-response"));
           return;
         }
+        tracker?.finish(textBuf, info);
         onComplete(textBuf);
       },
       onError: (msg) => {
         cancelPaint();
-        clearTransient(target);
+        clearTransient(transientRoot);
+        tracker?.finish("", {});
         onFail(msg || t("ai-summary-slot.request-failed"));
       },
     };
@@ -322,6 +383,148 @@
         handlers.onError(t("ai-summary-slot.request-failed"));
       }
     })();
+  };
+
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  const sitesLabel = (n) =>
+    n === 1 ? t("ai-summary-slot.site", { n }) : t("ai-summary-slot.sites", { n });
+
+  const citedIn = (text) => new Set((text.match(CITE_RUN_RE) || []).flatMap((run) => run.match(/\d+/g) || []).map(Number));
+
+  const sumCount = (list) => list.reduce((n, r) => n + (Number(r.count) || 0), 0);
+
+  const knownEmpty = (list) => list.length > 0 && list.every((r) => r.count === 0);
+
+  const activityText = (state) => {
+    if (state.live) return toolLine(state.live);
+    const searches = state.results.filter((r) => r.key === "tool-search");
+    const reads = state.results.filter((r) => r.key === "tool-read");
+    const parts = [];
+    const searched = searches.filter((r) => r.ok);
+    if (knownEmpty(searched)) parts.push(t("ai-summary-slot.activity-search-empty"));
+    else if (searched.length > 1) parts.push(t("ai-summary-slot.activity-searched-n", { n: searched.length }));
+    else if (searched.length) parts.push(t("ai-summary-slot.activity-searched"));
+    else if (searches.length) parts.push(t("ai-summary-slot.activity-search-failed"));
+    const readOk = reads.filter((r) => r.ok);
+    const pages = sumCount(readOk) || readOk.filter((r) => r.count == null).length;
+    if (pages === 1) parts.push(t("ai-summary-slot.activity-read-one"));
+    else if (pages > 1) parts.push(t("ai-summary-slot.activity-read-n", { n: pages }));
+    else if (reads.length) parts.push(t("ai-summary-slot.activity-read-failed"));
+    if (!parts.length && state.done && state.toolsOn) parts.push(t("ai-summary-slot.activity-none"));
+    return parts.join(" · ");
+  };
+
+  const stackBubble = (src) => {
+    if (src.f) {
+      const img = el("img", "glance-ai-stack-icon");
+      img.src = src.f;
+      img.alt = "";
+      img.width = 18;
+      img.height = 18;
+      return img;
+    }
+    const bubble = el("span", "glance-ai-stack-icon glance-ai-stack-letter", (hostLabel(src)[0] || "?").toUpperCase());
+    bubble.setAttribute("aria-hidden", "true");
+    return bubble;
+  };
+
+  const tagsOf = (entry) => {
+    const tags = [];
+    if (entry.read) tags.push(t("ai-summary-slot.source-read"));
+    else if (entry.found) tags.push(t("ai-summary-slot.source-found"));
+    if (entry.cited) tags.push(t("ai-summary-slot.source-cited"));
+    return tags.join(" · ");
+  };
+
+  const toolCard = (entry) => {
+    const src = entry.src;
+    const card = el("a", "glance-ai-rail-card glance-ai-rail-card--tool");
+    card.href = src.u;
+    card.target = "_blank";
+    card.rel = newTab ? "noopener noreferrer" : "noopener";
+    const head = el("span", "glance-ai-rail-head");
+    head.appendChild(el("span", "glance-ai-rail-host", hostLabel(src)));
+    card.append(head, el("span", "glance-ai-rail-title", src.t || hostLabel(src)));
+    const tags = tagsOf(entry);
+    if (tags) card.appendChild(el("span", "glance-ai-rail-tags", tags));
+    return card;
+  };
+
+  const bindRail = (toggle, rail) =>
+    toggle.addEventListener("click", () => {
+      const open = rail.hidden;
+      rail.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+  const newTracker = ({ statusEl, head, toggle, rail, stackEl, labelEl }) => {
+    const state = { live: null, results: [], picked: new Map(), done: false, toolsOn: false };
+    const render = () => {
+      const text = activityText(state);
+      statusEl.textContent = text;
+      statusEl.hidden = !text;
+      statusEl.dataset.live = state.live ? "1" : "0";
+      const entries = [...state.picked.values()];
+      rail.querySelectorAll(".glance-ai-rail-card--tool").forEach((card) => card.remove());
+      entries.forEach((entry) => rail.appendChild(toolCard(entry)));
+      labelEl.textContent = sitesLabel(entries.length);
+      stackEl.replaceChildren(...entries.slice(0, 3).map((e) => stackBubble(e.src)));
+      toggle.hidden = !entries.length;
+      head.hidden = !text && !entries.length;
+    };
+    return {
+      start: (status) => {
+        state.live = status;
+        render();
+      },
+      result: (result) => {
+        if (!result || typeof result !== "object") return;
+        state.live = null;
+        state.results.push(result);
+        for (const src of listOf(result.sources).map(asSource)) {
+          if (!src) continue;
+          const entry = state.picked.get(src.i) ?? { src, read: false, found: false, cited: false };
+          if (result.key === "tool-read") entry.read = true;
+          if (result.key === "tool-search") entry.found = true;
+          state.picked.set(src.i, entry);
+        }
+        render();
+      },
+      finish: (text, info) => {
+        state.live = null;
+        state.done = true;
+        state.toolsOn = Boolean(info?.tools);
+        const cited = citedIn(text || "");
+        state.picked.forEach((entry, i) => (entry.cited = cited.has(i)));
+        render();
+      },
+    };
+  };
+
+  const followUpTurn = (box) => {
+    const turn = box.querySelector(".glance-ai-turn-template")?.content.firstElementChild?.cloneNode(true);
+    if (!turn) {
+      const reply = el("div", "glance-ai-reply");
+      return { turn: reply, reply, tracker: null };
+    }
+    const toggle = turn.querySelector(".glance-ai-sources-toggle");
+    const rail = turn.querySelector(".glance-ai-rail");
+    bindRail(toggle, rail);
+    const tracker = newTracker({
+      statusEl: turn.querySelector(".glance-ai-activity"),
+      head: turn.querySelector(".glance-ai-turn-head"),
+      toggle,
+      rail,
+      stackEl: turn.querySelector(".glance-ai-stack"),
+      labelEl: turn.querySelector(".glance-ai-sources-label"),
+    });
+    return { turn, reply: turn.querySelector(".glance-ai-reply"), tracker };
   };
 
   const MAX_SUMMARY_HEIGHT = 160;
@@ -435,21 +638,21 @@
     });
   };
 
-  const initFollowUp = (box, initialSummary) => {
-    const query = getQuery();
+  const followUpSystem = () => {
     const ctxBlock = sources.map((s) => `[${s.i}] ${s.t}\n${s.u}`).join("\n\n");
-    history = [
-      {
-        role: "system",
-        content:
-          "You are a helpful assistant. The user searched for: " +
-          JSON.stringify(query) +
-          ". Sources available (cite with [N]):\n\n" +
-          ctxBlock +
-          "\n\nYou already gave a summary. Now the user wants to dive deeper. Answer follow-ups conversationally and concisely. Cite with [N] when you use a source.",
-      },
-      { role: "assistant", content: initialSummary },
-    ];
+    return {
+      role: "system",
+      content:
+        "You are a helpful assistant. The user searched for: " +
+        JSON.stringify(getQuery()) +
+        ". Sources available, cite them by number like [1]:\n\n" +
+        ctxBlock +
+        "\n\nYou already gave a summary. Now the user wants to dive deeper. Answer follow-ups conversationally and concisely. Cite a source by its number in brackets, like [1], when you use it.",
+    };
+  };
+
+  const initFollowUp = (box, initialSummary) => {
+    history = [followUpSystem(), { role: "assistant", content: initialSummary }];
 
     const input = box.querySelector(".glance-ai-input");
     const messagesEl = box.querySelector(".glance-ai-messages");
@@ -459,32 +662,34 @@
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        sendFollowUp(input, messagesEl);
+        sendFollowUp(box, input, messagesEl);
       }
     });
   };
 
-  const sendFollowUp = async (input, messagesEl) => {
+  const sendFollowUp = async (box, input, messagesEl) => {
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || followUpBusy) return;
+    followUpBusy = true;
     const userDiv = document.createElement("div");
     userDiv.className = "glance-ai-reply glance-ai-user";
     userDiv.textContent = text;
     messagesEl.appendChild(userDiv);
+    history[0] = followUpSystem();
     history.push({ role: "user", content: text });
     input.value = "";
     autoResize(input);
 
-    const reply = document.createElement("div");
-    reply.className = "glance-ai-reply";
+    const { turn, reply, tracker } = followUpTurn(box);
     reply.dataset.state = "pending";
     reply.innerHTML = skeletonHtml();
-    messagesEl.appendChild(reply);
+    messagesEl.appendChild(turn);
 
     await runStream({
       url: CHAT_URL,
-      payload: { messages: history, language: browserLanguage() },
+      payload: { messages: history, language: browserLanguage(), sources },
       target: reply,
+      tracker,
       thinkAnchor: reply,
       thinkPos: "before",
       onFirstText: () => {
@@ -502,8 +707,10 @@
         const err = document.createElement("div");
         err.className = "glance-ai-typing";
         err.textContent = msg;
-        messagesEl.appendChild(err);
+        turn.appendChild(err);
       },
+    }).finally(() => {
+      followUpBusy = false;
     });
   };
 
@@ -610,12 +817,7 @@
   const initRail = (box) => {
     const toggle = box.querySelector(".glance-ai-sources-toggle");
     const rail = box.querySelector(".glance-ai-rail");
-    if (!toggle || !rail) return;
-    toggle.addEventListener("click", () => {
-      const open = rail.hidden;
-      rail.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    if (toggle && rail) bindRail(toggle, rail);
   };
 
   const bootBox = (box) => {

@@ -13,6 +13,20 @@
     "show-less": "Show less",
     "site": "{n} site",
     "sites": "{n} sites",
-    "sources": "Sources"
+    "sources": "Sources",
+    "tool-search": "Searching for \u201c{detail}\u201d\u2026",
+    "tool-read": "Reading {detail}\u2026",
+    "tool-other": "Running {detail}\u2026",
+    "activity-searched": "Searched the web",
+    "activity-searched-n": "Searched the web {n} times",
+    "activity-search-empty": "Searched the web, no results",
+    "activity-search-failed": "Web search failed",
+    "activity-read-one": "Read 1 page",
+    "activity-read-n": "Read {n} pages",
+    "activity-read-failed": "Could not read the page",
+    "activity-none": "No new search",
+    "source-read": "Read",
+    "source-found": "Found by search",
+    "source-cited": "Cited"
   }
 }

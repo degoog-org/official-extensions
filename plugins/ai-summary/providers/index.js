@@ -14,6 +14,7 @@ export * from "./types.js";
 export * from "./fields.js";
 export * from "./detect.js";
 export * from "./session.js";
+export { parseToolArgs } from "./tool-args.js";
 export { listModels } from "./models.js";
 
 export const PROVIDER_ORDER = Object.freeze([
@@ -63,3 +64,5 @@ export const effectiveProviderId = (provider, compatProvider = "") => {
 export const pickAdapter = (id, compatProvider = "") => ADAPTERS[effectiveProviderId(id, compatProvider)] ?? openAICompatAdapter;
 
 export const adapterRequirements = (id, compatProvider = "") => pickAdapter(id, compatProvider).settings.requires;
+
+export const adapterSupportsTools = (id, compatProvider = "") => Boolean(pickAdapter(id, compatProvider).supportsTools);
