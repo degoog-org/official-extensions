@@ -1,0 +1,47 @@
+{
+  "reddit-engine": {
+    "name": "Reddit",
+    "settings": {
+      "sessionCookie": {
+        "label": "Session cookie",
+        "placeholder": "eyJhbGciOiJSUzI1NiIs...",
+        "description": "Reddit only answers searches from signed-in accounts. Open a private window and log in to a spare Reddit account. Press F12, open Storage (Firefox) or Application (Chrome), then Cookies > https://www.reddit.com, and copy the value of reddit_session. Paste it here, then close the private window without logging out. Logging out ends the session and the cookie stops working."
+      },
+      "cookieStatus": {
+        "label": "Cookie expiry"
+      },
+      "includeNsfw": {
+        "label": "Include NSFW",
+        "description": "Show NSFW posts in search results."
+      },
+      "sortBy": {
+        "label": "Sort By",
+        "description": "How to sort Reddit search results."
+      }
+    },
+    "options": {
+      "sortBy": {
+        "hot": "Hot",
+        "relevance": "Relevance",
+        "new": "New",
+        "top": "Top",
+        "comments": "Most comments"
+      }
+    },
+    "status": {
+      "valid": "This cookie expires in {days} days, on {date}.",
+      "soon": "This cookie expires in {days} days, on {date}. Copy a fresh one soon.",
+      "lastDay": "This cookie expires within a day, on {date}. Copy a fresh one now.",
+      "expired": "This cookie expired on {date}. Copy a fresh one to get Reddit results again.",
+      "unknown": "Can't read an expiry date from this cookie. Check you copied the whole reddit_session value."
+    },
+    "errors": {
+      "expired": "The Reddit session cookie expired on {date}. Paste a fresh one in the Reddit engine settings.",
+      "rejected": "Reddit rejected the session cookie. It may have expired or been signed out. Paste a fresh one in the Reddit engine settings."
+    },
+    "result": {
+      "votes": "{n} votes",
+      "comments": "{n} comments"
+    }
+  }
+}

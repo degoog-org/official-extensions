@@ -410,9 +410,9 @@
     {
       "path": "engines/reddit",
       "name": "Reddit",
-      "description": "Reddit post search through the public RSS feed.",
-      "version": "1.0.4",
-      "minDegoogVersion": "0.19.0",
+      "description": "Reddit post search. Reddit closed its public feeds, so this needs the session cookie of a spare Reddit account.",
+      "version": "1.1.0",
+      "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "reddit",
         "reddit-engine"
