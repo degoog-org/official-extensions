@@ -229,10 +229,10 @@ export const settingsSchema = [
   },
   {
     key: "systemPrompt",
-    label: "Custom system prompt",
+    label: "System prompt",
     type: "textarea",
     advanced: true,
-    placeholder: DEFAULT_SYSTEM_PROMPT,
-    description: "Replaces the built-in system prompt. Leave blank to keep it.",
+    default: DEFAULT_SYSTEM_PROMPT,
+    description: "Sent before the search results when writing the summary. Edit it freely, or clear it to go back to the built-in one.",
   },
 ];

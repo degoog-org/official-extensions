@@ -39,7 +39,7 @@ Pick the provider first, and the settings below it change to match. Each provide
 | Open links in a new tab | Off by default. Citations, sources and links in the answer open in a new tab |
 | Answer in the visitor's language | Perplexity only, on by default. Sends the browser's language as `language_preference` |
 | Timeout / Max tokens | Defaults `180` seconds and `2048` tokens. Reasoning models need budget for thinking *and* answer |
-| Custom system prompt | Advanced. Blank uses the built-in one |
+| System prompt | Advanced. Starts as the built-in prompt and can be edited. Cleared, it falls back to the built-in one |
 | Degoog MCP URL / token | Lets follow-up replies search and read pages, see below |
 
 ## Search and read with degoog MCP
