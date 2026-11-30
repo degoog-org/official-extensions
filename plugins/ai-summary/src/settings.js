@@ -197,7 +197,6 @@ export const settingsSchema = [
     key: "mcpUrl",
     label: "Degoog MCP URL",
     type: "url",
-    advanced: true,
     placeholder: "http://degoog-mcp:4443/mcp",
     description:
       "Optional. A [degoog MCP](https://github.com/degoog-org/mcp) endpoint. When set, follow-up replies can run more searches and read result pages, with every provider except Perplexity. The summary always works from the results on the page. The model needs tool calling.",

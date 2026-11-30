@@ -40,11 +40,11 @@ Pick the provider first, and the settings below it change to match. Each provide
 | Answer in the visitor's language | Perplexity only, on by default. Sends the browser's language as `language_preference` |
 | Timeout / Max tokens | Defaults `180` seconds and `2048` tokens. Reasoning models need budget for thinking *and* answer |
 | Custom system prompt | Advanced. Blank uses the built-in one |
-| Degoog MCP URL / token | Advanced. Lets the model search and read pages, see below |
+| Degoog MCP URL / token | Lets follow-up replies search and read pages, see below. The token is advanced |
 
 ## Search and read with degoog MCP
 
-Set **Degoog MCP URL** (advanced) to a [degoog MCP](https://github.com/degoog-org/mcp) sidecar, for example `http://degoog-mcp:4443/mcp` in the [`mcp.yml`](https://github.com/degoog-org/degoog/blob/main/docker-compose-examples/mcp.yml) compose example, and its token if it has one. The summary itself never uses it: it is always one pass over the results on the page. Follow-up replies can then call two of its tools:
+Set **Degoog MCP URL** to a [degoog MCP](https://github.com/degoog-org/mcp) sidecar, for example `http://degoog-mcp:4443/mcp` in the [`mcp.yml`](https://github.com/degoog-org/degoog/blob/main/docker-compose-examples/mcp.yml) compose example, and its token if it has one. The summary itself never uses it: it is always one pass over the results on the page. Follow-up replies can then call two of its tools:
 
 - `search` runs another degoog search when the results on the page don't cover the question.
 - `scrape` reads a result page when its snippet is too thin.
