@@ -61,9 +61,9 @@ const _countOf = (name, structured) => {
 };
 
 const _toolMessage = (call, result, map) => {
-  const body = [result.text || (result.isError ? "Tool failed" : "No results")];
+  const body = map ? [`Cite with these numbers:\n${map}`] : [];
+  body.push(result.text || (result.isError ? "Tool failed" : "No results"));
   if (result.structured && !result.isError) body.push(JSON.stringify(result.structured));
-  if (map) body.push(`Cite with these numbers:\n${map}`);
   return { role: ChatRole.Tool, tool_call_id: call.id, content: _clip(body.join("\n\n"), MAX_RESULT_CHARS) };
 };
 

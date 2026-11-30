@@ -24,6 +24,7 @@
   let history = [];
   let sources = [];
   let newTab = false;
+  let followUpBusy = false;
   let animations = null;
 
   const loadAnimations = () =>
@@ -645,7 +646,8 @@
 
   const sendFollowUp = async (input, messagesEl) => {
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || followUpBusy) return;
+    followUpBusy = true;
     const userDiv = document.createElement("div");
     userDiv.className = "glance-ai-reply glance-ai-user";
     userDiv.textContent = text;
@@ -684,6 +686,8 @@
         err.textContent = msg;
         turn.appendChild(err);
       },
+    }).finally(() => {
+      followUpBusy = false;
     });
   };
 

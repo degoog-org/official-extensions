@@ -231,7 +231,7 @@ export const routes = [
         return jsonError("Missing messages", 400);
       }
       if (!_settings.model) return jsonError("AI summary not configured", 400);
-      const sources = Array.isArray(body.sources) ? body.sources.slice(0, MAX_CHAT_SOURCES) : [];
+      const sources = Array.isArray(body.sources) ? body.sources.slice(-MAX_CHAT_SOURCES) : [];
       return runStream(
         withChatTools(messages),
         Math.max(_settings.maxTokens, FOLLOWUP_MIN_TOKENS),

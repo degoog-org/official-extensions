@@ -7,6 +7,7 @@ const CALL_TIMEOUT_MS = 60_000;
 const LIST_TIMEOUT_MS = 10_000;
 const TOOLS_TTL_MS = 5 * 60 * 1000;
 const SESSION_NOT_FOUND = 404;
+const FAILURE_COOLDOWN_MS = 30_000;
 
 export const McpTool = Object.freeze({
   Search: "search",
@@ -15,7 +16,7 @@ export const McpTool = Object.freeze({
 
 const ALLOWED_TOOLS = new Set(Object.values(McpTool));
 
-const state = { key: "", session: "", tools: null, toolsAt: 0, nextId: 1 };
+const state = { key: "", session: "", tools: null, toolsAt: 0, failedAt: 0, nextId: 1 };
 
 const _keyOf = (config) => `${config.url}|${config.authToken}`;
 
@@ -122,7 +123,15 @@ export const mcpEnabled = (config) => Boolean(config?.url);
 export const listOpenAITools = async (config, signal) => {
   const fresh = state.tools && state.key === _keyOf(config) && Date.now() - state.toolsAt < TOOLS_TTL_MS;
   if (fresh) return state.tools;
-  const result = await _request(config, "tools/list", {}, signal, LIST_TIMEOUT_MS);
+  if (Date.now() - state.failedAt < FAILURE_COOLDOWN_MS) throw new Error("MCP recently unavailable");
+  let result;
+  try {
+    result = await _request(config, "tools/list", {}, signal, LIST_TIMEOUT_MS);
+  } catch (err) {
+    if (!signal?.aborted) state.failedAt = Date.now();
+    throw err;
+  }
+  state.failedAt = 0;
   state.tools = (result?.tools ?? [])
     .filter((tool) => ALLOWED_TOOLS.has(tool?.name))
     .map((tool) => ({
@@ -157,4 +166,5 @@ export const forgetMcp = () => {
   state.session = "";
   state.tools = null;
   state.toolsAt = 0;
+  state.failedAt = 0;
 };
