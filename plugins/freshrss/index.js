@@ -325,10 +325,10 @@ const slot = {
   },
 
   async execute(args, context) {
+    if (!_isOpenTo(context)) return { title: "FreshRSS", html: "" };
     const fetchFn = context?.fetch || fetch;
     const page = context?.page ?? 1;
     const query = args.trim();
-    if (!_isOpenTo(context)) return { title: "FreshRSS", html: "" };
     if (_notConfigured()) {
       return {
         title: "FreshRSS",

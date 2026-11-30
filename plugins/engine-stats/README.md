@@ -7,8 +7,8 @@ has been slow or failing over the last hours, not just on this one query.
 
 ## Requirements
 
-Degoog 0.26.0 or newer. It relies on the `observe` hook on query interceptors,
-which does not exist in earlier versions.
+Degoog 1.3.0 or newer. It relies on the `observe` hook on query interceptors,
+and on Degoog telling plugins whether a request passed the Settings login.
 
 ## Usage
 

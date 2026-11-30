@@ -699,12 +699,12 @@
       return;
     }
 
+    document.addEventListener("visibilitychange", onVisibility);
+
     if (root.dataset.locked === "admin") {
       renderLocked();
       return;
     }
-
-    document.addEventListener("visibilitychange", onVisibility);
 
     fetchStatus().then((unlocked) => {
       if (unlocked) stream();

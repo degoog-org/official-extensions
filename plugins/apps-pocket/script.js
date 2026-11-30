@@ -25,7 +25,7 @@ const _fetchApps = async () => {
       cache: "no-store",
     });
     if (res.status === 401) {
-      locked = true;
+      _lockOut();
       return [];
     }
     if (!res.ok) return [];
@@ -97,12 +97,7 @@ async function _openPanel(btn, panel) {
   panel.style.display = "block";
   _renderView(panel, cachedApps);
   const apps = await _refreshApps();
-  if (locked) {
-    _closePanel(panel);
-    btn.hidden = true;
-    return;
-  }
-  if (panel.style.display === "none") return;
+  if (locked || panel.style.display === "none") return;
   const rendered = panel.dataset.rendered || "";
   const next = JSON.stringify(apps);
   if (rendered !== next) {
@@ -117,6 +112,12 @@ function _closePanel(panel) {
 
 let launcherBtn = null;
 let panelEl = null;
+
+function _lockOut() {
+  locked = true;
+  if (panelEl) _closePanel(panelEl);
+  if (launcherBtn) launcherBtn.remove();
+}
 
 function _ensurePanel() {
   if (panelEl) return panelEl;

@@ -34,11 +34,28 @@
     return !window.matchMedia("(min-width: 768px)").matches;
   }
 
+  function lockOut() {
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    if (root) root.remove();
+    root = null;
+    main.classList.remove("has-dynacat");
+    main.style.paddingTop = "";
+  }
+
   function load(force) {
     return fetch(API + "/cards" + (force ? "?force=1" : "")).then(function (res) {
-      if (res.status === 401) throw new Error("You shall not pass!");
+      if (res.status === 401) {
+        lockOut();
+        throw new Error("You shall not pass!");
+      }
       return res.json();
     });
+  }
+
+  function ensureOk(res) {
+    if (!res.ok) throw new Error("status " + res.status);
+    return res;
   }
 
   function save() {
@@ -51,7 +68,7 @@
           return { key: card.key, visible: card.visible, span: card.span };
         }),
       }),
-    });
+    }).then(ensureOk);
   }
 
   function apply(data) {
@@ -73,6 +90,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ page: slug }),
     })
+      .then(ensureOk)
       .then(function () {
         return load(true);
       })
