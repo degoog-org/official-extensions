@@ -54,6 +54,8 @@
     }
   };
 
+  const brokenIconSrcs = new Set();
+
   const faviconHtml = (src) =>
     src.f && !brokenIconSrcs.has(src.f)
       ? `<img class="glance-ai-cite-favicon" src="${escapeHtml(src.f)}" alt="" width="14" height="14">`
@@ -61,22 +63,20 @@
 
   const hostLabel = (src) => src.h || hostOf(src.u) || src.u;
 
-  const brokenIconSrcs = new Set();
-
   const ICON_SELECTOR = ".glance-ai-stack-icon, .glance-ai-rail-icon, .glance-ai-cite-favicon";
 
+  const dropIcon = (img) => {
+    brokenIconSrcs.add(img.getAttribute("src"));
+    img.remove();
+  };
+
   const dropBrokenIcon = (e) => {
-    if (!(e.target instanceof HTMLImageElement) || !e.target.matches(ICON_SELECTOR)) return;
-    if (e.target.src) brokenIconSrcs.add(e.target.src);
-    e.target.remove();
+    if (e.target instanceof HTMLImageElement && e.target.matches(ICON_SELECTOR)) dropIcon(e.target);
   };
 
   const hydrateIcons = (root) => {
     root.querySelectorAll(ICON_SELECTOR).forEach((img) => {
-      if (img.complete && img.naturalWidth === 0) {
-        if (img.src) brokenIconSrcs.add(img.src);
-        img.remove();
-      }
+      if (img.complete && img.naturalWidth === 0) dropIcon(img);
     });
   };
 
@@ -108,16 +108,14 @@
     );
   };
 
-  // Shelter code from text transforms (citations, highlights): fenced blocks,
-  // tilde blocks and inline runs of backticks are returned byte-identical.
-  // Unterminated segments (mid-stream) are sheltered to end of text.
-  const CODE_SEG_RE = /(```+[\s\S]*?(?:```+|$)|~~~+[\s\S]*?(?:~~~+|$)|`+[\s\S]*?(?:`+|$))/g;
+  const CODE_SEG_RE =
+    /(?<=^|\n)[ \t]*(([`~])\2{2,})[\s\S]*?(?:\n[ \t]*\1\2*[ \t]*(?=\n|$)|$)|(`+)(?:(?!\n[ \t]*\n)[\s\S])*?(?:(?<!`)\3(?!`)|$)/g;
 
   const shelterCode = (text, transform) => {
     const keep = [];
     const sheltered = text.replace(CODE_SEG_RE, (seg) =>
       `\uE000${keep.push(seg) - 1}\uE001`);
-    return transform(sheltered).replace(/\uE000(\d+)\uE001/g, (_, i) => keep[+i]);
+    return transform(sheltered).replace(/\uE000(\d+)\uE001/g, (m, i) => keep[+i] ?? m);
   };
 
   const injectCites = (text) => {
@@ -260,14 +258,17 @@
     let started = false;
     let thinking = null;
 
-    let paintQueued = false;
-    const paintThrottled = () => {
-      if (paintQueued) return;
-      paintQueued = true;
-      requestAnimationFrame(() => {
-        paintQueued = false;
+    let paintFrame = 0;
+    const schedulePaint = () => {
+      if (paintFrame) return;
+      paintFrame = requestAnimationFrame(() => {
+        paintFrame = 0;
         paintRich(target, textBuf);
       });
+    };
+    const cancelPaint = () => {
+      cancelAnimationFrame(paintFrame);
+      paintFrame = 0;
     };
 
     const handlers = {
@@ -279,7 +280,7 @@
           onFirstText();
         }
         textBuf += chunk;
-        paintThrottled();
+        schedulePaint();
       },
       onThinking: (text) => {
         if (started || !text) return;
@@ -292,6 +293,7 @@
         thinking.stream.scrollTop = thinking.stream.scrollHeight;
       },
       onDone: () => {
+        cancelPaint();
         clearTransient(target);
         if (!textBuf.trim()) {
           onFail(t("ai-summary-slot.no-response"));
@@ -300,6 +302,7 @@
         onComplete(textBuf);
       },
       onError: (msg) => {
+        cancelPaint();
         clearTransient(target);
         onFail(msg || t("ai-summary-slot.request-failed"));
       },
