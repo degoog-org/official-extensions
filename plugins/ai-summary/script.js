@@ -109,13 +109,14 @@
   };
 
   const CODE_SEG_RE =
-    /(?<=^|\n)[ \t]*(([`~])\2{2,})[\s\S]*?(?:\n[ \t]*\1\2*[ \t]*(?=\n|$)|$)|(`+)(?:(?!\n[ \t]*\n)[\s\S])*?(?:(?<!`)\3(?!`)|$)/g;
+    /(?<=^|\n)[ \t]*(([`~])\2{2,})[\s\S]*?(?:\n[ \t]*\1\2*[ \t]*(?=\n|$)|$)|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\3(?!`)/g;
 
   const shelterCode = (text, transform) => {
     const keep = [];
     const sheltered = text.replace(CODE_SEG_RE, (seg) =>
       `\uE000${keep.push(seg) - 1}\uE001`);
-    return transform(sheltered).replace(/\uE000(\d+)\uE001/g, (m, i) => keep[+i] ?? m);
+    const restore = (s) => s.replace(/\uE000(\d+)\uE001/g, (m, i) => keep[+i] ?? m);
+    return restore(transform(sheltered, restore));
   };
 
   const injectCites = (text) => {
@@ -127,12 +128,13 @@
   };
 
   const injectMarks = (text) =>
-    shelterCode(text, (safe) =>
-      safe.replace(HIGHLIGHT_RE, (_, inner) =>
-        inner.length <= HIGHLIGHT_MAX && !inner.includes("\n")
+    shelterCode(text, (safe, restore) =>
+      safe.replace(HIGHLIGHT_RE, (_, inner) => {
+        const full = restore(inner);
+        return full.length <= HIGHLIGHT_MAX && !full.includes("\n")
           ? `<mark class="glance-ai-key">${inner}</mark>`
-          : inner
-      )
+          : inner;
+      })
     );
 
   const renderRich = (text) => {
