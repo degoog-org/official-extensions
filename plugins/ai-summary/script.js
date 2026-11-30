@@ -66,8 +66,10 @@
     }
   };
 
+  const brokenIconSrcs = new Set();
+
   const faviconHtml = (src) =>
-    src.f
+    src.f && !brokenIconSrcs.has(src.f)
       ? `<img class="glance-ai-cite-favicon" src="${escapeHtml(src.f)}" alt="" width="14" height="14">`
       : "";
 
@@ -75,13 +77,18 @@
 
   const ICON_SELECTOR = ".glance-ai-stack-icon, .glance-ai-rail-icon, .glance-ai-cite-favicon";
 
+  const dropIcon = (img) => {
+    brokenIconSrcs.add(img.getAttribute("src"));
+    img.remove();
+  };
+
   const dropBrokenIcon = (e) => {
-    if (e.target instanceof HTMLImageElement && e.target.matches(ICON_SELECTOR)) e.target.remove();
+    if (e.target instanceof HTMLImageElement && e.target.matches(ICON_SELECTOR)) dropIcon(e.target);
   };
 
   const hydrateIcons = (root) => {
     root.querySelectorAll(ICON_SELECTOR).forEach((img) => {
-      if (img.complete && img.naturalWidth === 0) img.remove();
+      if (img.complete && img.naturalWidth === 0) dropIcon(img);
     });
   };
 
@@ -137,19 +144,33 @@
     );
   };
 
+  const CODE_SEG_RE =
+    /(?<=^|\n)[ \t]*(([`~])\2{2,})[\s\S]*?(?:\n[ \t]*\1\2*[ \t]*(?=\n|$)|$)|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\3(?!`)/g;
+
+  const shelterCode = (text, transform) => {
+    const keep = [];
+    const sheltered = text.replace(CODE_SEG_RE, (seg) =>
+      `\uE000${keep.push(seg) - 1}\uE001`);
+    const restore = (s) => s.replace(/\uE000(\d+)\uE001/g, (m, i) => keep[+i] ?? m);
+    return restore(transform(sheltered, restore));
+  };
+
   const injectCites = (text) => {
     if (!sources.length) return text;
-    return text.replace(CITE_RUN_RE, (run) => {
+    return shelterCode(text, (safe) => safe.replace(CITE_RUN_RE, (run) => {
       const picked = pickSrcs(run.match(/\d+/g) || []);
       return picked.length ? citeChip(picked) : run;
-    });
+    }));
   };
 
   const injectMarks = (text) =>
-    text.replace(HIGHLIGHT_RE, (_, inner) =>
-      inner.length <= HIGHLIGHT_MAX && !inner.includes("\n")
-        ? `<mark class="glance-ai-key">${inner}</mark>`
-        : inner
+    shelterCode(text, (safe, restore) =>
+      safe.replace(HIGHLIGHT_RE, (_, inner) => {
+        const full = restore(inner);
+        return full.length <= HIGHLIGHT_MAX && !full.includes("\n")
+          ? `<mark class="glance-ai-key">${inner}</mark>`
+          : inner;
+      })
     );
 
   const renderRich = (text) => {
@@ -280,6 +301,19 @@
     let thinking = null;
     const transientRoot = thinkPos === "before" && thinkAnchor?.parentNode ? thinkAnchor.parentNode : target;
 
+    let paintFrame = 0;
+    const schedulePaint = () => {
+      if (paintFrame) return;
+      paintFrame = requestAnimationFrame(() => {
+        paintFrame = 0;
+        paintRich(target, textBuf);
+      });
+    };
+    const cancelPaint = () => {
+      cancelAnimationFrame(paintFrame);
+      paintFrame = 0;
+    };
+
     const handlers = {
       onDelta: (chunk) => {
         if (!started) {
@@ -289,7 +323,7 @@
           onFirstText();
         }
         textBuf += chunk;
-        paintRich(target, textBuf);
+        schedulePaint();
       },
       onThinking: (text) => {
         if (started || !text) return;
@@ -312,12 +346,14 @@
       },
       onDiscard: () => {
         if (!started) return;
+        cancelPaint();
         started = false;
         textBuf = "";
         thinkBuf = "";
         target.innerHTML = skeletonHtml();
       },
       onDone: (info) => {
+        cancelPaint();
         clearTransient(transientRoot);
         if (!textBuf.trim()) {
           tracker?.finish("", info);
@@ -328,6 +364,7 @@
         onComplete(textBuf);
       },
       onError: (msg) => {
+        cancelPaint();
         clearTransient(transientRoot);
         tracker?.finish("", {});
         onFail(msg || t("ai-summary-slot.request-failed"));

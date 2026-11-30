@@ -8,6 +8,7 @@
   var API = "/api/plugin/" + __PLUGIN_ID__;
   var state = { cards: [], pages: [], draft: null, page: "", pageName: "", error: "", timer: null };
   var root = null;
+  var canEdit = Boolean(window.__DEGOOG_AUTH__ && window.__DEGOOG_AUTH__.authenticated === true);
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -33,10 +34,28 @@
     return !window.matchMedia("(min-width: 768px)").matches;
   }
 
+  function lockOut() {
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    if (root) root.remove();
+    root = null;
+    main.classList.remove("has-dynacat");
+    main.style.paddingTop = "";
+  }
+
   function load(force) {
     return fetch(API + "/cards" + (force ? "?force=1" : "")).then(function (res) {
+      if (res.status === 401) {
+        lockOut();
+        throw new Error("You shall not pass!");
+      }
       return res.json();
     });
+  }
+
+  function ensureOk(res) {
+    if (!res.ok) throw new Error("status " + res.status);
+    return res;
   }
 
   function save() {
@@ -49,7 +68,7 @@
           return { key: card.key, visible: card.visible, span: card.span };
         }),
       }),
-    });
+    }).then(ensureOk);
   }
 
   function apply(data) {
@@ -71,6 +90,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ page: slug }),
     })
+      .then(ensureOk)
       .then(function () {
         return load(true);
       })
@@ -86,7 +106,15 @@
       return card.visible;
     });
     if (visible.length === 0) {
-      grid.appendChild(el("p", "dyn-empty", "Nothing picked yet. Use Customize to choose widgets."));
+      grid.appendChild(
+        el(
+          "p",
+          "dyn-empty",
+          canEdit
+            ? "Nothing picked yet. Use Customize to choose widgets."
+            : "Nothing picked yet. Sign in to Settings to choose widgets.",
+        ),
+      );
       return grid;
     }
     visible.forEach(function (card) {
@@ -221,7 +249,7 @@
     var bar = el("div", "dyn-bar");
     var label = el("div", "dyn-bar-label");
     label.appendChild(el("span", "dyn-bar-name", "Dynacat"));
-    if (state.pages.length > 0) label.appendChild(renderPageSelect());
+    if (canEdit && state.pages.length > 0) label.appendChild(renderPageSelect());
     else label.appendChild(el("span", "dyn-bar-page", state.pageName || state.page));
     bar.appendChild(label);
 
@@ -252,7 +280,7 @@
       refreshPicker();
     });
     customize.disabled = Boolean(state.draft) || !state.page;
-    tools.appendChild(customize);
+    if (canEdit) tools.appendChild(customize);
     bar.appendChild(tools);
 
     root.appendChild(bar);
@@ -262,7 +290,15 @@
       return;
     }
     if (!state.page) {
-      root.appendChild(el("p", "dyn-empty", "Pick a Dynacat page to build your dashboard from."));
+      root.appendChild(
+        el(
+          "p",
+          "dyn-empty",
+          canEdit
+            ? "Pick a Dynacat page to build your dashboard from."
+            : "Sign in to Settings to pick a Dynacat page.",
+        ),
+      );
       return;
     }
     if (state.draft) root.appendChild(renderPicker());

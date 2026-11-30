@@ -1,0 +1,47 @@
+{
+  "reddit-engine": {
+    "name": "Reddit",
+    "settings": {
+      "sessionCookie": {
+        "label": "Cookie di sessione",
+        "placeholder": "eyJhbGciOiJSUzI1NiIs...",
+        "description": "Reddit risponde solo alle ricerche di account con accesso effettuato. Apri una finestra privata e accedi con un account Reddit secondario. Premi F12, apri Archiviazione (Firefox) o Applicazione (Chrome), poi Cookie > https://www.reddit.com, e copia il valore di reddit_session. Incollalo qui, poi chiudi la finestra privata senza uscire dall'account. Uscire chiude la sessione e il cookie smette di funzionare."
+      },
+      "cookieStatus": {
+        "label": "Scadenza del cookie"
+      },
+      "includeNsfw": {
+        "label": "Includi NSFW",
+        "description": "Mostra i post NSFW nei risultati di ricerca."
+      },
+      "sortBy": {
+        "label": "Ordina per",
+        "description": "Come ordinare i risultati di ricerca di Reddit."
+      }
+    },
+    "options": {
+      "sortBy": {
+        "hot": "Di tendenza",
+        "relevance": "Pertinenza",
+        "new": "Nuovi",
+        "top": "Più votati",
+        "comments": "Più commentati"
+      }
+    },
+    "status": {
+      "valid": "Questo cookie scade tra {days} giorni, il {date}.",
+      "soon": "Questo cookie scade tra {days} giorni, il {date}. Copiane uno nuovo a breve.",
+      "lastDay": "Questo cookie scade entro un giorno, il {date}. Copiane uno nuovo adesso.",
+      "expired": "Questo cookie è scaduto il {date}. Copiane uno nuovo per avere di nuovo i risultati di Reddit.",
+      "unknown": "Impossibile leggere la data di scadenza di questo cookie. Controlla di aver copiato tutto il valore di reddit_session."
+    },
+    "errors": {
+      "expired": "Il cookie di sessione di Reddit è scaduto il {date}. Incollane uno nuovo nelle impostazioni del motore Reddit.",
+      "rejected": "Reddit ha rifiutato il cookie di sessione. Potrebbe essere scaduto o la sessione potrebbe essere stata chiusa. Incollane uno nuovo nelle impostazioni del motore Reddit."
+    },
+    "result": {
+      "votes": "{n} voti",
+      "comments": "{n} commenti"
+    }
+  }
+}
