@@ -20,6 +20,7 @@ let _apiPassword = "";
 let _category = "";
 let _unreadOnly = false;
 let _showOnDesktop = false;
+let _gateBehindAuth = false;
 let _signProxyUrl = null;
 let _signFaviconUrl = null;
 let _template = "";
@@ -220,6 +221,14 @@ const _search = async (query, page, fetchFn) => {
 
 const _notConfigured = () => !_instanceUrl || !_username || !_apiPassword;
 
+const _isOpenTo = (context) => !_gateBehindAuth || context?.authenticated === true;
+
+const _shallNotPass = () =>
+  new Response(JSON.stringify({ error: "You shall not pass!" }), {
+    status: 401,
+    headers: { "Content-Type": "application/json" },
+  });
+
 const slot = {
   isClientExposed: false,
   name: "FreshRSS",
@@ -279,6 +288,14 @@ const slot = {
       description:
         "Display the feed on the home page on desktop too (horizontal scrolling).",
     },
+    {
+      key: "gateBehindAuth",
+      label: "Gate behind auth",
+      type: "toggle",
+      default: "false",
+      description:
+        "Only people signed in to Settings see your feed, on the home page and through the bang, and can mark articles as read.",
+    },
   ],
 
   async init(ctx) {
@@ -297,6 +314,8 @@ const slot = {
       settings.unreadOnly === true || settings.unreadOnly === "true";
     _showOnDesktop =
       settings.showOnDesktop === true || settings.showOnDesktop === "true";
+    _gateBehindAuth =
+      settings.gateBehindAuth === true || settings.gateBehindAuth === "true";
     _authToken = null;
     _authAt = 0;
     _writeToken = null;
@@ -306,6 +325,7 @@ const slot = {
   },
 
   async execute(args, context) {
+    if (!_isOpenTo(context)) return { title: "FreshRSS", html: "" };
     const fetchFn = context?.fetch || fetch;
     const page = context?.page ?? 1;
     const query = args.trim();
@@ -333,11 +353,46 @@ const slot = {
   },
 };
 
+const FEED_ITEM_SCHEMA = {
+  type: "object",
+  properties: {
+    id: { type: "string", description: "freshrss-slot.api.item.id" },
+    title: { type: "string" },
+    url: { type: "string" },
+    snippet: { type: "string" },
+    source: { type: "string", description: "freshrss-slot.api.item.source" },
+    thumbnail: { type: "string", description: "freshrss-slot.api.item.thumbnail" },
+    favicon: { type: "string" },
+    pubDate: { type: "string", format: "date-time", nullable: true },
+  },
+};
+
 const routes = [
   {
     method: "get",
     path: "/feed",
-    handler: async (req) => {
+    doc: {
+      summary: "freshrss-slot.api.feed.summary",
+      description: "freshrss-slot.api.feed.description",
+      query: {
+        type: "object",
+        properties: {
+          page: { type: "integer", minimum: 1, default: 1, description: "freshrss-slot.api.feed.page" },
+        },
+        required: [],
+      },
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          results: { type: "array", items: FEED_ITEM_SCHEMA },
+          showOnDesktop: { type: "boolean" },
+          cardTemplate: { type: "string", description: "freshrss-slot.api.feed.cardTemplate" },
+        },
+      },
+    },
+    handler: async (req, context) => {
+      if (!_isOpenTo(context)) return _shallNotPass();
       const empty = {
         results: [],
         showOnDesktop: _showOnDesktop,
@@ -374,7 +429,27 @@ const routes = [
   {
     method: "post",
     path: "/mark-read",
-    handler: async (req) => {
+    doc: {
+      summary: "freshrss-slot.api.markRead.summary",
+      description: "freshrss-slot.api.markRead.description",
+      body: {
+        type: "object",
+        properties: {
+          id: { type: "string", description: "freshrss-slot.api.item.id" },
+        },
+        required: ["id"],
+      },
+      bodyType: "json",
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          ok: { type: "boolean" },
+        },
+      },
+    },
+    handler: async (req, context) => {
+      if (!_isOpenTo(context)) return _shallNotPass();
       const json = { "Content-Type": "application/json" };
       try {
         const { id } = await req.json();
@@ -405,7 +480,13 @@ const routes = [
   {
     method: "get",
     path: "/feed/stream",
-    handler: async () => {
+    doc: {
+      summary: "freshrss-slot.api.stream.summary",
+      description: "freshrss-slot.api.stream.description",
+      response: "sse",
+    },
+    handler: async (_req, context) => {
+      if (!_isOpenTo(context)) return _shallNotPass();
       const encoder = new TextEncoder();
       const stream = new ReadableStream({
         async start(controller) {

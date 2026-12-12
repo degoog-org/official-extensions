@@ -152,6 +152,27 @@ export const routes = [
   {
     method: "get",
     path: "/eval",
+    doc: {
+      summary: "math-slot.api.eval.summary",
+      description: "math-slot.api.eval.description",
+      query: {
+        type: "object",
+        properties: {
+          expr: { type: "string", example: "sqrt(16) + 2^3", description: "math-slot.api.eval.expr" },
+        },
+        required: ["expr"],
+      },
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          ok: { type: "boolean" },
+          result: { type: "string", description: "math-slot.api.eval.result" },
+          raw: { type: "string", description: "math-slot.api.eval.raw" },
+          error: { type: "string", enum: ["empty", "too-long", "eval-failed"] },
+        },
+      },
+    },
     handler: async (req) => {
       const expr = new URL(req.url).searchParams.get("expr") || "";
       if (!expr.trim()) return _json({ ok: false, error: "empty" }, 400);

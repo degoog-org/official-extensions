@@ -1,5 +1,4 @@
-const AUTH_PATH = "/api/settings/auth";
-const TRANSPORT_TEST_PATH = "/api/extensions/transports";
+const TEST_URL = "https://example.com";
 const STATUS_TTL_MS = 24 * 60 * 60 * 1000;
 const CONTROL_TTL_MS = 60 * 1000;
 const DISCOVERY_NAMESPACE = "transport:4play:discovery";
@@ -11,13 +10,14 @@ const ACK_WAIT_MS = 10_000;
 const ACK_POLL_MS = 250;
 const STREAM_TICK_MS = 1500;
 const STREAM_HEARTBEAT_MS = 5000;
-const STREAM_RECHECK_MS = 60_000;
+const STREAM_RENEW_MS = 60_000;
 
 let template = "";
 let useCacheFn = null;
 let proxies = null;
 let firefoxUrl = "";
 let accessMode = "admin";
+let outgoingFetch = null;
 let pluginApiBase = "";
 let transportChoice = "";
 
@@ -41,112 +41,15 @@ const statusCacheFor = (name) =>
 const controlCacheFor = (name) =>
   useCacheFn ? useCacheFn(`transport:${name}:control`, CONTROL_TTL_MS) : null;
 
-const DEFAULT_PORT = 4444;
+const UNAUTHORIZED = "You shall not pass!";
 
-const apiBaseFor = (reqUrl) => {
-  const url = new URL(reqUrl);
-  const base = url.pathname.split("/api/plugin/")[0];
-  return `${url.origin}${base}`;
-};
+const isOpenTo = (context) =>
+  accessMode === "open" ||
+  (accessMode === "admin" && context?.authenticated === true);
 
-const loopbackBase = (reqUrl) => {
-  const port = Number(process.env.DEGOOG_PORT) || DEFAULT_PORT;
-  const base = new URL(reqUrl).pathname.split("/api/plugin/")[0];
-  return `http://127.0.0.1:${port}${base}`;
-};
-
-const selfBases = (reqUrl) => [loopbackBase(reqUrl), apiBaseFor(reqUrl)];
-
-const overSelf = async (req, run) => {
-  let lastError = null;
-  for (const base of selfBases(req.url)) {
-    try {
-      return await run(base);
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError || new Error("no reachable api base");
-};
-
-const SETTINGS_TOKEN_COOKIE = "settings-token";
-
-const tokenFromCookie = (req) => {
-  const raw = req.headers.get("cookie");
-  if (!raw) return "";
-
-  const match = raw
-    .split(";")
-    .find((part) => part.trim().startsWith(`${SETTINGS_TOKEN_COOKIE}=`));
-  return match?.split("=")[1]?.trim() || "";
-};
-
-const tokenFromHeader = (req) => req.headers.get("x-settings-token") || "";
-
-const tokenCandidates = (req) =>
-  [tokenFromCookie(req), tokenFromHeader(req)].filter(Boolean);
-
-const authHeadersForToken = (token) => {
-  return token ? { "x-settings-token": token } : {};
-};
-
-const authHeaders = (req) => authHeadersForToken(tokenCandidates(req)[0] || "");
-
-const VERDICT = Object.freeze({
-  GRANTED: "granted",
-  DENIED: "denied",
-  UNREACHABLE: "unreachable",
-});
-
-const askAuth = async (base, req, token) => {
-  const cookie = req.headers.get("cookie");
-  const res = await fetch(`${base}${AUTH_PATH}`, {
-    headers: {
-      Accept: "application/json",
-      ...(cookie ? { cookie } : {}),
-      ...authHeadersForToken(token),
-    },
-  });
-  if (!res.ok) return false;
-  if (!(res.headers.get("content-type") || "").includes("application/json")) return false;
-  const data = await res.json().catch(() => null);
-  return data?.valid === true;
-};
-
-const gandalfVerdict = async (req) => {
-  const candidates = tokenCandidates(req);
-  const tokens = candidates.length > 0 ? candidates : [""];
-  let reached = false;
-
-  for (const base of selfBases(req.url)) {
-    for (const token of tokens) {
-      try {
-        if (await askAuth(base, req, token)) return VERDICT.GRANTED;
-        reached = true;
-      } catch (error) {
-        log(`auth check via ${base} failed: ${error?.message || error}`);
-      }
-    }
-    if (reached) break;
-  }
-
-  return reached ? VERDICT.DENIED : VERDICT.UNREACHABLE;
-};
-
-const accessDecision = async (req) => {
-  if (accessMode === "open") return { ok: true };
-  if (accessMode === "locked") return { ok: false, status: 403 };
-
-  const verdict = await gandalfVerdict(req);
-  if (verdict === VERDICT.GRANTED) return { ok: true };
-  if (verdict === VERDICT.UNREACHABLE) {
-    return {
-      ok: false,
-      status: 503,
-      error: "could not reach the settings auth endpoint to verify admin access",
-    };
-  }
-  return { ok: false, status: 401, error: "You shall not pass!" };
+const lockReason = (context) => {
+  if (accessMode === "locked") return "settings";
+  return isOpenTo(context) ? "" : "admin";
 };
 
 const discoveredTransports = async () => {
@@ -275,9 +178,11 @@ const snapshot = async () => {
   };
 };
 
-const guarded = (handler) => async (req) => {
-  const access = await accessDecision(req);
-  if (!access.ok) return jsonResponse({ error: access.error }, access.status);
+const guarded = (handler) => async (req, context) => {
+  if (accessMode === "locked") {
+    return jsonResponse({ error: "the 4play status view is locked in plugin settings" }, 403);
+  }
+  if (!isOpenTo(context)) return jsonResponse({ error: UNAUTHORIZED }, 401);
   if (!useCacheFn) {
     log("useCache was never provided by the app; cannot reach the transport");
     return jsonResponse({ error: "cache unavailable" }, 503);
@@ -293,7 +198,7 @@ const streamHandler = async (req) => {
   let beat = null;
   let last = "";
   let closed = false;
-  let checkedAt = Date.now();
+  const openedAt = Date.now();
 
   const stop = () => {
     closed = true;
@@ -313,16 +218,13 @@ const streamHandler = async (req) => {
       };
       const tick = async () => {
         if (closed) return;
-        if (Date.now() - checkedAt > STREAM_RECHECK_MS) {
-          checkedAt = Date.now();
-          if (!(await accessDecision(req)).ok) {
-            send("event: locked\ndata: {}\n\n");
-            stop();
-            try {
-              controller.close();
-            } catch {}
-            return;
-          }
+        if (Date.now() - openedAt > STREAM_RENEW_MS) {
+          send("event: renew\ndata: {}\n\n");
+          stop();
+          try {
+            controller.close();
+          } catch {}
+          return;
         }
         try {
           const payload = JSON.stringify(await snapshot());
@@ -357,30 +259,26 @@ const streamHandler = async (req) => {
   });
 };
 
-const pingHandler = async (req) => {
+const pingHandler = async () => {
   const resolved = await resolveTransport();
   if (!resolved.name) {
     return jsonResponse({ error: "no 4play transport found" }, 404);
   }
+  if (!outgoingFetch) {
+    log("fetch was never provided by the app; cannot wake the transport");
+    return jsonResponse({ error: "fetch unavailable" }, 503);
+  }
 
   try {
-    const res = await overSelf(req, (base) =>
-      fetch(
-        `${base}${TRANSPORT_TEST_PATH}/${encodeURIComponent(resolved.name)}/test`,
-        { method: "POST", headers: authHeaders(req) },
-      ),
-    );
-    const data = await res.json().catch(() => ({}));
-    log(
-      `wake fetch through ${resolved.name}: ${data?.ok ? "ok" : `failed (${data?.message || res.status})`}`,
-    );
-    return jsonResponse(
-      { ok: Boolean(data?.ok), transport: resolved.name, message: data?.message || null },
-      200,
-    );
+    const res = await outgoingFetch(TEST_URL, {}, resolved.name);
+    await res.body?.cancel().catch(() => {});
+    const message = res.ok ? `OK (${res.status})` : `HTTP ${res.status}`;
+    log(`wake fetch through ${resolved.name}: ${res.ok ? "ok" : `failed (${message})`}`);
+    return jsonResponse({ ok: res.ok, transport: resolved.name, message }, 200);
   } catch (error) {
-    log(`wake fetch through ${resolved.name} failed: ${error?.message || error}`);
-    return jsonResponse({ error: "wake fetch failed" }, 502);
+    const message = error?.message || String(error);
+    log(`wake fetch through ${resolved.name} failed: ${message}`);
+    return jsonResponse({ ok: false, transport: resolved.name, message }, 200);
   }
 };
 
@@ -448,11 +346,33 @@ const clearHandler = async (req) => {
   );
 };
 
+const SNAPSHOT_SCHEMA = {
+  type: "object",
+  properties: {
+    ok: { type: "boolean" },
+    transport: { type: "string", nullable: true, description: "Name of the 4play transport being reported on, null when none has announced itself." },
+    status: { type: "object", nullable: true, description: "Status the transport last published, with its sessions, taggedAlong origins and the proxy each one rides." },
+    candidates: { type: "array", items: { type: "string" }, description: "4play transports that have announced themselves." },
+    firefoxUrl: { type: "string", description: "Link to the Firefox running the 4play extension, empty when not set." },
+    proxies: { type: "object", nullable: true, description: "Proxy lineup from the app, null when unavailable." },
+    hint: { type: "string", nullable: true, description: "What to do next when there is nothing to report yet." },
+  },
+};
+
+const OUTCOME_SCHEMA = {
+  type: "object",
+  properties: {
+    ok: { type: "boolean" },
+    transport: { type: "string" },
+    message: { type: "string", nullable: true },
+  },
+};
+
 export default {
   isClientExposed: false,
   name: "4play status",
   description:
-    "Live status of the 4play transport, with its connection, warmed origins, the proxy each one rides, blocked sessions and open captchas. Admin only.",
+    "Live status of the 4play transport, with its connection, warmed origins, the proxy each one rides, blocked sessions and open captchas.",
   trigger: TRIGGER,
   aliases: ["fourplay"],
 
@@ -464,7 +384,7 @@ export default {
       options: ["admin", "open", "locked"],
       default: "admin",
       description:
-        "admin needs a valid settings session. open lets anyone who can run the bang view and clear 4play status. locked turns the status API off for everyone.",
+        "admin only lets people signed in to Settings view, test and clear 4play status. open lets anyone who can run the bang use the card. locked turns the status API off for everyone.",
     },
     {
       key: "transportName",
@@ -496,10 +416,70 @@ export default {
   },
 
   routes: [
-    { method: "get", path: "/status", handler: guarded(statusHandler), rateLimit: true },
-    { method: "get", path: "/stream", handler: guarded(streamHandler), rateLimit: true },
-    { method: "post", path: "/ping", handler: guarded(pingHandler), rateLimit: true },
-    { method: "post", path: "/clear", handler: guarded(clearHandler), rateLimit: true },
+    {
+      method: "get",
+      path: "/status",
+      handler: guarded(statusHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Current 4play status",
+        description: "Snapshot of the selected 4play transport. Answers 403 when the status view is locked in settings and 401 when it is admin only and the caller is not signed in.",
+        response: "json",
+        responseSchema: SNAPSHOT_SCHEMA,
+      },
+    },
+    {
+      method: "get",
+      path: "/stream",
+      handler: guarded(streamHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Live 4play status stream",
+        description: "Server-sent events carrying the same snapshot as /status each time it changes, with keepalive comments every 5 seconds and a renew event after 60 seconds, when the client should reconnect.",
+        response: "sse",
+      },
+    },
+    {
+      method: "post",
+      path: "/ping",
+      handler: guarded(pingHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Wake the 4play transport",
+        description: "Fetches https://example.com through the transport so it wakes up and publishes its status. Takes no body.",
+        response: "json",
+        responseSchema: OUTCOME_SCHEMA,
+      },
+    },
+    {
+      method: "post",
+      path: "/clear",
+      handler: guarded(clearHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Clear 4play sessions or captchas",
+        description: "Asks the 4play browser extension to clear state and waits up to 10 seconds for it to confirm. Answers 202 with pending true when it does not answer in time.",
+        body: {
+          type: "object",
+          properties: {
+            scope: { type: "string", enum: CLEAR_SCOPES, description: "all clears everything, session clears one session and captcha clears open captchas." },
+            key: { type: "string", description: "Session to clear, required when scope is session." },
+            tabId: { type: "integer", description: "Only with scope captcha, the browser tab whose captcha to clear." },
+          },
+          required: ["scope"],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: {
+          ...OUTCOME_SCHEMA,
+          properties: {
+            ...OUTCOME_SCHEMA.properties,
+            pending: { type: "boolean", description: "True when the extension did not confirm within 10 seconds." },
+          },
+        },
+        destructive: true,
+      },
+    },
   ],
 
   init(ctx) {
@@ -507,6 +487,7 @@ export default {
     useCacheFn = ctx.useCache;
     proxies = ctx.proxies || null;
     pluginApiBase = ctx.apiBase || "";
+    outgoingFetch = ctx.fetch || null;
   },
 
   configure(settings) {
@@ -516,10 +497,12 @@ export default {
     firefoxUrl = String(settings?.firefoxUrl || "").trim();
   },
 
-  execute() {
+  execute(_args, context) {
     return {
       title: "4play status",
-      html: template.replace("{{apiBase}}", pluginApiBase),
+      html: template
+        .replace("{{apiBase}}", pluginApiBase)
+        .replace("{{locked}}", lockReason(context)),
     };
   },
 };

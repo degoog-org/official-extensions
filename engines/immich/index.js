@@ -22,6 +22,20 @@ export default class ImmichEngine {
     {
       method: "get",
       path: "/thumb",
+      doc: {
+        summary: "immich-engine.api.thumb.summary",
+        description: "immich-engine.api.thumb.description",
+        query: {
+          type: "object",
+          properties: {
+            id: { type: "string", format: "uuid", description: "immich-engine.api.thumb.id" },
+            sig: { type: "string", description: "immich-engine.api.thumb.sig" },
+            size: { type: "string", enum: SIZES, description: "immich-engine.api.thumb.size" },
+          },
+          required: ["id", "sig"],
+        },
+        response: "image",
+      },
       handler: (req) => this.serveThumb(req),
     },
   ];

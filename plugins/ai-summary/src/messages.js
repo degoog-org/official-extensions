@@ -1,6 +1,6 @@
 import { ChatRole } from "../providers/index.js";
 
-const CHAT_ROLES = new Set(Object.values(ChatRole));
+const CHAT_ROLES = new Set([ChatRole.System, ChatRole.User, ChatRole.Assistant]);
 const FOLLOWUP_OPENER = "Summarise the search results.";
 
 export const cleanChatMessages = (raw) => {

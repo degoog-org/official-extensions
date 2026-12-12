@@ -1,4 +1,6 @@
-import { ChunkKind, pickAdapter, sessionTag } from "../providers/index.js";
+import { adapterSupportsTools, ChunkKind, pickAdapter, sessionTag } from "../providers/index.js";
+import { listTools, mcpEnabled } from "./mcp.js";
+import { newSourceBook, runToolLoop } from "./tools.js";
 
 const LOG_NS = "ai-summary:pipeline";
 const THINK_ONLY_MS = 45_000;
@@ -24,11 +26,20 @@ const pump = async (iter, controller) => {
   let finishReason;
   let text = "";
   for await (const ch of iter) {
-    if (ch.kind === ChunkKind.Text) {
+    if (ch.kind === ChunkKind.Discard) {
+      text = "";
+      writeSse(controller, "discard", {});
+    } else if (ch.kind === ChunkKind.Text) {
       text += ch.text;
       writeSse(controller, "delta", { text: ch.text });
     } else if (ch.kind === ChunkKind.Thinking) {
       writeSse(controller, "thinking", { text: ch.text });
+    } else if (ch.kind === ChunkKind.ToolStatus) {
+      writeSse(controller, "tool", ch.status);
+    } else if (ch.kind === ChunkKind.ToolResult) {
+      writeSse(controller, "tool_result", ch.result);
+    } else if (ch.kind === ChunkKind.Sources) {
+      writeSse(controller, "sources", { sources: ch.sources });
     } else if (ch.kind === ChunkKind.Error) {
       errored = true;
       writeSse(controller, "error", { message: ch.message });
@@ -39,13 +50,38 @@ const pump = async (iter, controller) => {
   return { finishReason, errored, text };
 };
 
-export const runStream = (messages, maxTokens, cacheKey, settings, cache, sessionSeed = "", language = "") => {
+const _toolsFor = async (settings, signal) => {
+  if (!adapterSupportsTools(settings.provider, settings.openAICompatProvider) || !mcpEnabled(settings.mcp)) return [];
+  try {
+    return await listTools(settings.mcp, signal);
+  } catch (err) {
+    console.warn(LOG_NS, "MCP tools unavailable, answering without them", err?.message ?? err);
+    return [];
+  }
+};
+
+export const runStream = ({
+  messages,
+  withTools = null,
+  maxTokens,
+  cacheKey = null,
+  settings,
+  cache,
+  sessionSeed = "",
+  language = "",
+  sources = [],
+}) => {
   const adapter = pickAdapter(settings.provider, settings.openAICompatProvider);
   const abort = new AbortController();
   const timeout = setTimeout(() => abort.abort(), settings.timeoutMs);
+  let cancelled = false;
 
   const body = new ReadableStream({
-    async start(controller) {
+    async start(rawController) {
+      const controller = {
+        enqueue: (chunk) => { if (!cancelled) rawController.enqueue(chunk); },
+        close: () => { if (!cancelled) rawController.close(); },
+      };
       let watchdog = null;
       try {
         if (cacheKey && cache) {
@@ -56,35 +92,45 @@ export const runStream = (messages, maxTokens, cacheKey, settings, cache, sessio
             return;
           }
         }
+        const tools = withTools ? await _toolsFor(settings, abort.signal) : [];
+        const toolsOn = tools.length > 0;
         if (settings.disableThinking) {
           watchdog = setTimeout(() => {
             console.warn(LOG_NS, "no text within window, aborting");
             abort.abort();
           }, THINK_ONLY_MS);
         }
-        const iter = adapter.stream(
-          {
-            baseUrl: settings.baseUrl,
-            model: settings.model,
-            apiKey: settings.apiKey,
-            extraHeaders: settings.extraHeaders,
-            sessionId: sessionTag(sessionSeed),
-          },
-          messages,
-          {
-            maxTokens,
-            enableThinking: settings.enableThinking,
-            disableThinking: settings.disableThinking,
-            reasoningEffort: settings.reasoningEffort,
-            tokenParam: settings.tokenParam,
-            sendBrowserLanguage: settings.sendBrowserLanguage,
-            language,
-            signal: abort.signal,
-          },
-        );
+        const config = {
+          baseUrl: settings.baseUrl,
+          model: settings.model,
+          apiKey: settings.apiKey,
+          extraHeaders: settings.extraHeaders,
+          sessionId: sessionTag(sessionSeed),
+        };
+        const opts = {
+          maxTokens,
+          enableThinking: settings.enableThinking,
+          disableThinking: settings.disableThinking,
+          reasoningEffort: settings.reasoningEffort,
+          tokenParam: settings.tokenParam,
+          sendBrowserLanguage: settings.sendBrowserLanguage,
+          language,
+          signal: abort.signal,
+        };
+        const iter = toolsOn
+          ? runToolLoop({
+              streamRound: (history, offered, toolChoice) =>
+                adapter.stream(config, history, { ...opts, tools: offered, toolChoice }),
+              messages: withTools(messages),
+              tools,
+              mcp: settings.mcp,
+              book: newSourceBook(sources),
+              signal: abort.signal,
+            })
+          : adapter.stream(config, messages, opts);
         const wrapped = (async function* () {
           for await (const ch of iter) {
-            if (ch.kind === ChunkKind.Text && watchdog) {
+            if (watchdog && (ch.kind === ChunkKind.Text || ch.kind === ChunkKind.ToolStatus)) {
               clearTimeout(watchdog);
               watchdog = null;
             }
@@ -104,8 +150,9 @@ export const runStream = (messages, maxTokens, cacheKey, settings, cache, sessio
             console.warn(LOG_NS, "cache set failed", err);
           }
         }
-        writeSse(controller, "done", { finishReason: out.finishReason ?? "stop" });
+        writeSse(controller, "done", { finishReason: out.finishReason ?? "stop", tools: toolsOn });
       } catch (err) {
+        if (cancelled) return;
         console.warn(LOG_NS, "stream failed", err);
         try { writeSse(controller, "error", { message: "Stream failed" }); } catch {}
       } finally {
@@ -115,6 +162,7 @@ export const runStream = (messages, maxTokens, cacheKey, settings, cache, sessio
       }
     },
     cancel() {
+      cancelled = true;
       clearTimeout(timeout);
       abort.abort();
     },

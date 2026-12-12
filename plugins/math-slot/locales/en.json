@@ -9,6 +9,15 @@
     },
     "template": {
       "equals": "="
+    },
+    "api": {
+      "eval": {
+        "summary": "Evaluate a math expression",
+        "description": "Evaluates the expression with the mathjs API. Expressions over 120 characters are rejected.",
+        "expr": "The expression to evaluate.",
+        "result": "The result, formatted for display.",
+        "raw": "The result as mathjs returned it."
+      }
     }
   }
 }

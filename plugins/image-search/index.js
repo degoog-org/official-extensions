@@ -1021,18 +1021,87 @@ export default {
   },
 
   routes: [
-    { method: "get", path: "/config", handler: _config },
+    {
+      method: "get",
+      path: "/config",
+      handler: _config,
+      doc: {
+        summary: `${ID}.api.config.summary`,
+        description: `${ID}.api.config.description`,
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            model: { type: "string" },
+            revision: { type: "string" },
+            device: { type: "string", enum: DEVICES },
+            gpuDtype: { type: "string", enum: DTYPES },
+            wasmDtype: { type: "string", enum: DTYPES },
+            weakMatches: { type: "string", enum: WEAK_MODES },
+            matchThreshold: { type: "number", minimum: 0, maximum: 1 },
+            sameThreshold: { type: "number", minimum: 0, maximum: 1 },
+            textWeight: { type: "number" },
+            batchSize: { type: "integer" },
+            fetchConcurrency: { type: "integer" },
+            rank: { type: "boolean" },
+          },
+        },
+      },
+    },
     {
       method: "get",
       path: "/runtime",
       handler: (req) =>
         _runtimeFile(req, new URL(req.url).searchParams.get("f") ?? ""),
+      doc: {
+        summary: `${ID}.api.runtime.summary`,
+        description: `${ID}.api.runtime.description`,
+        query: {
+          type: "object",
+          properties: {
+            f: {
+              type: "string",
+              enum: RUNTIME_NAMES,
+              description: `${ID}.api.runtime.f`,
+            },
+          },
+          required: ["f"],
+        },
+        response: "binary",
+      },
     },
-    { method: "get", path: "/model", handler: _modelFile },
+    {
+      method: "get",
+      path: "/model",
+      handler: _modelFile,
+      doc: {
+        summary: `${ID}.api.model.summary`,
+        description: `${ID}.api.model.description`,
+        query: {
+          type: "object",
+          properties: {
+            f: {
+              type: "string",
+              example: "config.json",
+              description: `${ID}.api.model.f`,
+            },
+            m: { type: "string", description: `${ID}.api.model.m` },
+            r: { type: "string", description: `${ID}.api.model.r` },
+          },
+          required: ["f"],
+        },
+        response: "binary",
+      },
+    },
     ...ORT_FILES.map((name) => ({
       method: "get",
       path: `/ort/${name}`,
       handler: (req) => _runtimeFile(req, name),
+      doc: {
+        summary: `${ID}.api.ort.summary`,
+        description: `${ID}.api.ort.description`,
+        response: name.endsWith(".wasm") ? "binary" : "javascript",
+      },
     })),
   ],
 };

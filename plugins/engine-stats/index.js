@@ -13,6 +13,7 @@ export const TRIGGER = "engine-stats";
 
 let _template = "";
 let _defaultWindow = DEFAULT_WINDOW;
+let _gateBehindAuth = false;
 
 const log = (msg, err) => {
   if (err) console.warn(`[engine-stats] ${msg}`, err);
@@ -27,35 +28,13 @@ const pickWindow = (args) => {
 
 const windowMs = (label) => parseInt(label, 10) * BUCKET_MS;
 
-const applySettings = (settings) => {
-  setRetention(settings?.retentionHours ?? 48);
-  const wanted = String(settings?.defaultWindow ?? DEFAULT_WINDOW);
-  _defaultWindow = WINDOWS.includes(wanted) ? wanted : DEFAULT_WINDOW;
-};
+const isOpenTo = (context) => !_gateBehindAuth || context?.authenticated === true;
 
 export const plugin = {
   id: "engine-stats",
   name: "Engine stats",
   description:
     "Records per-engine response times, failure rates and result counts, then shows them with !engine-stats.",
-  settingsSchema: [
-    {
-      key: "retentionHours",
-      label: "Retention (hours)",
-      type: "number",
-      default: "48",
-      description:
-        "How much history to keep. Older hourly buckets are dropped. Max 336.",
-    },
-    {
-      key: "defaultWindow",
-      label: "Default window",
-      type: "select",
-      default: DEFAULT_WINDOW,
-      options: WINDOWS,
-      description: "Window shown when !engine-stats is used without an argument.",
-    },
-  ],
 };
 
 export const interceptor = {
@@ -63,10 +42,6 @@ export const interceptor = {
   name: "Engine stats recorder",
   description: "Passive recorder for per-engine search telemetry.",
   priority: -100,
-
-  configure(settings) {
-    applySettings(settings);
-  },
 
   async init() {
     await loadStats();
@@ -93,8 +68,39 @@ export const command = {
   aliases: ["enginestats", "estats"],
   naturalLanguagePhrases: ["engine stats", "engine statistics", "engine health"],
 
+  settingsSchema: [
+    {
+      key: "retentionHours",
+      label: "Retention (hours)",
+      type: "number",
+      default: "48",
+      description:
+        "How much history to keep. Older hourly buckets are dropped. Max 336.",
+    },
+    {
+      key: "defaultWindow",
+      label: "Default window",
+      type: "select",
+      default: DEFAULT_WINDOW,
+      options: WINDOWS,
+      description: "Window shown when !engine-stats is used without an argument.",
+    },
+    {
+      key: "gateBehindAuth",
+      label: "Gate behind auth",
+      type: "toggle",
+      default: "false",
+      description:
+        "Only people signed in to Settings can see the stats. Recording keeps running for every search either way.",
+    },
+  ],
+
   configure(settings) {
-    applySettings(settings);
+    setRetention(settings?.retentionHours ?? 48);
+    const wanted = String(settings?.defaultWindow ?? DEFAULT_WINDOW);
+    _defaultWindow = WINDOWS.includes(wanted) ? wanted : DEFAULT_WINDOW;
+    _gateBehindAuth =
+      settings?.gateBehindAuth === true || settings?.gateBehindAuth === "true";
   },
 
   async init(ctx) {
@@ -102,7 +108,8 @@ export const command = {
     await loadStats();
   },
 
-  async execute(args) {
+  async execute(args, context) {
+    if (!isOpenTo(context)) return { title: "Engine stats", html: "" };
     const label = pickWindow(args);
     const rows = snapshot(windowMs(label));
 

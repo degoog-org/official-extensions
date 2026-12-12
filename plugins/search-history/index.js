@@ -10,6 +10,15 @@ const HISTORY_PATH = join(process.cwd(), "data", "history.json");
 const PER_PAGE = 20;
 let maxEntries = 1000;
 let apiBase = "";
+let gateBehindAuth = false;
+
+const _isOpenTo = (context) => !gateBehindAuth || context?.authenticated === true;
+
+const _shallNotPass = () =>
+  new Response(JSON.stringify({ error: "You shall not pass!" }), {
+    status: 401,
+    headers: { "Content-Type": "application/json" },
+  });
 
 const _getDataDir = () => {
   return join(process.cwd(), "data");
@@ -51,6 +60,15 @@ const _formatTimestamp = (ts) => {
   });
 }
 
+const HISTORY_ENTRY_SCHEMA = {
+  type: "object",
+  properties: {
+    id: { type: "string", description: "search-history-command.api.entry.id" },
+    entry: { type: "string", description: "search-history-command.api.entry.entry" },
+    timestamp: { type: "string", format: "date-time", description: "search-history-command.api.entry.timestamp" },
+  },
+};
+
 export default {
   isClientExposed: false,
   name: "Search history",
@@ -67,6 +85,13 @@ export default {
       placeholder: "1000",
       description: "Maximum number of history entries to keep (oldest removed when exceeded).",
     },
+    {
+      key: "gateBehindAuth",
+      label: "Gate behind auth",
+      type: "toggle",
+      default: "false",
+      description: "Only people signed in to Settings can read, add to or delete the history. Everyone else's searches are not recorded.",
+    },
   ],
 
   init(ctx) {
@@ -76,9 +101,11 @@ export default {
   configure(settings) {
     const n = parseInt(settings.maxEntries, 10);
     maxEntries = Number.isFinite(n) && n > 0 ? Math.min(100000, n) : 1000;
+    gateBehindAuth = settings.gateBehindAuth === true || settings.gateBehindAuth === "true";
   },
 
   async execute(args, context) {
+    if (!_isOpenTo(context)) return { title: "Search history", html: "" };
     const pageFromArgs = parseInt(String(args || "").trim(), 10);
     const pageNum = Math.max(1, context?.page ?? (Number.isFinite(pageFromArgs) ? pageFromArgs : 1));
     const entries = await _loadHistory();
@@ -107,7 +134,21 @@ export default {
     {
       method: "get",
       path: "/list",
-      handler: async (req) => {
+      doc: {
+        summary: "search-history-command.api.list.summary",
+        description: "search-history-command.api.list.description",
+        query: {
+          type: "object",
+          properties: {
+            limit: { type: "integer", minimum: 1, maximum: 100, description: "search-history-command.api.list.limit" },
+          },
+          required: [],
+        },
+        response: "json",
+        responseSchema: { type: "array", items: HISTORY_ENTRY_SCHEMA },
+      },
+      handler: async (req, context) => {
+        if (!_isOpenTo(context)) return _shallNotPass();
         const url = new URL(req.url);
         const limitParam = url.searchParams.get("limit");
         const limit = limitParam ? Math.min(100, Math.max(1, parseInt(limitParam, 10) || 10)) : null;
@@ -123,7 +164,22 @@ export default {
     {
       method: "post",
       path: "/append",
-      handler: async (req) => {
+      doc: {
+        summary: "search-history-command.api.append.summary",
+        description: "search-history-command.api.append.description",
+        body: {
+          type: "object",
+          properties: {
+            entry: { type: "string", description: "search-history-command.api.append.entry", example: "degoog" },
+          },
+          required: ["entry"],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: HISTORY_ENTRY_SCHEMA,
+      },
+      handler: async (req, context) => {
+        if (!_isOpenTo(context)) return _shallNotPass();
         let body;
         try {
           const text = await req.text();
@@ -167,7 +223,28 @@ export default {
     {
       method: "get",
       path: "/delete",
-      handler: async (req) => {
+      doc: {
+        summary: "search-history-command.api.delete.summary",
+        description: "search-history-command.api.delete.description",
+        query: {
+          type: "object",
+          properties: {
+            id: { type: "string", description: "search-history-command.api.delete.id" },
+            return: { type: "string", enum: ["bang"], description: "search-history-command.api.delete.return" },
+          },
+          required: ["id"],
+        },
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            ok: { type: "boolean" },
+          },
+        },
+        destructive: true,
+      },
+      handler: async (req, context) => {
+        if (!_isOpenTo(context)) return _shallNotPass();
         const url = new URL(req.url);
         const id = url.searchParams.get("id");
         const returnBang = url.searchParams.get("return") === "bang";

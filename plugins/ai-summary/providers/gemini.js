@@ -2,11 +2,75 @@ import { resolveProviderBaseUrl } from "./base-url.js";
 import { reasoningEffortField } from "./fields.js";
 import { withExtras } from "./headers.js";
 import { readSse } from "./sse.js";
-import { ChatRole, ChunkKind, GEMINI_DEFAULT_BASE, ProviderId, ReasoningEffort } from "./types.js";
+import { parseToolArgs } from "./tool-args.js";
+import { ChatRole, ChunkKind, GEMINI_DEFAULT_BASE, ProviderId, ReasoningEffort, ToolChoice } from "./types.js";
 
 const LOG_NS = "ai-summary:gemini";
 const LEGACY_MODEL = /^(models\/)?gemini-(1|2)(\.|-)/;
 const BAD_REQUEST = 400;
+const LOCAL_CALL_ID = "gemini-call-";
+const CALLING_MODE = Object.freeze({ [ToolChoice.Auto]: "AUTO", [ToolChoice.None]: "NONE" });
+const SCHEMA_KEYS = new Set([
+  "type",
+  "title",
+  "description",
+  "nullable",
+  "enum",
+  "items",
+  "properties",
+  "required",
+  "anyOf",
+  "minItems",
+  "maxItems",
+  "minLength",
+  "maxLength",
+  "minimum",
+  "maximum",
+  "pattern",
+]);
+
+const _schemaType = (type) => {
+  const types = Array.isArray(type) ? type : [type];
+  const real = types.filter((t) => typeof t === "string" && t !== "null");
+  return { type: real[0]?.toUpperCase(), nullable: real.length < types.length };
+};
+
+const _geminiSchema = (schema) => {
+  if (!schema || typeof schema !== "object" || Array.isArray(schema)) return schema;
+  const out = {};
+  for (const [key, value] of Object.entries(schema)) {
+    if (!SCHEMA_KEYS.has(key)) continue;
+    if (key === "properties") {
+      out.properties = Object.fromEntries(Object.entries(value ?? {}).map(([name, sub]) => [name, _geminiSchema(sub)]));
+    } else if (key === "items") out.items = _geminiSchema(value);
+    else if (key === "anyOf") out.anyOf = Array.isArray(value) ? value.map(_geminiSchema) : value;
+    else if (key === "type") {
+      const { type, nullable } = _schemaType(value);
+      if (type) out.type = type;
+      if (nullable) out.nullable = true;
+    } else out[key] = value;
+  }
+  return out;
+};
+
+const _modelParts = (m) => [
+  ...(m.content ? [{ text: m.content }] : []),
+  ...m.toolCalls.map((c) => ({
+    functionCall: {
+      name: c.name,
+      args: parseToolArgs(c.arguments) ?? {},
+      ...(c.id.startsWith(LOCAL_CALL_ID) ? {} : { id: c.id }),
+    },
+  })),
+];
+
+const _responsePart = (m) => ({
+  functionResponse: {
+    name: m.name,
+    response: { result: m.content },
+    ...(String(m.toolCallId ?? "").startsWith(LOCAL_CALL_ID) ? {} : { id: m.toolCallId }),
+  },
+});
 
 const toGeminiContents = (messages, systemAsUser = false) => {
   const contents = [];
@@ -14,6 +78,16 @@ const toGeminiContents = (messages, systemAsUser = false) => {
   for (const m of messages) {
     if (m.role === ChatRole.System) {
       system += (system ? "\n\n" : "") + m.content;
+      continue;
+    }
+    if (m.role === ChatRole.Tool) {
+      const last = contents.at(-1);
+      if (last?.role === "user" && last.parts.every((p) => p.functionResponse)) last.parts.push(_responsePart(m));
+      else contents.push({ role: "user", parts: [_responsePart(m)] });
+      continue;
+    }
+    if (m.toolCalls?.length) {
+      contents.push({ role: "model", parts: m.replay ?? _modelParts(m) });
       continue;
     }
     contents.push({
@@ -56,6 +130,16 @@ export const buildGeminiBody = (messages, opts, variant) => {
   if (variant.thinkingConfig) generationConfig.thinkingConfig = variant.thinkingConfig;
   const body = { contents, generationConfig };
   if (system) body.systemInstruction = { parts: [{ text: system }] };
+  if (opts.tools?.length) {
+    body.tools = [{
+      functionDeclarations: opts.tools.map((t) => ({
+        name: t.name,
+        description: t.description,
+        parameters: _geminiSchema(t.parameters),
+      })),
+    }];
+    body.toolConfig = { functionCallingConfig: { mode: CALLING_MODE[opts.toolChoice] ?? CALLING_MODE[ToolChoice.Auto] } };
+  }
   return body;
 };
 
@@ -114,6 +198,8 @@ export const streamGemini = async function* (config, messages, opts) {
     return;
   }
   let finishReason;
+  let spoken = "";
+  const callParts = [];
   for await (const ev of readSse(res.body)) {
     let payload;
     try {
@@ -124,14 +210,30 @@ export const streamGemini = async function* (config, messages, opts) {
     const cand = payload.candidates?.[0];
     if (!cand) continue;
     for (const part of cand.content?.parts ?? []) {
+      if (part.functionCall?.name) {
+        callParts.push(part);
+        continue;
+      }
       if (!part.text) continue;
       if (part.thought) {
         yield { kind: ChunkKind.Thinking, text: part.text };
       } else {
+        spoken += part.text;
         yield { kind: ChunkKind.Text, text: part.text };
       }
     }
     if (cand.finishReason) finishReason = cand.finishReason;
+  }
+  if (callParts.length) {
+    yield {
+      kind: ChunkKind.ToolCalls,
+      calls: callParts.map(({ functionCall: fc }, i) => ({
+        id: fc.id || `${LOCAL_CALL_ID}${i}`,
+        name: fc.name,
+        arguments: JSON.stringify(fc.args ?? {}),
+      })),
+      replay: [...(spoken ? [{ text: spoken }] : []), ...callParts],
+    };
   }
   yield { kind: ChunkKind.Done, finishReason };
 };
@@ -139,6 +241,7 @@ export const streamGemini = async function* (config, messages, opts) {
 export const geminiAdapter = {
   id: ProviderId.Gemini,
   stream: streamGemini,
+  supportsTools: true,
   settings: {
     label: "Google Gemini",
     requires: { baseUrl: false, apiKey: true },

@@ -11,6 +11,26 @@
       "showOnDesktop": {
         "label": "Show news on desktop",
         "description": "Display the news feed on the home page on desktop too (horizontal scrolling)."
+      },
+      "gateBehindAuth": {
+        "label": "Gate behind auth",
+        "description": "Only people signed in to Settings see your feeds, on the home page and through the bang."
+      }
+    },
+    "api": {
+      "item": {
+        "source": "Title of the feed the item came from.",
+        "thumbnail": "Proxied image URL, or empty."
+      },
+      "feed": {
+        "summary": "Latest feed items",
+        "description": "One page of items from every configured feed, newest first. Answers 401 when the feeds are gated behind auth and the caller is not signed in.",
+        "page": "Page number, 20 items per page.",
+        "cardTemplate": "HTML template the home page uses to render each item."
+      },
+      "stream": {
+        "summary": "Stream feed items",
+        "description": "Server-sent events: init with the display settings and card template, items as each feed arrives, then done. Reads up to 20 feeds."
       }
     }
   }

@@ -30,6 +30,31 @@
       "showOnDesktop": {
         "label": "Show on desktop",
         "description": "Display the feed on the home page on desktop too (horizontal scrolling)."
+      },
+      "gateBehindAuth": {
+        "label": "Gate behind auth",
+        "description": "Only people signed in to Settings see your feed, on the home page and through the bang, and can mark articles as read."
+      }
+    },
+    "api": {
+      "item": {
+        "id": "FreshRSS id of the article.",
+        "source": "Title of the feed the article came from.",
+        "thumbnail": "Proxied image URL, or empty."
+      },
+      "feed": {
+        "summary": "Latest FreshRSS articles",
+        "description": "One page of articles from FreshRSS, newest first. Comes back empty when the plugin is not configured or FreshRSS fails. Answers 401 when the feed is gated behind auth and the caller is not signed in.",
+        "page": "Page number, 20 articles per page.",
+        "cardTemplate": "HTML template the home page uses to render each article."
+      },
+      "markRead": {
+        "summary": "Mark an article as read",
+        "description": "Marks the article as read in FreshRSS."
+      },
+      "stream": {
+        "summary": "Stream FreshRSS articles",
+        "description": "Server-sent events: init with the display settings and card template, items with the articles, then done."
       }
     }
   }

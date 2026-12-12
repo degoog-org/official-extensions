@@ -217,6 +217,35 @@ export default {
     {
       method: "get",
       path: "/bangs",
+      doc: {
+        summary: "List custom bangs",
+        description: "Every configured custom bang, as saved in settings after clean-up.",
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            bangs: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  name: { type: "string" },
+                  shortcut: { type: "string", description: "Typed after ! to fire the bang." },
+                  url: { type: "string", description: "URL template, with {{{s}}} or %s where the query goes." },
+                  snapDomain: { type: "string" },
+                  regex: { type: "string" },
+                  naturalLanguage: { type: "boolean" },
+                  naturalLanguagePhrases: { type: "string", description: "Comma-separated phrases that fire the bang without !." },
+                  openSnap: { type: "boolean" },
+                  openBase: { type: "boolean" },
+                  encodeQuery: { type: "boolean" },
+                  spaceToPlus: { type: "boolean" },
+                },
+              },
+            },
+          },
+        },
+      },
       handler: async () => _json({ bangs }),
     },
   ],

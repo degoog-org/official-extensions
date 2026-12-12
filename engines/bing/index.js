@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchUrl, resolveAdlt } from "./request.js";
-import { parseResults } from "./parse.js";
+import { assertResultsRelate, assertUsableResultsPage, parseResults } from "./parse.js";
 
 export { regions } from "./const/regions.js";
 
@@ -25,6 +25,10 @@ export default class BingEngine {
       redirect: "follow",
     });
     context?.sentinel?.(response, this.name);
-    return parseResults(cheerio.load(await response.text()), this.name);
+    const $ = cheerio.load(await response.text());
+    assertUsableResultsPage($, query, context, this.name);
+    const results = parseResults($, this.name);
+    assertResultsRelate(results, query, context, this.name);
+    return results;
   }
 }

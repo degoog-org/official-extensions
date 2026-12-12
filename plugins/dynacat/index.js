@@ -19,6 +19,7 @@ let _page = "";
 let _showOnHome = true;
 let _showOnMobile = true;
 let _refreshSeconds = 60;
+let _gateBehindAuth = false;
 
 let _signProxyUrl = null;
 let _fetch = null;
@@ -38,6 +39,10 @@ const client = () =>
     password: _password,
     fetchFn: _fetch || fetch,
   });
+
+const isOpenTo = (context) => !_gateBehindAuth || context?.authenticated === true;
+
+const shallNotPass = () => json({ error: "You shall not pass!" }, 401);
 
 const activePage = async () => (await readSelectedPage()) || _page;
 
@@ -95,6 +100,15 @@ const listPages = async () => {
 
 const grid = (cards) =>
   `<div class="dyn-grid">${cards.map((card) => card.html).join("")}</div>`;
+
+const SAVED_SCHEMA = {
+  type: "object",
+  properties: {
+    ok: { type: "boolean" },
+    page: { type: "string", description: "Slug of the page the change applies to." },
+    error: { type: "string", description: "Present when ok is false." },
+  },
+};
 
 export default {
   name: "Dynacat",
@@ -158,6 +172,14 @@ export default {
       description: "How long degoog caches widget data before asking Dynacat again.",
     },
     {
+      key: "gateBehindAuth",
+      label: "Gate behind auth",
+      type: "toggle",
+      default: "false",
+      description:
+        "Only people signed in to Settings see the dashboard, on the home page and through the bang, and can change its page or layout.",
+    },
+    {
       key: "username",
       label: "Username",
       type: "text",
@@ -215,10 +237,13 @@ export default {
     _showOnMobile = enabled(settings.showOnMobile);
     const refresh = parseInt(String(settings.refreshSeconds ?? "60"), 10);
     _refreshSeconds = Number.isFinite(refresh) && refresh > 0 ? refresh : 60;
+    _gateBehindAuth =
+      settings.gateBehindAuth === true || settings.gateBehindAuth === "true";
     _cache = null;
   },
 
-  async execute(args) {
+  async execute(args, context) {
+    if (!isOpenTo(context)) return { title: "Dynacat", html: "" };
     const slug = await activePage();
     if (!_baseUrl || !slug) {
       return {
@@ -258,7 +283,58 @@ export default {
     {
       method: "get",
       path: "/cards",
-      handler: async (req) => {
+      doc: {
+        summary: "Dashboard widgets",
+        description: "Widgets of the selected Dynacat page rendered as HTML cards, plus the list of pages. Errors reaching Dynacat come back in the error field with a 200 status.",
+        query: {
+          type: "object",
+          properties: {
+            force: { type: "string", enum: ["1"], description: "Send 1 to skip the cache and ask Dynacat again." },
+          },
+          required: [],
+        },
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            configured: { type: "boolean" },
+            showOnHome: { type: "boolean" },
+            showOnMobile: { type: "boolean" },
+            refreshSeconds: { type: "integer" },
+            page: { type: "string", description: "Slug of the selected page." },
+            pageName: { type: "string" },
+            pages: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  slug: { type: "string" },
+                  name: { type: "string" },
+                  widgets: { type: "integer", description: "Number of widgets on the page." },
+                },
+              },
+            },
+            cards: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  key: { type: "string" },
+                  title: { type: "string" },
+                  type: { type: "string" },
+                  visible: { type: "boolean" },
+                  span: { type: "integer", enum: [1, 2] },
+                  error: { type: "string" },
+                  html: { type: "string" },
+                },
+              },
+            },
+            error: { type: "string" },
+          },
+        },
+      },
+      handler: async (req, context) => {
+        if (!isOpenTo(context)) return shallNotPass();
         const slug = await activePage();
         const base = {
           configured: Boolean(_baseUrl),
@@ -290,6 +366,21 @@ export default {
     {
       method: "post",
       path: "/page",
+      auth: true,
+      doc: {
+        summary: "Select the dashboard page",
+        description: "Saves which Dynacat page the home page dashboard and the bang show.",
+        body: {
+          type: "object",
+          properties: {
+            page: { type: "string", description: "Slug of the Dynacat page." },
+          },
+          required: ["page"],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: SAVED_SCHEMA,
+      },
       handler: async (req) => {
         try {
           const body = await req.json();
@@ -306,6 +397,34 @@ export default {
     {
       method: "post",
       path: "/layout",
+      auth: true,
+      doc: {
+        summary: "Save the widget layout",
+        description: "Replaces the saved order, visibility and width of the widgets on a page and makes it the selected page. Widgets left out of the list go back to their default place, visible and single width.",
+        body: {
+          type: "object",
+          properties: {
+            page: { type: "string", description: "Slug of the Dynacat page, defaults to the selected page." },
+            cards: {
+              type: "array",
+              description: "Widgets in the order to show them.",
+              items: {
+                type: "object",
+                properties: {
+                  key: { type: "string" },
+                  visible: { type: "boolean", default: true },
+                  span: { type: "integer", enum: [1, 2], default: 1 },
+                },
+                required: ["key"],
+              },
+            },
+          },
+          required: [],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: SAVED_SCHEMA,
+      },
       handler: async (req) => {
         try {
           const body = await req.json();
