@@ -45,8 +45,11 @@ const STOPWORDS = new Set([
 // conservative relevance check: if none of the top results shares a single
 // significant query term, the page is not answering this query.
 export const assertResultsRelate = (results, query, context, name) => {
+  // Minus-prefixed operands exclude terms on Bing, so they must not count
+  // as terms the results need to contain.
+  const positiveQuery = query.replace(/(^|\s)-\S+/g, " ");
   const terms = [...new Set(
-    _normalize(query).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
+    _normalize(positiveQuery).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
   )];
   if (!terms.length || !results.length) return;
   const seen = new Set(

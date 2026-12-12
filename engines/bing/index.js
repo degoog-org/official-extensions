@@ -20,7 +20,7 @@ export default class BingEngine {
     if (page > 1) return [];
     const adlt = resolveAdlt(this.safeSearch);
     const doFetch = context?.fetch ?? fetch;
-    const response = await doFetch(buildSearchUrl(query, page, timeFilter, adlt, context), {
+    const response = await doFetch(buildSearchUrl(query, timeFilter, adlt, context), {
       headers: buildHeaders(adlt, context),
       redirect: "follow",
     });

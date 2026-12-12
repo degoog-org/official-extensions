@@ -9,8 +9,11 @@ const STOPWORDS = new Set([
 // See engines/bing: degraded pages can contain results unrelated to the
 // query. Reject when the top results share no significant query term.
 export const assertResultsRelate = (results, query, context, name) => {
+  // Minus-prefixed operands exclude terms on Bing, so they must not count
+  // as terms the results need to contain.
+  const positiveQuery = query.replace(/(^|\s)-\S+/g, " ");
   const terms = [...new Set(
-    _normalize(query).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
+    _normalize(positiveQuery).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
   )];
   if (!terms.length || !results.length) return;
   const seen = new Set(
