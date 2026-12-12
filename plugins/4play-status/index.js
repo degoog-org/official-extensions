@@ -346,6 +346,28 @@ const clearHandler = async (req) => {
   );
 };
 
+const SNAPSHOT_SCHEMA = {
+  type: "object",
+  properties: {
+    ok: { type: "boolean" },
+    transport: { type: "string", nullable: true, description: "Name of the 4play transport being reported on, null when none has announced itself." },
+    status: { type: "object", nullable: true, description: "Status the transport last published, with its sessions, taggedAlong origins and the proxy each one rides." },
+    candidates: { type: "array", items: { type: "string" }, description: "4play transports that have announced themselves." },
+    firefoxUrl: { type: "string", description: "Link to the Firefox running the 4play extension, empty when not set." },
+    proxies: { type: "object", nullable: true, description: "Proxy lineup from the app, null when unavailable." },
+    hint: { type: "string", nullable: true, description: "What to do next when there is nothing to report yet." },
+  },
+};
+
+const OUTCOME_SCHEMA = {
+  type: "object",
+  properties: {
+    ok: { type: "boolean" },
+    transport: { type: "string" },
+    message: { type: "string", nullable: true },
+  },
+};
+
 export default {
   isClientExposed: false,
   name: "4play status",
@@ -394,10 +416,70 @@ export default {
   },
 
   routes: [
-    { method: "get", path: "/status", handler: guarded(statusHandler), rateLimit: true },
-    { method: "get", path: "/stream", handler: guarded(streamHandler), rateLimit: true },
-    { method: "post", path: "/ping", handler: guarded(pingHandler), rateLimit: true },
-    { method: "post", path: "/clear", handler: guarded(clearHandler), rateLimit: true },
+    {
+      method: "get",
+      path: "/status",
+      handler: guarded(statusHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Current 4play status",
+        description: "Snapshot of the selected 4play transport. Answers 403 when the status view is locked in settings and 401 when it is admin only and the caller is not signed in.",
+        response: "json",
+        responseSchema: SNAPSHOT_SCHEMA,
+      },
+    },
+    {
+      method: "get",
+      path: "/stream",
+      handler: guarded(streamHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Live 4play status stream",
+        description: "Server-sent events carrying the same snapshot as /status each time it changes, with keepalive comments every 5 seconds and a renew event after 60 seconds, when the client should reconnect.",
+        response: "sse",
+      },
+    },
+    {
+      method: "post",
+      path: "/ping",
+      handler: guarded(pingHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Wake the 4play transport",
+        description: "Fetches https://example.com through the transport so it wakes up and publishes its status. Takes no body.",
+        response: "json",
+        responseSchema: OUTCOME_SCHEMA,
+      },
+    },
+    {
+      method: "post",
+      path: "/clear",
+      handler: guarded(clearHandler),
+      rateLimit: true,
+      doc: {
+        summary: "Clear 4play sessions or captchas",
+        description: "Asks the 4play browser extension to clear state and waits up to 10 seconds for it to confirm. Answers 202 with pending true when it does not answer in time.",
+        body: {
+          type: "object",
+          properties: {
+            scope: { type: "string", enum: CLEAR_SCOPES, description: "all clears everything, session clears one session and captcha clears open captchas." },
+            key: { type: "string", description: "Session to clear, required when scope is session." },
+            tabId: { type: "integer", description: "Only with scope captcha, the browser tab whose captcha to clear." },
+          },
+          required: ["scope"],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: {
+          ...OUTCOME_SCHEMA,
+          properties: {
+            ...OUTCOME_SCHEMA.properties,
+            pending: { type: "boolean", description: "True when the extension did not confirm within 10 seconds." },
+          },
+        },
+        destructive: true,
+      },
+    },
   ],
 
   init(ctx) {

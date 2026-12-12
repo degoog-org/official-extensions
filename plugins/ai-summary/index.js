@@ -164,10 +164,20 @@ export const slot = {
   settingsSchema,
 };
 
+const LANGUAGE_DOC = {
+  type: "string",
+  example: "en",
+  description: "ai-summary-slot.api.language",
+};
+
 export const routes = [
   {
     method: "get",
     path: ROUTE_ANIMATIONS,
+    doc: {
+      summary: "ai-summary-slot.api.animations.summary",
+      response: "javascript",
+    },
     handler: () =>
       _animationsSource
         ? new Response(_animationsSource, {
@@ -178,6 +188,32 @@ export const routes = [
   {
     method: "post",
     path: ROUTE_STREAM,
+    doc: {
+      summary: "ai-summary-slot.api.stream.summary",
+      description: "ai-summary-slot.api.stream.description",
+      body: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "ai-summary-slot.api.stream.query" },
+          results: {
+            type: "array",
+            description: "ai-summary-slot.api.stream.results",
+            items: {
+              type: "object",
+              properties: {
+                title: { type: "string" },
+                url: { type: "string", format: "uri" },
+                snippet: { type: "string" },
+              },
+            },
+          },
+          language: LANGUAGE_DOC,
+        },
+        required: ["query", "results"],
+      },
+      bodyType: "json",
+      response: "sse",
+    },
     async handler(req) {
       let body;
       try {
@@ -205,6 +241,42 @@ export const routes = [
   {
     method: "post",
     path: ROUTE_CHAT,
+    doc: {
+      summary: "ai-summary-slot.api.chat.summary",
+      description: "ai-summary-slot.api.chat.description",
+      body: {
+        type: "object",
+        properties: {
+          messages: {
+            type: "array",
+            description: "ai-summary-slot.api.chat.messages",
+            items: {
+              type: "object",
+              properties: {
+                role: { type: "string", enum: [ChatRole.System, ChatRole.User, ChatRole.Assistant] },
+                content: { type: "string" },
+              },
+              required: ["role", "content"],
+            },
+          },
+          language: LANGUAGE_DOC,
+          sources: {
+            type: "array",
+            description: "ai-summary-slot.api.chat.sources",
+            items: {
+              type: "object",
+              properties: {
+                i: { type: "integer", minimum: 1 },
+                u: { type: "string", format: "uri" },
+              },
+            },
+          },
+        },
+        required: ["messages"],
+      },
+      bodyType: "json",
+      response: "sse",
+    },
     async handler(req) {
       let body;
       try {

@@ -111,6 +111,27 @@ export default {
     {
       method: "get",
       path: "/apps",
+      doc: {
+        summary: "apps-pocket-command.api.apps.summary",
+        description: "apps-pocket-command.api.apps.description",
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            apps: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  label: { type: "string" },
+                  icon: { type: "string", description: "apps-pocket-command.api.apps.icon" },
+                  url: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+      },
       handler: async (_req, context) => {
         if (!_isOpenTo(context)) return _json({ error: "You shall not pass!" }, 401);
         return _json({ apps: apps.map((app) => ({ ...app, icon: _resolveIcon(app.icon) })) });

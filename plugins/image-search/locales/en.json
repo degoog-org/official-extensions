@@ -192,6 +192,28 @@
         "describeFailed": "The vision model couldn't describe this image."
       },
       "searchedWithImage": "Searched with your image"
+    },
+    "api": {
+      "config": {
+        "summary": "Ranking settings for the browser",
+        "description": "The CLIP model and revision, precision per device and the thresholds the browser uses to rank results."
+      },
+      "runtime": {
+        "summary": "Ranking runtime file",
+        "description": "A transformers.js or onnxruntime-web file, downloaded once from the runtime host and served from this instance. .wasm files come back as application/wasm, the rest as JavaScript. Supports Range requests.",
+        "f": "Name of the runtime file."
+      },
+      "model": {
+        "summary": "Ranking model file",
+        "description": "A file of the configured CLIP model, downloaded once from the model host and served from this instance. Supports Range requests. Answers 409 when m or r no longer match the configured model.",
+        "f": "Path of the file inside the model repository, such as config.json or onnx/vision_model_quantized.onnx.",
+        "m": "Model repository the page loaded with.",
+        "r": "Model revision the page loaded with."
+      },
+      "ort": {
+        "summary": "onnxruntime-web file",
+        "description": "The onnxruntime-web file named in the path, downloaded once from the runtime host and served from this instance. Supports Range requests."
+      }
     }
   }
 }

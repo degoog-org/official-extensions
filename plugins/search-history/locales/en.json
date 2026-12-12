@@ -12,6 +12,29 @@
         "label": "Gate behind auth",
         "description": "Only people signed in to Settings can read, add to or delete the history. Everyone else's searches are not recorded."
       }
+    },
+    "api": {
+      "entry": {
+        "id": "Id of the history entry.",
+        "entry": "The search as it was typed.",
+        "timestamp": "When it was last searched."
+      },
+      "list": {
+        "summary": "List search history",
+        "description": "Saved searches, newest first. Answers 401 when the history is gated behind auth and the caller is not signed in.",
+        "limit": "Return only this many entries. Leave out to get the whole history."
+      },
+      "append": {
+        "summary": "Add a search to the history",
+        "description": "Stores a search, or moves a matching one (ignoring case) to the top with a new timestamp. The oldest entries are dropped past the max entries setting. !history itself is never stored.",
+        "entry": "The search to store."
+      },
+      "delete": {
+        "summary": "Delete a history entry",
+        "description": "Removes one entry for good. With return=bang it redirects back to the !history results instead of answering with JSON.",
+        "id": "Id of the entry to delete.",
+        "return": "Set to bang to be redirected to !history afterwards."
+      }
     }
   }
 }

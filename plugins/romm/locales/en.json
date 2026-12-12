@@ -23,6 +23,13 @@
         "placeholder": "RomM login password",
         "description": "Older login, only used when no API token is set."
       }
+    },
+    "api": {
+      "thumb": {
+        "summary": "Cached cover image",
+        "description": "A game cover fetched from RomM during a search and kept for 30 minutes.",
+        "id": "Id from the cover URL in the search results."
+      }
     }
   }
 }

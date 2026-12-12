@@ -32,6 +32,15 @@
     },
     "result": {
       "photo": "Photo"
+    },
+    "api": {
+      "thumb": {
+        "summary": "Immich photo thumbnail",
+        "description": "Fetches the photo from Immich with the server's API key. The id and sig come from the search results, and answers 403 when they do not match.",
+        "id": "Immich asset id.",
+        "sig": "Signature issued with the search result.",
+        "size": "Image size, defaults to the size set in the engine settings."
+      }
     }
   }
 }

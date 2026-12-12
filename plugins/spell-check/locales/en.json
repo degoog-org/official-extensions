@@ -17,6 +17,13 @@
       "showingResultsFor": "Showing results for",
       "searchInsteadFor": "Search instead for",
       "didYouMean": "Did you mean"
+    },
+    "api": {
+      "skip": {
+        "summary": "Skip the next correction",
+        "description": "Runs the given query as typed the next time it is searched, within 30 seconds. Answers 204 with no body.",
+        "q": "The query to leave uncorrected."
+      }
     }
   }
 }

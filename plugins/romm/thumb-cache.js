@@ -46,6 +46,18 @@ export function createThumbCache() {
   const route = {
     method: "get",
     path: "/thumb",
+    doc: {
+      summary: "romm-command.api.thumb.summary",
+      description: "romm-command.api.thumb.description",
+      query: {
+        type: "object",
+        properties: {
+          id: { type: "string", format: "uuid", description: "romm-command.api.thumb.id" },
+        },
+        required: ["id"],
+      },
+      response: "image",
+    },
     handler: async (req) => {
       const id = new URL(req.url).searchParams.get("id");
       if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {

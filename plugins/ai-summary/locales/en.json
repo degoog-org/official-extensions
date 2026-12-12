@@ -27,6 +27,24 @@
     "activity-none": "No new search",
     "source-read": "Read",
     "source-found": "Found by search",
-    "source-cited": "Cited"
+    "source-cited": "Cited",
+    "api": {
+      "language": "Two-letter language code the answer should be written in.",
+      "animations": {
+        "summary": "Panel animation script"
+      },
+      "stream": {
+        "summary": "Stream a summary of search results",
+        "description": "Server-sent events with delta, thinking, discard, error and done events. A cached summary comes back as one delta then done. Answers 400 when the plugin has no model set and 403 in question-only mode when the query does not end with a question mark.",
+        "query": "The search query.",
+        "results": "Search results to summarise."
+      },
+      "chat": {
+        "summary": "Stream a follow-up answer",
+        "description": "Continues the conversation as server-sent events with delta, thinking, discard, tool, tool_result, sources, error and done events. With degoog MCP enabled the model can search and read pages. Answers 400 when the plugin has no model set.",
+        "messages": "The conversation so far. It needs at least one user message.",
+        "sources": "Sources already cited, so new ones keep counting from there."
+      }
+    }
   }
 }

@@ -266,6 +266,19 @@ export const routes = [
   {
     method: "post",
     path: "/skip",
+    doc: {
+      summary: "spell-check.api.skip.summary",
+      description: "spell-check.api.skip.description",
+      body: {
+        type: "object",
+        properties: {
+          q: { type: "string", description: "spell-check.api.skip.q" },
+        },
+        required: [],
+      },
+      bodyType: "json",
+      response: "text",
+    },
     async handler(req) {
       try {
         const body = await req.json();

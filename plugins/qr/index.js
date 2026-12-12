@@ -72,6 +72,18 @@ export const routes = [
   {
     method: "get",
     path: "/qr",
+    doc: {
+      summary: "qr-command.api.qr.summary",
+      description: "qr-command.api.qr.description",
+      query: {
+        type: "object",
+        properties: {
+          url: { type: "string", format: "uri", example: "https://example.com", description: "qr-command.api.qr.url" },
+        },
+        required: ["url"],
+      },
+      response: "image",
+    },
     handler: async (req) => {
       const urlParam = new URL(req.url).searchParams.get("url") ?? "";
       if (!_validUrl(urlParam)) {

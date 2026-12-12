@@ -687,6 +687,13 @@ const _schema = (t) => [
   },
 ];
 
+const DTYPE_MAP_SCHEMA = {
+  type: "object",
+  properties: Object.fromEntries(
+    SESSIONS.map((session) => [session, { type: "string", enum: DTYPES }]),
+  ),
+};
+
 export default {
   name: "Voice search",
   description:
@@ -823,28 +830,106 @@ export default {
   ],
 
   routes: [
-    { method: "get", path: "/config", handler: _config },
+    {
+      method: "get",
+      path: "/config",
+      handler: _config,
+      doc: {
+        summary: `${ID}.api.config.summary`,
+        description: `${ID}.api.config.description`,
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            triggerWord: { type: "string" },
+            language: { type: "string" },
+            silenceSeconds: { type: "number" },
+            searchOnSilence: { type: "boolean" },
+            livePreview: { type: "boolean" },
+            previewMs: { type: "integer" },
+            pauseMs: { type: "integer" },
+            maxPhraseSeconds: { type: "number" },
+            vadThreshold: { type: "number" },
+            model: { type: "string" },
+            revision: { type: "string" },
+            device: { type: "string", enum: DEVICES },
+            gpuDtype: DTYPE_MAP_SCHEMA,
+            wasmDtype: DTYPE_MAP_SCHEMA,
+            colors: { type: "array", items: { type: "string" } },
+          },
+        },
+      },
+    },
     {
       method: "get",
       path: "/worker.js",
       handler: () => _serveSource(_workerSource),
+      doc: {
+        summary: `${ID}.api.worker.summary`,
+        response: "javascript",
+      },
     },
     {
       method: "get",
       path: "/capture.js",
       handler: () => _serveSource(_captureSource),
+      doc: {
+        summary: `${ID}.api.capture.summary`,
+        response: "javascript",
+      },
     },
     {
       method: "get",
       path: "/runtime",
       handler: (req) =>
         _runtimeFile(new URL(req.url).searchParams.get("f") ?? ""),
+      doc: {
+        summary: `${ID}.api.runtime.summary`,
+        description: `${ID}.api.runtime.description`,
+        query: {
+          type: "object",
+          properties: {
+            f: {
+              type: "string",
+              enum: RUNTIME_NAMES,
+              description: `${ID}.api.runtime.f`,
+            },
+          },
+          required: ["f"],
+        },
+        response: "binary",
+      },
     },
-    { method: "get", path: "/model", handler: _modelFile },
+    {
+      method: "get",
+      path: "/model",
+      handler: _modelFile,
+      doc: {
+        summary: `${ID}.api.model.summary`,
+        description: `${ID}.api.model.description`,
+        query: {
+          type: "object",
+          properties: {
+            f: {
+              type: "string",
+              example: "config.json",
+              description: `${ID}.api.model.f`,
+            },
+          },
+          required: ["f"],
+        },
+        response: "binary",
+      },
+    },
     ...ORT_FILES.map((name) => ({
       method: "get",
       path: `/ort/${name}`,
       handler: () => _runtimeFile(name),
+      doc: {
+        summary: `${ID}.api.ort.summary`,
+        description: `${ID}.api.ort.description`,
+        response: name.endsWith(".wasm") ? "binary" : "javascript",
+      },
     })),
   ],
 };

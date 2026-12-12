@@ -453,10 +453,43 @@ const slot = {
   },
 };
 
+const FEED_ITEM_SCHEMA = {
+  type: "object",
+  properties: {
+    title: { type: "string" },
+    url: { type: "string" },
+    snippet: { type: "string" },
+    source: { type: "string", description: "rss-slot.api.item.source" },
+    thumbnail: { type: "string", description: "rss-slot.api.item.thumbnail" },
+    favicon: { type: "string" },
+    pubDate: { type: "string", format: "date-time", nullable: true },
+  },
+};
+
 const routes = [
   {
     method: "get",
     path: "/feed",
+    doc: {
+      summary: "rss-slot.api.feed.summary",
+      description: "rss-slot.api.feed.description",
+      query: {
+        type: "object",
+        properties: {
+          page: { type: "integer", minimum: 1, default: 1, description: "rss-slot.api.feed.page" },
+        },
+        required: [],
+      },
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          results: { type: "array", items: FEED_ITEM_SCHEMA },
+          showOnDesktop: { type: "boolean" },
+          cardTemplate: { type: "string", description: "rss-slot.api.feed.cardTemplate" },
+        },
+      },
+    },
     handler: async (req, context) => {
       if (!_isOpenTo(context)) return _shallNotPass();
       const url = new URL(req.url);
@@ -472,6 +505,11 @@ const routes = [
   {
     method: "get",
     path: "/feed/stream",
+    doc: {
+      summary: "rss-slot.api.stream.summary",
+      description: "rss-slot.api.stream.description",
+      response: "sse",
+    },
     handler: async (_req, context) => {
       if (!_isOpenTo(context)) return _shallNotPass();
       const urls = _getActiveUrls();

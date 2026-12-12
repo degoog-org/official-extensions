@@ -353,10 +353,44 @@ const slot = {
   },
 };
 
+const FEED_ITEM_SCHEMA = {
+  type: "object",
+  properties: {
+    id: { type: "string", description: "freshrss-slot.api.item.id" },
+    title: { type: "string" },
+    url: { type: "string" },
+    snippet: { type: "string" },
+    source: { type: "string", description: "freshrss-slot.api.item.source" },
+    thumbnail: { type: "string", description: "freshrss-slot.api.item.thumbnail" },
+    favicon: { type: "string" },
+    pubDate: { type: "string", format: "date-time", nullable: true },
+  },
+};
+
 const routes = [
   {
     method: "get",
     path: "/feed",
+    doc: {
+      summary: "freshrss-slot.api.feed.summary",
+      description: "freshrss-slot.api.feed.description",
+      query: {
+        type: "object",
+        properties: {
+          page: { type: "integer", minimum: 1, default: 1, description: "freshrss-slot.api.feed.page" },
+        },
+        required: [],
+      },
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          results: { type: "array", items: FEED_ITEM_SCHEMA },
+          showOnDesktop: { type: "boolean" },
+          cardTemplate: { type: "string", description: "freshrss-slot.api.feed.cardTemplate" },
+        },
+      },
+    },
     handler: async (req, context) => {
       if (!_isOpenTo(context)) return _shallNotPass();
       const empty = {
@@ -395,6 +429,25 @@ const routes = [
   {
     method: "post",
     path: "/mark-read",
+    doc: {
+      summary: "freshrss-slot.api.markRead.summary",
+      description: "freshrss-slot.api.markRead.description",
+      body: {
+        type: "object",
+        properties: {
+          id: { type: "string", description: "freshrss-slot.api.item.id" },
+        },
+        required: ["id"],
+      },
+      bodyType: "json",
+      response: "json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          ok: { type: "boolean" },
+        },
+      },
+    },
     handler: async (req, context) => {
       if (!_isOpenTo(context)) return _shallNotPass();
       const json = { "Content-Type": "application/json" };
@@ -427,6 +480,11 @@ const routes = [
   {
     method: "get",
     path: "/feed/stream",
+    doc: {
+      summary: "freshrss-slot.api.stream.summary",
+      description: "freshrss-slot.api.stream.description",
+      response: "sse",
+    },
     handler: async (_req, context) => {
       if (!_isOpenTo(context)) return _shallNotPass();
       const encoder = new TextEncoder();

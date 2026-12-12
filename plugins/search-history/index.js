@@ -60,6 +60,15 @@ const _formatTimestamp = (ts) => {
   });
 }
 
+const HISTORY_ENTRY_SCHEMA = {
+  type: "object",
+  properties: {
+    id: { type: "string", description: "search-history-command.api.entry.id" },
+    entry: { type: "string", description: "search-history-command.api.entry.entry" },
+    timestamp: { type: "string", format: "date-time", description: "search-history-command.api.entry.timestamp" },
+  },
+};
+
 export default {
   isClientExposed: false,
   name: "Search history",
@@ -125,6 +134,19 @@ export default {
     {
       method: "get",
       path: "/list",
+      doc: {
+        summary: "search-history-command.api.list.summary",
+        description: "search-history-command.api.list.description",
+        query: {
+          type: "object",
+          properties: {
+            limit: { type: "integer", minimum: 1, maximum: 100, description: "search-history-command.api.list.limit" },
+          },
+          required: [],
+        },
+        response: "json",
+        responseSchema: { type: "array", items: HISTORY_ENTRY_SCHEMA },
+      },
       handler: async (req, context) => {
         if (!_isOpenTo(context)) return _shallNotPass();
         const url = new URL(req.url);
@@ -142,6 +164,20 @@ export default {
     {
       method: "post",
       path: "/append",
+      doc: {
+        summary: "search-history-command.api.append.summary",
+        description: "search-history-command.api.append.description",
+        body: {
+          type: "object",
+          properties: {
+            entry: { type: "string", description: "search-history-command.api.append.entry", example: "degoog" },
+          },
+          required: ["entry"],
+        },
+        bodyType: "json",
+        response: "json",
+        responseSchema: HISTORY_ENTRY_SCHEMA,
+      },
       handler: async (req, context) => {
         if (!_isOpenTo(context)) return _shallNotPass();
         let body;
@@ -187,6 +223,26 @@ export default {
     {
       method: "get",
       path: "/delete",
+      doc: {
+        summary: "search-history-command.api.delete.summary",
+        description: "search-history-command.api.delete.description",
+        query: {
+          type: "object",
+          properties: {
+            id: { type: "string", description: "search-history-command.api.delete.id" },
+            return: { type: "string", enum: ["bang"], description: "search-history-command.api.delete.return" },
+          },
+          required: ["id"],
+        },
+        response: "json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            ok: { type: "boolean" },
+          },
+        },
+        destructive: true,
+      },
       handler: async (req, context) => {
         if (!_isOpenTo(context)) return _shallNotPass();
         const url = new URL(req.url);
