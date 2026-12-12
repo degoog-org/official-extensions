@@ -7,8 +7,8 @@ has been slow or failing over the last hours, not just on this one query.
 
 ## Requirements
 
-Degoog 0.26.0 or newer. It relies on the `observe` hook on query interceptors,
-which does not exist in earlier versions.
+Degoog 1.3.0 or newer. It relies on the `observe` hook on query interceptors,
+and on Degoog telling plugins whether a request passed the Settings login.
 
 ## Usage
 
@@ -46,6 +46,8 @@ responses, red past 25% failures.
 - **Retention (hours)**, default 48, capped at 336. Older hourly buckets are
   dropped.
 - **Default window**, used when `!engine-stats` runs without an argument.
+- **Gate behind auth**, off by default. When on, only people signed in to
+  Settings can see the stats. Recording keeps running either way.
 
 ## Storage
 
