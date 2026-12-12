@@ -11,6 +11,54 @@ const _decodeUrl = (href) => {
   }
 };
 
+const _normalize = (s) =>
+  (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+
+// Bing answers suspected bots with a challenge/interstitial page (HTTP 200,
+// correct <title>, but no result elements) and occasionally with a degraded
+// page whose results belong to a different, trending query. Both must be
+// rejected here: returning [] (or another query's results) would be cached
+// by degoog core as a successful run for up to 12 hours.
+export const assertUsableResultsPage = ($, query, context, name) => {
+  const fail = (status, message) => {
+    throw context?.engineError?.(status, message, { engine: name }) ??
+      Object.assign(new Error(message), { status });
+  };
+  if ($("li.b_algo").length === 0) {
+    fail("captcha", `${name} returned a challenge page (no search results)`);
+  }
+  const title = $("title").first().text().trim();
+  const normTitle = _normalize(title);
+  const normQuery = _normalize(query);
+  if (title && normQuery && !normTitle.startsWith(normQuery)) {
+    fail("interstitial", `${name} returned results for a different query ("${title}")`);
+  }
+};
+
+const STOPWORDS = new Set([
+  "with", "the", "for", "and", "of", "to", "in", "a", "an", "or",
+  "at", "on", "by", "from", "how", "what", "why", "when", "where",
+]);
+
+// Degraded Bing pages keep the requested query in <title> but fill the
+// result list with unrelated trending content. Catch that with a
+// conservative relevance check: if none of the top results shares a single
+// significant query term, the page is not answering this query.
+export const assertResultsRelate = (results, query, context, name) => {
+  const terms = [...new Set(
+    _normalize(query).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
+  )];
+  if (!terms.length || !results.length) return;
+  const seen = new Set(
+    results.slice(0, 5).flatMap((r) => _normalize(`${r.title} ${r.snippet || ""}`).split(" ")),
+  );
+  if (!terms.some((t) => seen.has(t))) {
+    const message = `${name} returned results unrelated to the query ("${query}")`;
+    throw context?.engineError?.("interstitial", message, { engine: name }) ??
+      Object.assign(new Error(message), { status: "interstitial" });
+  }
+};
+
 export const parseResults = ($, name) => {
   const results = [];
 
@@ -25,19 +73,6 @@ export const parseResults = ($, name) => {
       results.push({ title, url: href, snippet, source: name });
     }
   });
-
-  if (results.length === 0) {
-    $("#b_results li, main li").each((_, el) => {
-      const $li = $(el);
-      const titleEl = $li.find("h2 a").first();
-      const href = _decodeUrl(titleEl.attr("href") || "");
-      const title = titleEl.text().trim();
-      if (title && href && href.startsWith("http")) {
-        const snippetEl = $li.find("p").first();
-        results.push({ title, url: href, snippet: snippetEl.text().trim(), source: name });
-      }
-    });
-  }
 
   return results;
 };

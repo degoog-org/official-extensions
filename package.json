@@ -323,7 +323,7 @@
       "path": "engines/bing",
       "name": "Bing",
       "description": "Bing web search.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "bing",
@@ -334,7 +334,7 @@
       "path": "engines/bing-images",
       "name": "Bing Images",
       "description": "Bing image search.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "bing-images",
