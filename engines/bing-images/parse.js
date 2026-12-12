@@ -1,16 +1,29 @@
+const RESULT_SELECTOR = "a.iusc";
+
 const _normalize = (s) =>
-  (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+  (s || "")
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+const _breach = (context, status, message, name) =>
+  context?.engineError?.(status, message, { engine: name }) ??
+  Object.assign(new Error(message), { status });
 
 const STOPWORDS = new Set([
   "with", "the", "for", "and", "of", "to", "in", "a", "an", "or",
   "at", "on", "by", "from", "how", "what", "why", "when", "where",
 ]);
 
-// See engines/bing: degraded pages can contain results unrelated to the
-// query. Reject when the top results share no significant query term.
+export const assertUsableResultsPage = ($, context, name) => {
+  if ($(RESULT_SELECTOR).length === 0) {
+    throw _breach(context, "interstitial", `${name} returned no image results`, name);
+  }
+};
+
 export const assertResultsRelate = (results, query, context, name) => {
-  // Minus-prefixed operands exclude terms on Bing, so they must not count
-  // as terms the results need to contain.
   const positiveQuery = query.replace(/(^|\s)-\S+/g, " ");
   const terms = [...new Set(
     _normalize(positiveQuery).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
@@ -20,16 +33,14 @@ export const assertResultsRelate = (results, query, context, name) => {
     results.slice(0, 5).flatMap((r) => _normalize(`${r.title} ${r.snippet || ""}`).split(" ")),
   );
   if (!terms.some((t) => seen.has(t))) {
-    const message = `${name} returned results unrelated to the query ("${query}")`;
-    throw context?.engineError?.("interstitial", message, { engine: name }) ??
-      Object.assign(new Error(message), { status: "interstitial" });
+    throw _breach(context, "interstitial", `${name} returned results unrelated to the query`, name);
   }
 };
 
 export const parseResults = ($, name) => {
   const results = [];
 
-  $("a.iusc").each((_, el) => {
+  $(RESULT_SELECTOR).each((_, el) => {
     const meta = $(el).attr("m") || "";
     try {
       const data = JSON.parse(meta);
