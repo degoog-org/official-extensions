@@ -321,9 +321,17 @@ const _hashSimilarity = (a, b) => {
 
 const _embedText = async (clip, text) => {
   const { tokenizer, model } = await clip.text();
-  const { text_embeds } = await model(
-    tokenizer([text], { padding: true, truncation: true }),
-  );
+  // CLIP text towers have 77 positions. open_clip exports fix that length and find
+  // the end token by argmax, so they need 0 after it; causal attention makes this
+  // a no-op for Hugging Face exports.
+  const inputs = tokenizer([text], { padding: "max_length", max_length: 77, truncation: true });
+  const eos = tokenizer.eos_token_id;
+  if (eos != null) {
+    const ids = inputs.input_ids.data;
+    const end = ids.indexOf(BigInt(eos));
+    if (end >= 0) ids.fill(0n, end + 1);
+  }
+  const { text_embeds } = await model(inputs);
   return _unit(text_embeds.data, text_embeds.dims[1], 0);
 };
 
