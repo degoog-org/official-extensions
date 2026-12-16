@@ -119,16 +119,18 @@ const _onProgress = (p) => {
     _setStage(Stage.Device, null, { device: _label(_device) });
 };
 
-const _modelFetch = (input, init) => {
+const _modelFetch = async (input, init) => {
   const url = input instanceof Request ? input.url : String(input);
   const match = HF_RE.exec(url);
   if (match) {
     const [, repo, revision, file] = match;
     if (!new Headers(init?.headers).has("range")) _fetched.add(file);
+    // transformers.js checks tokenizer_config.json without the revision, so "main" means the configured one.
+    const cfg = revision === "main" ? await _config() : null;
     const params = new URLSearchParams({
       f: file,
       m: repo,
-      r: decodeURIComponent(revision),
+      r: cfg?.model === repo ? cfg.revision : decodeURIComponent(revision),
     });
     return fetch(`${ROUTE}/model?${params}`, init);
   }
