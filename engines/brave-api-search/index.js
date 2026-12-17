@@ -2,32 +2,77 @@ import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchUrl } from "./request.js";
 import { parseResults } from "./parse.js";
 import { MAX_OFFSET } from "./const/search.js";
+import { fetchMonthlyUsage } from "./usage.js";
 
 export { regions } from "./const/regions.js";
 
 export default class BraveApiSearchEngine {
   isClientExposed = false;
-  name = "Brave Search";
+  name = "Brave Search API";
   bangShortcut = "brave";
   settingsSchema = SETTINGS_SCHEMA;
 
   apiKey = "";
   safeSearch = "moderate";
+  adminKey = "";
 
   configure(settings) {
     this.apiKey = settings.apiKey || "";
     this.safeSearch = settings.safeSearch || "moderate";
+    this.adminKey = settings.adminKey || "";
   }
+
+  routes = [
+    {
+      method: "get",
+      path: "/usage",
+      handler: async () => {
+        if (!this.adminKey) {
+          return Response.json(
+            { error: "Admin key is not configured." },
+            { status: 503 }
+          );
+        }
+
+        const usage = await fetchMonthlyUsage({ adminKey: this.adminKey });
+
+        if (usage.error) {
+          return Response.json(
+            { error: usage.error },
+            { status: usage.status ?? 502 }
+          );
+        }
+
+        return Response.json({
+          month: usage.month,
+          periodStart: usage.periodStart,
+          periodEnd: usage.periodEnd,
+          totalRequests: usage.totalRequests,
+          plans: usage.plans,
+          dataRefreshedAt: usage.dataRefreshedAt,
+          source: "brave-admin-usage-api",
+        });
+      },
+    },
+  ];
 
   async executeSearch(query, page = 1, timeFilter, context) {
     if (!this.apiKey) return [];
     if ((page || 1) - 1 > MAX_OFFSET) return [];
 
     const doFetch = context?.fetch ?? fetch;
-    const url = buildSearchUrl(query, page, timeFilter, this.safeSearch, context);
+    const url = buildSearchUrl(
+      query,
+      page,
+      timeFilter,
+      this.safeSearch,
+      context
+    );
 
     try {
-      const response = await doFetch(url, { headers: buildHeaders(this.apiKey) });
+      const response = await doFetch(url, {
+        headers: buildHeaders(this.apiKey),
+      });
       context?.sentinel?.(response, this.name);
       return parseResults(await response.json(), this.name);
     } catch (e) {
