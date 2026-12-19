@@ -1,6 +1,17 @@
-import { TIME_WINDOWS_MS } from "./const/api.js";
+import { DEFAULT_API_URL, MAX_PAGE, TIME_WINDOWS_MS } from "./const/api.js";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export const normalizeApiUrl = (value) => {
+  const trimmed = (value || "").trim();
+  if (!trimmed) return DEFAULT_API_URL;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+};
+
+export const normalizeMaxPages = (value) => {
+  const pages = Number.parseInt(String(value ?? ""), 10);
+  return Number.isFinite(pages) && pages > 0 ? Math.min(pages, MAX_PAGE) : MAX_PAGE;
+};
 
 const _isoDate = (date) => date.toISOString().slice(0, 10);
 

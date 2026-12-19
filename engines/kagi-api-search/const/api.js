@@ -1,4 +1,4 @@
-export const API_URL = "https://kagi.com/api/v1/search";
+export const DEFAULT_API_URL = "https://kagi.com/api/v1/search";
 
 export const MAX_PAGE = 10;
 

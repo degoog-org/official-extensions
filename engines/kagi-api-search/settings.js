@@ -1,3 +1,5 @@
+import { DEFAULT_API_URL, MAX_PAGE } from "./const/api.js";
+
 export const SETTINGS_SCHEMA = [
   {
     key: "apiKey",
@@ -21,5 +23,23 @@ export const SETTINGS_SCHEMA = [
     type: "text",
     placeholder: "Lens ID or kagi.com/lenses URL",
     description: "Optional. Apply a built-in or shared Kagi lens to every search.",
+  },
+  {
+    key: "maxPages",
+    label: "Max pages",
+    type: "number",
+    default: String(MAX_PAGE),
+    min: "1",
+    max: String(MAX_PAGE),
+    description: `Every page is a billed request. Kagi serves up to ${MAX_PAGE}.`,
+  },
+  {
+    key: "apiUrl",
+    label: "API endpoint",
+    type: "url",
+    default: DEFAULT_API_URL,
+    placeholder: DEFAULT_API_URL,
+    description: "Only change this if you send Kagi requests through a proxy or a different endpoint.",
+    advanced: true,
   },
 ];
