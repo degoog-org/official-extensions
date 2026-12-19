@@ -529,6 +529,15 @@
 
   const MAX_SUMMARY_HEIGHT = 160;
 
+  const retryButton = (onRetry) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "glance-ai-retry";
+    btn.textContent = t("ai-summary-slot.retry");
+    btn.addEventListener("click", () => onRetry());
+    return btn;
+  };
+
   const openChat = (box, focusInput = false) => {
     const chatWrap = box.querySelector(".glance-ai-chat");
     const input = box.querySelector(".glance-ai-input");
@@ -631,6 +640,8 @@
         }
         target.dataset.state = "error";
         target.textContent = msg;
+        target.appendChild(document.createTextNode(" "));
+        target.appendChild(retryButton(() => { void streamSummary(box); }));
         if (bodyEl) bodyEl.classList.remove("glance-ai-body--clamped");
         if (expandBtn) expandBtn.hidden = true;
         if (collapseBtn) collapseBtn.hidden = true;
@@ -670,7 +681,6 @@
   const sendFollowUp = async (box, input, messagesEl) => {
     const text = input.value.trim();
     if (!text || followUpBusy) return;
-    followUpBusy = true;
     const userDiv = document.createElement("div");
     userDiv.className = "glance-ai-reply glance-ai-user";
     userDiv.textContent = text;
@@ -680,38 +690,51 @@
     input.value = "";
     autoResize(input);
 
-    const { turn, reply, tracker } = followUpTurn(box);
-    reply.dataset.state = "pending";
-    reply.innerHTML = skeletonHtml();
-    messagesEl.appendChild(turn);
+    // The user message is already in history, so a retry re-runs the
+    // stream in a fresh turn without duplicating the bubble or the push.
+    const attempt = async () => {
+      followUpBusy = true;
+      const { turn, reply, tracker } = followUpTurn(box);
+      reply.dataset.state = "pending";
+      reply.innerHTML = skeletonHtml();
+      messagesEl.appendChild(turn);
 
-    await runStream({
-      url: CHAT_URL,
-      payload: { messages: history, language: browserLanguage(), sources },
-      target: reply,
-      tracker,
-      thinkAnchor: reply,
-      thinkPos: "before",
-      onFirstText: () => {
-        reply.dataset.state = "streaming";
-        reply.innerHTML = writingHtml();
-      },
-      onComplete: (out) => {
-        history.push({ role: "assistant", content: out });
-        reply.dataset.state = "done";
-        paintRich(reply, out);
-      },
-      onFail: (msg) => {
-        reply.dataset.state = "error";
-        reply.remove();
-        const err = document.createElement("div");
-        err.className = "glance-ai-typing";
-        err.textContent = msg;
-        turn.appendChild(err);
-      },
-    }).finally(() => {
-      followUpBusy = false;
-    });
+      await runStream({
+        url: CHAT_URL,
+        payload: { messages: history, language: browserLanguage(), sources },
+        target: reply,
+        tracker,
+        thinkAnchor: reply,
+        thinkPos: "before",
+        onFirstText: () => {
+          reply.dataset.state = "streaming";
+          reply.innerHTML = writingHtml();
+        },
+        onComplete: (out) => {
+          history.push({ role: "assistant", content: out });
+          reply.dataset.state = "done";
+          paintRich(reply, out);
+        },
+        onFail: (msg) => {
+          reply.dataset.state = "error";
+          reply.remove();
+          const err = document.createElement("div");
+          err.className = "glance-ai-typing";
+          err.textContent = msg;
+          err.appendChild(document.createTextNode(" "));
+          err.appendChild(retryButton(() => {
+            if (followUpBusy) return;
+            turn.remove();
+            void attempt();
+          }));
+          turn.appendChild(err);
+        },
+      }).finally(() => {
+        followUpBusy = false;
+      });
+    };
+
+    await attempt();
   };
 
   const popEl = (() => {

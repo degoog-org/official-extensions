@@ -9,6 +9,7 @@
     "writing": "Writing answer\u2026",
     "no-response": "Could not get a response. Try again.",
     "request-failed": "Request failed. Try again.",
+    "retry": "Retry",
     "read-more": "Read more",
     "show-less": "Show less",
     "site": "{n} site",
