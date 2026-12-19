@@ -2,7 +2,7 @@
   const glanceEl = document.getElementById("at-a-glance");
   if (!glanceEl) return;
 
-  const API_BASE = `/api/plugin/${__PLUGIN_ID__}`;
+  const API_BASE = `${window.__DEGOOG_BASE_URL__ || ""}/api/plugin/${__PLUGIN_ID__}`;
   const SUMMARY_URL = `${API_BASE}/stream`;
   const CHAT_URL = `${API_BASE}/chat`;
   const ANIMATIONS_URL = `${API_BASE}/animations.js`;
