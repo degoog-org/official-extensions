@@ -3,8 +3,6 @@ import { buildBody, buildHeaders, normalizeApiUrl, normalizeMaxPages } from "./r
 import { parseResults } from "./parse.js";
 import { DEFAULT_API_URL, MAX_PAGE } from "./const/api.js";
 
-export { regions } from "./const/regions.js";
-
 export default class KagiApiSearchEngine {
   isClientExposed = false;
   name = "Kagi Search";
