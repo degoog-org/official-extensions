@@ -5,6 +5,7 @@ const HF_RE =
   /^https:\/\/huggingface\.co\/([^/]+\/[^/]+)\/resolve\/([^/]+)\/(.+)$/;
 const MB = 1024 * 1024;
 const MAX_THREADS = 4;
+const CLIP_TOKENS = 77;
 
 const Device = Object.freeze({
   WebGpu: "webgpu",
@@ -125,7 +126,6 @@ const _modelFetch = async (input, init) => {
   if (match) {
     const [, repo, revision, file] = match;
     if (!new Headers(init?.headers).has("range")) _fetched.add(file);
-    // transformers.js checks tokenizer_config.json without the revision, so "main" means the configured one.
     const cfg = revision === "main" ? await _config() : null;
     const params = new URLSearchParams({
       f: file,
@@ -321,10 +321,11 @@ const _hashSimilarity = (a, b) => {
 
 const _embedText = async (clip, text) => {
   const { tokenizer, model } = await clip.text();
-  // CLIP text towers have 77 positions. open_clip exports fix that length and find
-  // the end token by argmax, so they need 0 after it; causal attention makes this
-  // a no-op for Hugging Face exports.
-  const inputs = tokenizer([text], { padding: "max_length", max_length: 77, truncation: true });
+  const inputs = tokenizer([text], {
+    padding: "max_length",
+    max_length: CLIP_TOKENS,
+    truncation: true,
+  });
   const eos = tokenizer.eos_token_id;
   if (eos != null) {
     const ids = inputs.input_ids.data;
