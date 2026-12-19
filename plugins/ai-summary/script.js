@@ -27,6 +27,7 @@
   let sources = [];
   let newTab = false;
   let followUpBusy = false;
+  let summaryRetryBusy = false;
   let animations = null;
 
   const loadAnimations = () =>
@@ -534,7 +535,10 @@
     btn.type = "button";
     btn.className = "glance-ai-retry";
     btn.textContent = t("ai-summary-slot.retry");
-    btn.addEventListener("click", () => onRetry());
+    btn.addEventListener("click", () => {
+      btn.remove();
+      onRetry();
+    });
     return btn;
   };
 
@@ -552,6 +556,13 @@
     const collapseBtn = box.querySelector(".glance-ai-collapse");
     const robot = box.querySelector(".glance-ai-title .fa-robot");
     if (!target) return;
+
+    // Restore the initial collapsed state: a previous failure may have
+    // hidden the panel controls and removed clamping, and a retried
+    // long summary needs the expand button back to reach the chat.
+    if (expandBtn) expandBtn.hidden = false;
+    if (collapseBtn) collapseBtn.hidden = true;
+    if (bodyEl) bodyEl.classList.add("glance-ai-body--clamped");
 
     let streamDone = false;
     let expanded = false;
@@ -641,7 +652,13 @@
         target.dataset.state = "error";
         target.textContent = msg;
         target.appendChild(document.createTextNode(" "));
-        target.appendChild(retryButton(() => { void streamSummary(box); }));
+        target.appendChild(retryButton(() => {
+          if (summaryRetryBusy) return;
+          summaryRetryBusy = true;
+          void streamSummary(box).finally(() => {
+            summaryRetryBusy = false;
+          });
+        }));
         if (bodyEl) bodyEl.classList.remove("glance-ai-body--clamped");
         if (expandBtn) expandBtn.hidden = true;
         if (collapseBtn) collapseBtn.hidden = true;
@@ -689,6 +706,9 @@
     history.push({ role: "user", content: text });
     input.value = "";
     autoResize(input);
+    // A new question supersedes any earlier failed turn: its Retry would
+    // re-send with the now-longer history instead of its own context.
+    messagesEl.querySelectorAll(".glance-ai-retry").forEach((btn) => btn.remove());
 
     // The user message is already in history, so a retry re-runs the
     // stream in a fresh turn without duplicating the bubble or the push.
