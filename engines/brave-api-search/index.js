@@ -26,6 +26,12 @@ export default class BraveApiSearchEngine {
     {
       method: "get",
       path: "/usage",
+      auth: true,
+      doc: {
+        summary: "Monthly Brave API usage",
+        description: "Requests made with this Brave account in the current UTC month, total and per plan. Needs the Admin Key setting. Cached for five minutes.",
+        response: "json",
+      },
       handler: async () => {
         if (!this.adminKey) {
           return Response.json(
@@ -34,7 +40,15 @@ export default class BraveApiSearchEngine {
           );
         }
 
-        const usage = await fetchMonthlyUsage({ adminKey: this.adminKey });
+        let usage;
+        try {
+          usage = await fetchMonthlyUsage({ adminKey: this.adminKey });
+        } catch {
+          return Response.json(
+            { error: "Brave admin usage request failed." },
+            { status: 502 }
+          );
+        }
 
         if (usage.error) {
           return Response.json(

@@ -1,6 +1,7 @@
 const ADMIN_USAGE_URL = "https://api.search.brave.com/admin/v1/usage";
 
 const CACHE_TTL = 5 * 60 * 1000;
+const FETCH_TIMEOUT_MS = 10000;
 
 let cache = null;
 
@@ -40,7 +41,7 @@ export const currentMonthRangeUtc = (now = new Date()) => {
 
 export async function fetchMonthlyUsage({ adminKey, doFetch = fetch }) {
   const { startingAt, endingAt } = currentMonthRangeUtc();
-  const cacheKey = `${adminKey.slice(-6)}:${startingAt}`;
+  const cacheKey = `${adminKey}:${startingAt}`;
 
   if (cache?.key === cacheKey && Date.now() - cache.time < CACHE_TTL) {
     return cache.value;
@@ -58,6 +59,7 @@ export async function fetchMonthlyUsage({ adminKey, doFetch = fetch }) {
       Accept: "application/json",
       Authorization: `Bearer ${adminKey}`,
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) return mapError(response.status);
