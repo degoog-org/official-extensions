@@ -27,6 +27,7 @@
   let sources = [];
   let newTab = false;
   let followUpBusy = false;
+  let summaryRetryBusy = false;
   let animations = null;
 
   const loadAnimations = () =>
@@ -529,6 +530,18 @@
 
   const MAX_SUMMARY_HEIGHT = 160;
 
+  const retryButton = (onRetry) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "glance-ai-retry";
+    btn.textContent = t("ai-summary-slot.retry");
+    btn.addEventListener("click", () => {
+      btn.remove();
+      onRetry();
+    });
+    return btn;
+  };
+
   const openChat = (box, focusInput = false) => {
     const chatWrap = box.querySelector(".glance-ai-chat");
     const input = box.querySelector(".glance-ai-input");
@@ -543,6 +556,10 @@
     const collapseBtn = box.querySelector(".glance-ai-collapse");
     const robot = box.querySelector(".glance-ai-title .fa-robot");
     if (!target) return;
+
+    if (expandBtn) expandBtn.hidden = false;
+    if (collapseBtn) collapseBtn.hidden = true;
+    if (bodyEl) bodyEl.classList.add("glance-ai-body--clamped");
 
     let streamDone = false;
     let expanded = false;
@@ -582,8 +599,10 @@
       if (needsClamp) bodyEl.classList.add("glance-ai-body--clamped");
     };
 
-    expandBtn?.addEventListener("click", () => applyExpand(true, true));
-    collapseBtn?.addEventListener("click", () => applyExpand(false));
+    const wiring = new AbortController();
+    const { signal } = wiring;
+    expandBtn?.addEventListener("click", () => applyExpand(true, true), { signal });
+    collapseBtn?.addEventListener("click", () => applyExpand(false), { signal });
     robot?.addEventListener("click", () => {
       if (target.dataset.state !== "done") return;
       if (squashed) return applyExpand(true);
@@ -591,7 +610,7 @@
       applyExpand(false);
       squashed = true;
       playFx("knockOut");
-    });
+    }, { signal });
 
     const query = getQuery();
     const results = collectResults();
@@ -631,6 +650,17 @@
         }
         target.dataset.state = "error";
         target.textContent = msg;
+        target.appendChild(document.createTextNode(" "));
+        target.appendChild(retryButton(() => {
+          if (summaryRetryBusy) return;
+          summaryRetryBusy = true;
+          wiring.abort();
+          target.dataset.state = "pending";
+          target.innerHTML = skeletonHtml();
+          void streamSummary(box).finally(() => {
+            summaryRetryBusy = false;
+          });
+        }));
         if (bodyEl) bodyEl.classList.remove("glance-ai-body--clamped");
         if (expandBtn) expandBtn.hidden = true;
         if (collapseBtn) collapseBtn.hidden = true;
@@ -670,7 +700,6 @@
   const sendFollowUp = async (box, input, messagesEl) => {
     const text = input.value.trim();
     if (!text || followUpBusy) return;
-    followUpBusy = true;
     const userDiv = document.createElement("div");
     userDiv.className = "glance-ai-reply glance-ai-user";
     userDiv.textContent = text;
@@ -679,39 +708,51 @@
     history.push({ role: "user", content: text });
     input.value = "";
     autoResize(input);
+    messagesEl.querySelectorAll(".glance-ai-retry").forEach((btn) => btn.remove());
 
-    const { turn, reply, tracker } = followUpTurn(box);
-    reply.dataset.state = "pending";
-    reply.innerHTML = skeletonHtml();
-    messagesEl.appendChild(turn);
+    const attempt = async () => {
+      followUpBusy = true;
+      const { turn, reply, tracker } = followUpTurn(box);
+      reply.dataset.state = "pending";
+      reply.innerHTML = skeletonHtml();
+      messagesEl.appendChild(turn);
 
-    await runStream({
-      url: CHAT_URL,
-      payload: { messages: history, language: browserLanguage(), sources },
-      target: reply,
-      tracker,
-      thinkAnchor: reply,
-      thinkPos: "before",
-      onFirstText: () => {
-        reply.dataset.state = "streaming";
-        reply.innerHTML = writingHtml();
-      },
-      onComplete: (out) => {
-        history.push({ role: "assistant", content: out });
-        reply.dataset.state = "done";
-        paintRich(reply, out);
-      },
-      onFail: (msg) => {
-        reply.dataset.state = "error";
-        reply.remove();
-        const err = document.createElement("div");
-        err.className = "glance-ai-typing";
-        err.textContent = msg;
-        turn.appendChild(err);
-      },
-    }).finally(() => {
-      followUpBusy = false;
-    });
+      await runStream({
+        url: CHAT_URL,
+        payload: { messages: history, language: browserLanguage(), sources },
+        target: reply,
+        tracker,
+        thinkAnchor: reply,
+        thinkPos: "before",
+        onFirstText: () => {
+          reply.dataset.state = "streaming";
+          reply.innerHTML = writingHtml();
+        },
+        onComplete: (out) => {
+          history.push({ role: "assistant", content: out });
+          reply.dataset.state = "done";
+          paintRich(reply, out);
+        },
+        onFail: (msg) => {
+          reply.dataset.state = "error";
+          reply.remove();
+          const err = document.createElement("div");
+          err.className = "glance-ai-typing";
+          err.textContent = msg;
+          err.appendChild(document.createTextNode(" "));
+          err.appendChild(retryButton(() => {
+            if (followUpBusy) return;
+            turn.remove();
+            void attempt();
+          }));
+          turn.appendChild(err);
+        },
+      }).finally(() => {
+        followUpBusy = false;
+      });
+    };
+
+    await attempt();
   };
 
   const popEl = (() => {

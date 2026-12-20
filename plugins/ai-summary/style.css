@@ -596,6 +596,16 @@
   color: var(--text-secondary);
 }
 
+.glance-ai-retry {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
 .glance-ai-skeleton {
   display: flex;
   flex-direction: column;
