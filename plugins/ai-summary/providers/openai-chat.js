@@ -90,10 +90,6 @@ const _toOpenAIMessage = (m) => {
   return m;
 };
 
-// ToolChoice.None must not be sent as tool_choice: "none": some providers
-// reject any tool_choice but "auto" (e.g. OpenCode Go's muse-ember-1.1
-// upstream returns HTTP 400), which fails the whole turn. Omitting tools
-// entirely is equivalent — the model cannot call tools it was not offered.
 const _toolFields = (opts) =>
   opts.tools?.length && opts.toolChoice !== ToolChoice.None
     ? { tools: opts.tools.map((tool) => ({ type: "function", function: tool })), tool_choice: opts.toolChoice }
