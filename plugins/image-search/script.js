@@ -5,6 +5,7 @@ const HF_RE =
   /^https:\/\/huggingface\.co\/([^/]+\/[^/]+)\/resolve\/([^/]+)\/(.+)$/;
 const MB = 1024 * 1024;
 const MAX_THREADS = 4;
+const CLIP_TOKENS = 77;
 
 const Device = Object.freeze({
   WebGpu: "webgpu",
@@ -119,16 +120,17 @@ const _onProgress = (p) => {
     _setStage(Stage.Device, null, { device: _label(_device) });
 };
 
-const _modelFetch = (input, init) => {
+const _modelFetch = async (input, init) => {
   const url = input instanceof Request ? input.url : String(input);
   const match = HF_RE.exec(url);
   if (match) {
     const [, repo, revision, file] = match;
     if (!new Headers(init?.headers).has("range")) _fetched.add(file);
+    const cfg = revision === "main" ? await _config() : null;
     const params = new URLSearchParams({
       f: file,
       m: repo,
-      r: decodeURIComponent(revision),
+      r: cfg?.model === repo ? cfg.revision : decodeURIComponent(revision),
     });
     return fetch(`${ROUTE}/model?${params}`, init);
   }
@@ -319,9 +321,18 @@ const _hashSimilarity = (a, b) => {
 
 const _embedText = async (clip, text) => {
   const { tokenizer, model } = await clip.text();
-  const { text_embeds } = await model(
-    tokenizer([text], { padding: true, truncation: true }),
-  );
+  const inputs = tokenizer([text], {
+    padding: "max_length",
+    max_length: CLIP_TOKENS,
+    truncation: true,
+  });
+  const eos = tokenizer.eos_token_id;
+  if (eos != null) {
+    const ids = inputs.input_ids.data;
+    const end = ids.indexOf(BigInt(eos));
+    if (end >= 0) ids.fill(0n, end + 1);
+  }
+  const { text_embeds } = await model(inputs);
   return _unit(text_embeds.data, text_embeds.dims[1], 0);
 };
 
