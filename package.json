@@ -195,7 +195,7 @@
       "path": "plugins/image-search",
       "name": "Image search",
       "description": "Better image search. Your own vision model, such as Ollama or llama.cpp, turns the picture into a query for your normal image engines, and the browser reorders the results by how close they look to the picture. Each part can be turned off on its own.",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     },
