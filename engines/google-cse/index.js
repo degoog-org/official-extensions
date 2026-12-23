@@ -12,7 +12,8 @@ import {
 
 export { regions } from "./const/regions.js";
 
-export const description = "";
+export const description =
+  "Google Custom Search. Google ends the 'search the entire web' option on 1 January 2027, a search engine limited to up to 50 domains keeps working.";
 
 let _category = CATEGORY_WEB;
 
@@ -93,6 +94,15 @@ export default class GoogleCseEngine {
         `${this.name}: ${message}`,
         context,
         data.error.code,
+      );
+    }
+
+    if (!Array.isArray(data.results) && !data.cursor) {
+      dropToken(this.cx);
+      throw this._fail(
+        "upstream-error",
+        `${this.name} returned no result data. Google ends whole web search for Programmable Search Engines on 1 January 2027, check the cx in the engine settings`,
+        context,
       );
     }
 

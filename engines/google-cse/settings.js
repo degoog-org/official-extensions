@@ -16,7 +16,7 @@ export const SETTINGS_SCHEMA = [
     default: PUBLIC_CX,
     placeholder: PUBLIC_CX,
     description:
-      "The `cx` of the Google Programmable Search Engine to query. Create your own at [programmablesearchengine.google.com](https://programmablesearchengine.google.com/) and set it to search the entire web. The default is a shared public engine, so results are whatever that engine is configured to return.",
+      "The `cx` of the Google Programmable Search Engine to query. Create your own at [programmablesearchengine.google.com](https://programmablesearchengine.google.com/). New search engines cannot search the entire web, only the sites you list, up to 50 domains. Older ones set to search the entire web can do so [until 1 January 2027](https://support.google.com/programmable-search/answer/12397162). The default is a shared public engine, so results are whatever that engine is configured to return.",
   },
   {
     key: "category",

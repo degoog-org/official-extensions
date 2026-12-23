@@ -9,6 +9,8 @@
     "writing": "Writing answer\u2026",
     "no-response": "Could not get a response. Try again.",
     "request-failed": "Request failed. Try again.",
+    "retry": "Retry",
+    "summarize": "Summarize these results",
     "read-more": "Read more",
     "show-less": "Show less",
     "site": "{n} site",
@@ -35,7 +37,7 @@
       },
       "stream": {
         "summary": "Stream a summary of search results",
-        "description": "Server-sent events with delta, thinking, discard, error and done events. A cached summary comes back as one delta then done. Answers 400 when the plugin has no model set and 403 in question-only mode when the query does not end with a question mark.",
+        "description": "Server-sent events with delta, thinking, discard, error and done events. A cached summary comes back as one delta then done. Answers 400 when the plugin has no model set and 403 in question-only mode when the query does not end with a question mark, unless asking before summarizing is on.",
         "query": "The search query.",
         "results": "Search results to summarise."
       },

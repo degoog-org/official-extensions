@@ -21,6 +21,7 @@ let _cache = null;
 let _lang = "en";
 let _maxWaitMs = DEFAULT_MAX_WAIT_MS;
 let _apiBase = "";
+let _basePath = "";
 let _tpl = "";
 let _suggestTpl = "";
 
@@ -235,6 +236,7 @@ export const slot = {
     _tpl = ctx.template;
     _suggestTpl = await ctx.readFile("did-you-mean.html");
     _apiBase = ctx.apiBase;
+    _basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
   },
 
   async trigger(query) {
@@ -254,8 +256,8 @@ export const slot = {
     const html = (sure ? _tpl : _suggestTpl)
       .replace(/\{\{corrected\}\}/g, _esc(corrected))
       .replace(/\{\{original\}\}/g, _esc(query))
-      .replace(/\{\{search_url\}\}/g, `/search?q=${encodeURIComponent(query)}`)
-      .replace(/\{\{corrected_url\}\}/g, `/search?q=${encodeURIComponent(corrected)}`)
+      .replace(/\{\{search_url\}\}/g, `${_basePath}/search?q=${encodeURIComponent(query)}`)
+      .replace(/\{\{corrected_url\}\}/g, `${_basePath}/search?q=${encodeURIComponent(corrected)}`)
       .replace(/\{\{skip_endpoint\}\}/g, `${_apiBase}/skip`);
 
     return { html };

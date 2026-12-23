@@ -3,6 +3,7 @@ import { createThumbCache } from "./thumb-cache.js";
 const thumb = createThumbCache();
 
 let rommUrl = "";
+let _basePath = "";
 let _signProxyUrl = null;
 let apiToken = "";
 let username = "";
@@ -197,6 +198,7 @@ export default {
   routes: [thumb.route],
 
   async init(ctx) {
+    _basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
     if (ctx.signProxyUrl) _signProxyUrl = ctx.signProxyUrl;
     thumb.useApiBase(ctx.apiBase);
     template = ctx.template;
@@ -219,7 +221,7 @@ export default {
     if (!rommUrl || (!apiToken && (!username || !password))) {
       return {
         title: "RomM Search",
-        html: `<div class="command-result"><p>RomM isn't set up yet. Go to <a href="/settings">Settings -> Plugins</a> and add your RomM URL with an API token, or a username and password for the older login.</p></div>`,
+        html: `<div class="command-result"><p>RomM isn't set up yet. Go to <a href="${_basePath}/settings">Settings -> Plugins</a> and add your RomM URL with an API token, or a username and password for the older login.</p></div>`,
       };
     }
 
