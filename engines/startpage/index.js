@@ -26,7 +26,7 @@ export default class StartpageEngine {
 
   challenges = ["anubis"];
   useAnonymousView = false;
-  safeSearch = "off";
+  safeSearch = "moderate";
 
   configure(settings) {
     this.useAnonymousView = settings.useAnonymousView === true || settings.useAnonymousView === "true";

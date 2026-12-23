@@ -26,7 +26,7 @@ export default class StartpageImagesEngine {
   challenges = ["anubis"];
   name = "Startpage Images";
   bangShortcut = "spi";
-  safeSearch = "off";
+  safeSearch = "moderate";
 
   settingsSchema = SETTINGS_SCHEMA;
 

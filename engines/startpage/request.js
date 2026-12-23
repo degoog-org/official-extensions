@@ -14,11 +14,13 @@ export const regionPreference = (context) => {
   return fallback ? fallback[1] : ALL_REGIONS;
 };
 
+const _safeValue = (safeSearch) =>
+  Object.hasOwn(SAFE_MAP, safeSearch) ? SAFE_MAP[safeSearch] : SAFE_MAP.moderate;
+
 const _buildPrefs = (safeSearch, region) => {
-  const f = safeSearch === "on" ? "0" : "1";
   return [
     `date_timeEEEworld`,
-    `disable_family_filterEEE${f}`,
+    `disable_family_filterEEE${_safeValue(safeSearch)}`,
     `disable_open_in_new_windowEEE0`,
     `enable_post_methodEEE1`,
     `enable_proxy_safety_suggestEEE0`,
@@ -58,7 +60,7 @@ export const postHeaders = (context, safeSearch) => ({
 
 export const buildFirstPageParams = (query, timeFilter, safeSearch, context) => {
   const params = new URLSearchParams({ query, cat: "web", pl: "opensearch" });
-  if (safeSearch !== "off") params.set("qadf", SAFE_MAP[safeSearch] ?? "none");
+  params.set("qadf", _safeValue(safeSearch));
   if (context?.lang) params.set("language", context.lang);
   if (timeFilter && timeFilter !== "any" && timeFilter !== "custom" && TIME_MAP[timeFilter]) {
     params.set("with_date", TIME_MAP[timeFilter]);
@@ -78,6 +80,6 @@ export const buildNextPageBody = (query, page, searchSc, safeSearch, context) =>
     qsr: regionPreference(context),
     page: String(page),
   });
-  if (safeSearch !== "off") body.set("qadf", SAFE_MAP[safeSearch] ?? "none");
+  body.set("qadf", _safeValue(safeSearch));
   return body;
 };

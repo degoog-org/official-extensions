@@ -25,7 +25,7 @@ export default class StartpageVideosEngine {
   challenges = ["anubis"];
   name = "Startpage Videos";
   bangShortcut = "spv";
-  safeSearch = "off";
+  safeSearch = "moderate";
   useAnonymousView = false;
 
   settingsSchema = SETTINGS_SCHEMA;

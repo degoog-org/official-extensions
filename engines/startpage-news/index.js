@@ -25,7 +25,7 @@ export default class StartpageNewsEngine {
   challenges = ["anubis"];
   name = "Startpage News";
   bangShortcut = "spn";
-  safeSearch = "off";
+  safeSearch = "moderate";
   useAnonymousView = false;
 
   settingsSchema = SETTINGS_SCHEMA;
