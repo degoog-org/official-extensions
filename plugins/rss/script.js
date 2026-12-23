@@ -1,6 +1,7 @@
 (function () {
+  var BASE = window.__DEGOOG_BASE_URL__ ?? "";
   var params = new URLSearchParams(window.location.search);
-  if (params.get("q") || window.location.pathname !== "/") return;
+  if (params.get("q") || (window.location.pathname.slice(BASE.length) || "/") !== "/") return;
 
   var main = document.getElementById("main-home");
   if (!main) return;
@@ -150,7 +151,7 @@
   function initStream(container, desktop, sentinel) {
     var gotItems = false;
     var skeletonRemoved = false;
-    var es = new EventSource(`/api/plugin/${__PLUGIN_ID__}/feed/stream`);
+    var es = new EventSource(`${BASE}/api/plugin/${__PLUGIN_ID__}/feed/stream`);
 
     function removeSkeleton() {
       if (skeletonRemoved) return;

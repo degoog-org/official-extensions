@@ -58,7 +58,7 @@ const highlightAll = (pattern) => {
 };
 
 const init = () => {
-  if (!window.location.pathname.startsWith(SEARCH_PATH)) return;
+  if (!window.location.pathname.slice((window.__DEGOOG_BASE_URL__ ?? "").length).startsWith(SEARCH_PATH)) return;
   const words = getWords();
   const pattern = buildPattern(words);
   if (!pattern) return;

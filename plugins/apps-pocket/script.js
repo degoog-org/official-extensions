@@ -1,4 +1,5 @@
-const APPS_API = `/api/plugin/${__PLUGIN_ID__}/apps`;
+const BASE = window.__DEGOOG_BASE_URL__ ?? "";
+const APPS_API = `${BASE}/api/plugin/${__PLUGIN_ID__}/apps`;
 const LAUNCHER_ID = "apps-pocket-launcher";
 const PANEL_ID = "apps-pocket-panel";
 
