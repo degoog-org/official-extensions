@@ -549,7 +549,7 @@
     if (focusInput && input) input.focus({ preventScroll: true });
   };
 
-  const streamSummary = async (box) => {
+  const streamSummary = async (box, readResults = collectResults) => {
     const target = box.querySelector(".glance-snippet");
     const bodyEl = box.querySelector(".glance-ai-body");
     const expandBtn = box.querySelector(".glance-ai-expand");
@@ -613,7 +613,7 @@
     }, { signal });
 
     const query = getQuery();
-    const results = collectResults();
+    const results = readResults();
     if (!query || results.length === 0) return;
 
     playFx("hop");
@@ -636,7 +636,7 @@
         requestAnimationFrame(() => {
           needsClamp = !!(bodyEl && bodyEl.scrollHeight > MAX_SUMMARY_HEIGHT);
           const focusInput = focusInputOnComplete && document.hasFocus() &&
-            (document.activeElement === document.body || document.activeElement === expandBtn);
+            (document.activeElement === document.body || document.activeElement === expandBtn || document.activeElement === box);
           focusInputOnComplete = false;
           if (!needsClamp || expanded) applyExpand(true, focusInput);
         });
@@ -656,8 +656,10 @@
           summaryRetryBusy = true;
           wiring.abort();
           target.dataset.state = "pending";
+          box.tabIndex = -1;
+          box.focus({ preventScroll: true });
           target.innerHTML = skeletonHtml();
-          void streamSummary(box).finally(() => {
+          void streamSummary(box, readResults).finally(() => {
             summaryRetryBusy = false;
           });
         }));
@@ -861,6 +863,20 @@
     if (toggle && rail) bindRail(toggle, rail);
   };
 
+  const panelResults = (box) =>
+    parseSrcs(box).map((src) => ({ title: src.t, snippet: src.s, url: src.u }));
+
+  const initAsk = (box) => {
+    const askBtn = box.querySelector(".glance-ai-ask");
+    const wrap = box.querySelector(".glance-ai-summary-wrap");
+    askBtn?.addEventListener("click", () => {
+      wrap.hidden = false;
+      box.focus({ preventScroll: true });
+      askBtn.remove();
+      void streamSummary(box, () => panelResults(box));
+    }, { once: true });
+  };
+
   const bootBox = (box) => {
     if (box.dataset.chatInit) return;
     box.dataset.chatInit = "1";
@@ -870,6 +886,7 @@
     hydrateIcons(box);
     initRail(box);
     if (box.dataset.stream === "1") streamSummary(box);
+    else initAsk(box);
   };
 
   const observer = new MutationObserver(() => {
