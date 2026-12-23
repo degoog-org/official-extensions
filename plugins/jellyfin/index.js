@@ -1,4 +1,5 @@
 let jellyfinUrl = "";
+let _basePath = "";
 let apiKey = "";
 let headerName = "X-Emby-Token";
 let authMethod = "auto";
@@ -286,6 +287,7 @@ const jellyfin = {
   },
 
   async init(ctx) {
+    _basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
     if (typeof ctx.searchTypes === "function") _searchTypes = ctx.searchTypes;
     if (typeof ctx.signFaviconUrl === "function") _signFaviconUrl = ctx.signFaviconUrl;
   },
@@ -323,7 +325,7 @@ const jellyfin = {
     if (!jellyfinUrl || !apiKey) {
       return {
         title: _tr("messages.title", "Jellyfin"),
-        html: `<div class="command-result"><p>{{ t:${ID}.messages.notConfigured }} <a href="/settings">{{ t:${ID}.messages.settingsLink }}</a>.</p></div>`,
+        html: `<div class="command-result"><p>{{ t:${ID}.messages.notConfigured }} <a href="${_basePath}/settings">{{ t:${ID}.messages.settingsLink }}</a>.</p></div>`,
       };
     }
 

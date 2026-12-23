@@ -12,6 +12,7 @@ export const DEFAULT_WINDOW = "24h";
 export const TRIGGER = "engine-stats";
 
 let _template = "";
+let _basePath = "";
 let _defaultWindow = DEFAULT_WINDOW;
 let _gateBehindAuth = false;
 
@@ -105,6 +106,7 @@ export const command = {
 
   async init(ctx) {
     _template = ctx.template;
+    _basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
     await loadStats();
   },
 
@@ -115,7 +117,7 @@ export const command = {
 
     const html = _template
       .replace(/\{\{window\}\}/g, label)
-      .replace(/\{\{tabs\}\}/g, windowsHtml(WINDOWS, label))
+      .replace(/\{\{tabs\}\}/g, windowsHtml(WINDOWS, label, _basePath))
       .replace(/\{\{summary\}\}/g, summaryHtml(rows))
       .replace(/\{\{table\}\}/g, tableHtml(rows));
 

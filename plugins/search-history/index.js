@@ -10,6 +10,7 @@ const HISTORY_PATH = join(process.cwd(), "data", "history.json");
 const PER_PAGE = 20;
 let maxEntries = 1000;
 let apiBase = "";
+let basePath = "";
 let gateBehindAuth = false;
 
 const _isOpenTo = (context) => !gateBehindAuth || context?.authenticated === true;
@@ -96,6 +97,7 @@ export default {
 
   init(ctx) {
     apiBase = ctx.apiBase;
+    basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
   },
 
   configure(settings) {
@@ -120,7 +122,7 @@ export default {
       const entry = _esc(String(item.entry ?? ""));
       const ts = _formatTimestamp(item.timestamp);
       const timeStr = _esc(ts);
-      const searchUrl = `/search?q=${encodeURIComponent(item.entry ?? "")}`;
+      const searchUrl = `${basePath}/search?q=${encodeURIComponent(item.entry ?? "")}`;
       const deleteUrl = `${apiBase}/delete?id=${encodeURIComponent(item.id)}&return=bang`;
       items += `<div class="result-item"><div class="result-body"><div class="result-url-row"><span class="result-favicon result-favicon--clock">${CLOCK_ICON}</span><cite class="result-cite">${timeStr}</cite><a href="${_esc(deleteUrl)}" class="history-delete-btn" aria-label="Delete">${TRASH_ICON}</a></div><a class="result-title" href="${_esc(searchUrl)}">${entry}</a></div></div>`;
     }
@@ -256,7 +258,7 @@ export default {
         if (idx === -1) {
           if (returnBang) {
             const base = new URL(req.url);
-            return Response.redirect(`${base.origin}/search?q=${encodeURIComponent("!history")}`, 302);
+            return Response.redirect(`${base.origin}${basePath}/search?q=${encodeURIComponent("!history")}`, 302);
           }
           return new Response(JSON.stringify({ error: "Not found" }), { status: 404, headers: { "Content-Type": "application/json" } });
         }
@@ -264,7 +266,7 @@ export default {
         await _saveHistory(history);
         if (returnBang) {
           const base = new URL(req.url);
-          return Response.redirect(`${base.origin}/search?q=${encodeURIComponent("!history")}`, 302);
+          return Response.redirect(`${base.origin}${basePath}/search?q=${encodeURIComponent("!history")}`, 302);
         }
         return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } });
       },

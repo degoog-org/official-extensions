@@ -1,4 +1,5 @@
-const EVAL_API = `/api/plugin/${__PLUGIN_ID__}/eval`;
+const BASE = window.__DEGOOG_BASE_URL__ ?? "";
+const EVAL_API = `${BASE}/api/plugin/${__PLUGIN_ID__}/eval`;
 const INPUT_IDS = ["search-input", "results-search-input"];
 const HAS_DIGIT = /\d/;
 const EVAL_DEBOUNCE = 200;
