@@ -557,6 +557,13 @@
       "description": "Reverse image search on Yandex. Finds pages that use the image and images that look like it. Uploads the searched image to Yandex.",
       "version": "1.0.1",
       "minDegoogVersion": "1.1.0"
+    },
+    {
+      "path": "engines/keenable",
+      "name": "Keenable",
+      "description": "Keenable web search through their API (requires an API key).",
+      "version": "1.0.0",
+      "minDegoogVersion": "1.1.0"
     }
   ],
   "autocomplete": [
