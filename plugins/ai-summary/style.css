@@ -342,10 +342,10 @@
   border: none;
   border-radius: 0.25rem;
   background: var(--bg);
-  color: var(--white);
+  color: var(--text-primary);
   font-size: 0.75rem;
   cursor: pointer;
-  transition: color 0.15s;
+  transition: background 0.15s;
   border: 2px solid var(--primary);
   border-radius: 2rem;
 }
@@ -356,14 +356,7 @@
   line-height: 1;
 }
 
-.glance-ai-expand:hover {
-  color: var(--text-primary);
-}
-
-.glance-ai-ask {
-  color: var(--text-primary);
-}
-
+.glance-ai-expand:hover,
 .glance-ai-ask:hover {
   background: rgba(var(--primary-rgb), 0.12);
 }

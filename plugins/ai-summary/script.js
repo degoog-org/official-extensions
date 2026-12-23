@@ -656,6 +656,8 @@
           summaryRetryBusy = true;
           wiring.abort();
           target.dataset.state = "pending";
+          box.tabIndex = -1;
+          box.focus({ preventScroll: true });
           target.innerHTML = skeletonHtml();
           void streamSummary(box, readResults).finally(() => {
             summaryRetryBusy = false;
