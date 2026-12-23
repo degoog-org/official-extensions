@@ -452,6 +452,13 @@
       "minDegoogVersion": "1.1.0"
     },
     {
+      "path": "engines/kagi-api-search",
+      "name": "Kagi API Search",
+      "description": "Kagi web search through their paid Search API. Needs an API key from kagi.com/api/keys.",
+      "version": "1.0.0",
+      "minDegoogVersion": "1.1.0"
+    },
+    {
       "path": "engines/duckduckgo-images",
       "name": "DuckDuckGo Images",
       "description": "DuckDuckGo image search. About 70 images per page.",
