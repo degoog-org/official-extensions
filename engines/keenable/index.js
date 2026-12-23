@@ -21,7 +21,7 @@ export default class KeenableSearchEngine {
     if ((safePage - 1) * PAGE_SIZE >= MAX_RESULTS) return [];
 
     const doFetch = context?.fetch ?? fetch;
-    const body = buildRequestBody(query, safePage, timeFilter);
+    const body = buildRequestBody(query, safePage, timeFilter, context);
 
     try {
       const response = await doFetch(API_URL, {
