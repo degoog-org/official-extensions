@@ -346,7 +346,7 @@
       "path": "engines/bing-videos",
       "name": "Bing Videos",
       "description": "Bing video search.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "bing-videos",
@@ -357,7 +357,7 @@
       "path": "engines/bing-news",
       "name": "Bing News",
       "description": "Bing news search.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "bing-news",

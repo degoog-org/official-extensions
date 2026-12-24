@@ -23,7 +23,7 @@ export default class BingVideosEngine {
       redirect: "follow",
     });
     context?.sentinel?.(response, this.name);
-    return parseResults(cheerio.load(await response.text()), this.name);
+    return parseResults(cheerio.load(await response.text()), this.name, context);
   }
 }
 

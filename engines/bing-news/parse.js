@@ -1,7 +1,15 @@
+const CARD_SELECTOR = ".news-card";
+const NO_RESULTS_SELECTOR = ".no-result-message";
+
+const _breach = (context, status, message, name) =>
+  context?.engineError?.(status, message, { engine: name }) ??
+  Object.assign(new Error(message), { status });
+
 export const parseResults = ($, name, context) => {
   const results = [];
 
-  $(".news-card").each((_, el) => {
+  const $cards = $(CARD_SELECTOR);
+  $cards.each((_, el) => {
     const $el = $(el);
     const href =
       $el.attr("url") || $el.attr("data-url") ||
@@ -20,5 +28,8 @@ export const parseResults = ($, name, context) => {
     }
   });
 
+  if (results.length === 0 && ($cards.length > 0 || $(NO_RESULTS_SELECTOR).length === 0)) {
+    throw _breach(context, "parse_error", `${name} returned a page without readable news results`, name);
+  }
   return results;
 };
