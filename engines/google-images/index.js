@@ -56,7 +56,25 @@ export default class GoogleImagesEngine {
     );
 
     context?.sentinel?.(response, this.name);
-    return parseGoogleImagesJson(await response.text(), this.name);
+    const body = await response.text();
+    const results = parseGoogleImagesJson(body, this.name);
+    if (results) return results;
+    this._guardPage(body, context);
+    throw this._breach(context, "parse_error", `${this.name} returned a page without parseable results`);
+  }
+
+  _breach(context, status, message) {
+    if (context?.engineError) return context.engineError(status, message, { engine: this.name });
+    return new Error(message);
+  }
+
+  _guardPage(html, context) {
+    if (isSorryPage(html)) {
+      throw this._breach(context, "captcha", `${this.name} served its reCAPTCHA page, so it has flagged this IP`);
+    }
+    if (isInterstitial(html)) {
+      throw this._breach(context, "interstitial", `${this.name} returned a JavaScript/consent interstitial`);
+    }
   }
 
   async _searchHtml(query, page, timeFilter, context) {
@@ -78,24 +96,7 @@ export default class GoogleImagesEngine {
     context?.sentinel?.(response, this.name);
     const html = await response.text();
 
-    if (isSorryPage(html)) {
-      const message = `${this.name} served its reCAPTCHA page, so it has flagged this IP`;
-      if (context?.engineError) throw context.engineError("captcha", message, { engine: this.name });
-      throw new Error(message);
-    }
-
-    if (isInterstitial(html)) {
-      if (context?.engineError) {
-        throw context.engineError(
-          "interstitial",
-          `${this.name} returned a JavaScript/consent interstitial`,
-          { engine: this.name },
-        );
-      }
-      throw new Error(
-        `${this.name} returned a JavaScript/consent interstitial`,
-      );
-    }
+    this._guardPage(html, context);
 
     return parseGoogleImagesHtml(html, this.name);
   }

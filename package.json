@@ -302,7 +302,7 @@
       "path": "engines/google-images",
       "name": "Google Images",
       "description": "Google image search. Pick JSON or HTML in engine settings. Each mode points you at the matching transport in the Store.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "google-images",
@@ -313,7 +313,7 @@
       "path": "engines/google-videos",
       "name": "Google Videos",
       "description": "Google video search.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "minDegoogVersion": "1.2.0",
       "legacyIds": [
         "google-videos",

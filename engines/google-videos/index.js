@@ -41,6 +41,12 @@ export default class GoogleVideosEngine {
     return new Error(message);
   }
 
+  _interstitialError(context) {
+    const message = `${this.name} returned a JavaScript/consent interstitial`;
+    if (context?.engineError) return context.engineError("interstitial", message, { engine: this.name });
+    return new Error(message);
+  }
+
   async _fetchChecked(url, userAgent, context) {
     let html = await this._fetchHtml(url, userAgent, context);
     const eid = sniffEid(html);
@@ -59,16 +65,7 @@ export default class GoogleVideosEngine {
     const userAgent = context?.userAgent?.() || gsaAgent();
     const html = await this._fetchChecked(url, userAgent, context);
 
-    if (isInterstitial(html)) {
-      if (context?.engineError) {
-        throw context.engineError(
-          "interstitial",
-          `${this.name} returned a JavaScript/consent interstitial`,
-          { engine: this.name },
-        );
-      }
-      throw new Error(`${this.name} returned a JavaScript/consent interstitial`);
-    }
+    if (isInterstitial(html)) throw this._interstitialError(context);
 
     const links = parseDesktop(cheerio.load(html), this.name);
     return resolveGotos(links, userAgent, context);
@@ -88,6 +85,8 @@ export default class GoogleVideosEngine {
   async _searchLite(query, page = 1, timeFilter, context) {
     const url = buildSearchUrl(query, page, timeFilter, this.safeSearch, context);
     const html = await this._fetchChecked(url, gsaAgent(), context);
-    return parseLite(cheerio.load(html), this.name);
+    const results = parseLite(cheerio.load(html), this.name);
+    if (results.length === 0 && isInterstitial(html)) throw this._interstitialError(context);
+    return results;
   }
 }
