@@ -24,7 +24,7 @@ export default class WikimediaCommonsEngine {
     });
     if (data?.error || (!data?.query?.pages && data?.batchcomplete === undefined)) {
       const message = `${this.name}: ${describeError(data?.error)}`;
-      throw context?.engineError?.(errorStatus(data?.error), message, { engine: this.name }) ?? new Error(message);
+      throw context?.engineError?.(data?.error ? errorStatus(data.error) : "parse_error", message, { engine: this.name }) ?? new Error(message);
     }
     return parseResults(data, this.name);
   };

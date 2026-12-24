@@ -16,4 +16,4 @@ export const describeError = (error) => {
 };
 
 export const errorStatus = (error) =>
-  RATE_LIMITED_CODES.includes(error?.code) ? "rate_limited" : "parse_error";
+  RATE_LIMITED_CODES.includes(error.code) ? "rate_limited" : "network";

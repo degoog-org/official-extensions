@@ -21,7 +21,7 @@ export default class WikipediaEngine {
     });
     if (!Array.isArray(data?.query?.search)) {
       const message = `${this.name}: ${describeError(data?.error)}`;
-      throw context?.engineError?.(errorStatus(data?.error), message, { engine: this.name }) ?? new Error(message);
+      throw context?.engineError?.(data?.error ? errorStatus(data.error) : "parse_error", message, { engine: this.name }) ?? new Error(message);
     }
     return parseResults(data, host, this.name);
   }
