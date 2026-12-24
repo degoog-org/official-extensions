@@ -4,6 +4,7 @@ import {
   GO_PAGE_MAX_BYTES,
   GO_PATH_PREFIX,
   GO_TIMEOUT_MS,
+  PLACEHOLDER_TLD,
   SEARCH_ORIGIN,
 } from "./const/search.js";
 
@@ -20,12 +21,21 @@ export const isGoLink = (href) => {
   return !!parsed && parsed.origin === SEARCH_ORIGIN && parsed.pathname.startsWith(GO_PATH_PREFIX);
 };
 
-export const toGoUrl = (href) => _parse(href, SEARCH_ORIGIN)?.href ?? "";
+export const toGoUrl = (href) => {
+  const parsed = _parse(href, SEARCH_ORIGIN);
+  if (!parsed) return "";
+  const token = parsed.hash.slice(1);
+  if (!token) return parsed.href;
+  parsed.hash = "";
+  parsed.pathname = `${parsed.pathname.replace(/\/+$/, "")}/${token}`;
+  return parsed.href;
+};
 
 export const isExternal = (url) => {
   const parsed = _parse(url);
   if (!parsed) return false;
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+  if (parsed.hostname.endsWith(PLACEHOLDER_TLD)) return false;
   return parsed.origin !== SEARCH_ORIGIN;
 };
 

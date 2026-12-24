@@ -10,3 +10,9 @@ export const GO_PATH_PREFIX = "/go/";
 export const GO_TIMEOUT_MS = 5000;
 export const GO_PAGE_MAX_BYTES = 65536;
 export const GO_CONCURRENCY = 5;
+export const PLACEHOLDER_TLD = ".invalid";
+
+export const RESULT_SELECTOR = 'div[data-type="web"]';
+export const RESULTS_SECTION_SELECTOR = "#mixed-main";
+export const SNIPPET_SELECTOR =
+  "div.generic-snippet div.content, div.inline-qa-question, div.product-review > div.line-clamp-2";
