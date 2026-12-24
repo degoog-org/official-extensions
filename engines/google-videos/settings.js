@@ -14,14 +14,14 @@ export const SETTINGS_SCHEMA = [
     options: ["lite", "html"],
     optionLabels: ["Lite results", "HTML results"],
     default: "lite",
-    description: "Which Google page the results come from.",
+    description: "Which Google page the results come from. With the 4play (lolcat) transport, HTML results are always used.",
   },
   {
     key: "liteFormatInfo",
     label: "Lite results",
     type: "info",
     description:
-      "Lite results come from a lightweight mobile page and work over any transport.",
+      "Lite results come from a lightweight mobile page. They don't work through 4play (lolcat), so HTML results are used when it is this engine's transport.",
     visibleWhen: { key: "resultsFormat", equals: "lite" },
   },
   {

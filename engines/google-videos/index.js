@@ -9,21 +9,25 @@ export { regions } from "./const/regions.js";
 
 export const type = "videos";
 
+const FOURPLAY_TRANSPORT = /(^|-)lolcat-4play(-transport)?$/;
+
 export default class GoogleVideosEngine {
   isClientExposed = false;
   name = "Google Videos";
   safeSearch = "off";
   resultsFormat = "lite";
+  via4play = false;
   settingsSchema = SETTINGS_SCHEMA;
 
   configure(settings) {
+    this.via4play = FOURPLAY_TRANSPORT.test(settings.outgoingTransport || "");
     if (typeof settings.safeSearch === "string") this.safeSearch = settings.safeSearch;
     if (settings.resultsFormat === "lite" || settings.resultsFormat === "html")
       this.resultsFormat = settings.resultsFormat;
   }
 
   async executeSearch(query, page = 1, timeFilter, context) {
-    if (this.resultsFormat === "html") {
+    if (this.via4play || this.resultsFormat === "html") {
       return this._searchHtml(query, page, timeFilter, context);
     }
     return this._searchLite(query, page, timeFilter, context);

@@ -16,14 +16,18 @@ export const type = "images";
 export const description =
   "Google Images search. Pick JSON or HTML results in the engine settings. Each one names the Store transport it works best with.";
 
+const FOURPLAY_TRANSPORT = /(^|-)lolcat-4play(-transport)?$/;
+
 export default class GoogleImagesEngine {
   isClientExposed = false;
   name = "Google Images";
   safeSearch = "moderate";
   resultsFormat = "json";
+  via4play = false;
   settingsSchema = SETTINGS_SCHEMA;
 
   configure(settings) {
+    this.via4play = FOURPLAY_TRANSPORT.test(settings.outgoingTransport || "");
     if (typeof settings.safeSearch === "string")
       this.safeSearch = settings.safeSearch;
     if (
@@ -35,7 +39,7 @@ export default class GoogleImagesEngine {
   }
 
   async executeSearch(query, page = 1, timeFilter, context) {
-    if (this.resultsFormat === "html") {
+    if (this.via4play || this.resultsFormat === "html") {
       return this._searchHtml(query, page, timeFilter, context);
     }
     return this._searchJson(query, page, timeFilter, context);
