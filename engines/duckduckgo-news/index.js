@@ -29,8 +29,7 @@ export default class DuckDuckGoNewsEngine {
       { headers },
     );
     context?.sentinel?.(initRes, this.name);
-    const vqd = extractVqd(await initRes.text());
-    if (!vqd) return [];
+    const vqd = extractVqd(await initRes.text(), initRes.status, context, this.name);
 
     const params = buildNewsParams(query, page, timeFilter, vqd, safe, context);
     const res = await doFetch(`https://duckduckgo.com/news.js?${params.toString()}`, {
@@ -38,6 +37,6 @@ export default class DuckDuckGoNewsEngine {
     });
     context?.sentinel?.(res, this.name);
 
-    return parseNews(await res.json(), this.name);
+    return parseNews(await res.json(), this.name, context);
   }
 }

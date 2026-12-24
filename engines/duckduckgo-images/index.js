@@ -50,8 +50,7 @@ export default class DuckDuckGoImagesEngine {
       { headers },
     );
     context?.sentinel?.(initRes, this.name);
-    const vqd = extractVqd(await initRes.text());
-    if (!vqd) return [];
+    const vqd = extractVqd(await initRes.text(), initRes.status, context, this.name);
 
     const params = buildImageParams({
       query,
@@ -68,6 +67,6 @@ export default class DuckDuckGoImagesEngine {
     });
     context?.sentinel?.(res, this.name);
 
-    return parseImages(await res.json(), this.name);
+    return parseImages(await res.json(), this.name, context);
   }
 }
