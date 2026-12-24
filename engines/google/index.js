@@ -48,6 +48,14 @@ export default class GoogleEngine {
     return new Error(message);
   }
 
+  _pacedError(context) {
+    const message = `${this.name} would not hand over any result link in time, it is rate limiting this IP`;
+    if (context?.engineError) {
+      return context.engineError("rate_limited", message, { engine: this.name });
+    }
+    return new Error(message);
+  }
+
   _softCaptchaError(context) {
     const message = `${this.name} kept returning its soft CAPTCHA page`;
     if (context?.engineError) {
@@ -74,7 +82,11 @@ export default class GoogleEngine {
     if (isInterstitial(html)) throw this._interstitialError(context);
 
     const links = parseDesktop(cheerio.load(html), this.name);
-    return resolveGotos(links, userAgent, context);
+    const results = await resolveGotos(links, userAgent, context);
+    if (links.length > 0 && results.length === 0 && !context?.signal?.aborted) {
+      throw this._pacedError(context);
+    }
+    return results;
   }
 
   async _fetchHtml(url, userAgent, context) {

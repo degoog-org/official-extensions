@@ -280,7 +280,7 @@
       "path": "engines/google",
       "name": "Google",
       "description": "Google web search. Only works through the 4play or FlareSolverr transport for now.",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "minDegoogVersion": "1.2.0",
       "legacyIds": [
         "google",
@@ -313,7 +313,7 @@
       "path": "engines/google-videos",
       "name": "Google Videos",
       "description": "Google video search.",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "minDegoogVersion": "1.2.0",
       "legacyIds": [
         "google-videos",

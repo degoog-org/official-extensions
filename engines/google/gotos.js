@@ -37,8 +37,7 @@ const _onGoto = (href, base) => {
   }
 };
 
-const _holdDelay = (ms) =>
-  Math.min(Number.isFinite(ms) && ms > 0 ? ms : 0, GOTO_HOLD_MAX_DELAY_MS);
+const _holdDelay = (ms) => (Number.isFinite(ms) && ms > 0 ? ms : 0);
 
 const _holdHop = (html, current) => {
   if (html.length > GOTO_HOLD_MAX_BYTES) return null;
@@ -116,7 +115,7 @@ const _followGoto = async (url, userAgent, context) => {
       const href = _anchorHref(html);
       if (isExternal(href)) return href;
       const next = _holdHop(html, target);
-      if (!next) return "";
+      if (!next || next.delayMs > GOTO_HOLD_MAX_DELAY_MS) return "";
       await _wait(next.delayMs, context?.signal);
       target = next.url;
     }
@@ -140,6 +139,10 @@ export const resolveGotos = async (results, userAgent, context) => {
       return next;
     }),
   );
+  const dropped = resolved.filter((result) => !result.url).length;
+  if (dropped > 0) {
+    console.warn(`[google] dropped ${dropped} of ${results.length} results, their links did not resolve in time`);
+  }
   const seen = new Set();
   return resolved.filter((result) => {
     if (!result.url || seen.has(result.url)) return false;
