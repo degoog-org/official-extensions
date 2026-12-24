@@ -3,6 +3,7 @@ import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchUrl, gsaAgent } from "./request.js";
 import { isInterstitial, isSorryPage, parseDesktop, parseLite } from "./parse.js";
 import { resolveGotos } from "./gotos.js";
+import { SERP_READY_SELECTOR, SERP_SORRY_PATH } from "./const/serp.js";
 import { napTime, sniffEid, withSei } from "./soft-captcha.js";
 
 export { regions } from "./const/regions.js";
@@ -89,11 +90,17 @@ export default class GoogleVideosEngine {
     return results;
   }
 
+  _serpMatch() {
+    if (!this.via4play) return {};
+    return { match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH } };
+  }
+
   async _fetchHtml(url, userAgent, context) {
     const doFetch = context?.fetch ?? fetch;
     const response = await doFetch(url, {
       headers: buildHeaders(userAgent, context),
       redirect: "follow",
+      ...this._serpMatch(),
     });
 
     context?.sentinel?.(response, this.name);

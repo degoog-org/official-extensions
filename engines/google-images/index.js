@@ -1,6 +1,7 @@
 import { parseGoogleImagesHtml, isInterstitial, isSorryPage } from "./parse-html.js";
 import { parseGoogleImagesJson } from "./parse-json.js";
 import { SETTINGS_SCHEMA } from "./settings.js";
+import { SERP_READY_SELECTOR, SERP_SORRY_PATH } from "./const/serp.js";
 import {
   acceptLanguage,
   buildHtmlUrl,
@@ -81,6 +82,11 @@ export default class GoogleImagesEngine {
     }
   }
 
+  _serpMatch() {
+    if (!this.via4play) return {};
+    return { match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH } };
+  }
+
   async _searchHtml(query, page, timeFilter, context) {
     const doFetch = context?.fetch ?? fetch;
     const response = await doFetch(
@@ -94,6 +100,7 @@ export default class GoogleImagesEngine {
           Cookie: "CONSENT=YES+",
         },
         redirect: "follow",
+        ...this._serpMatch(),
       },
     );
 

@@ -37,3 +37,6 @@ export const GOTO_HEADERS = {
   "Sec-Fetch-Site": "none",
   "Sec-Fetch-User": "?1",
 };
+
+export const SERP_READY_SELECTOR = "a h3, #botstuff, #captcha-form";
+export const SERP_SORRY_PATH = "/sorry/";
