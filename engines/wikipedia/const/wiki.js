@@ -11,7 +11,8 @@ export const PAGE_SIZE = 15;
 
 export const ERROR_CODE_RE = /^[a-z][a-z0-9_-]{0,63}$/i;
 
-export const ERROR_TEXTS = [
-  ["too-long", "the search is too long"],
-  ["too-busy", "the search is too busy right now, try again later"],
+export const RATE_LIMITED_CODES = [
+  "ratelimited",
+  "cirrussearch-too-busy-error",
+  "cirrussearch-regex-too-busy-error",
 ];

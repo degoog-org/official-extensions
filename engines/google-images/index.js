@@ -15,7 +15,7 @@ export { regions } from "./const/regions.js";
 
 export const type = "images";
 export const description =
-  "Google Images search. Pick JSON or HTML results in the engine settings. Each one says which kind of transport it needs.";
+  "Google Images search. Pick JSON or HTML results in the engine settings. HTML results work best with the 4play (lolcat) transport.";
 
 export default class GoogleImagesEngine {
   isClientExposed = false;

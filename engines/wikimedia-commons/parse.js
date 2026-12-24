@@ -1,4 +1,4 @@
-import { ERROR_CODE_RE, ERROR_TEXTS } from "./const/api.js";
+import { ERROR_CODE_RE, RATE_LIMITED_CODES } from "./const/api.js";
 
 const _stripHtml = (value) => {
   if (typeof value !== "string") return "";
@@ -49,6 +49,8 @@ export const parseResults = (data, source) => {
 export const describeError = (error) => {
   if (!error) return "the answer has no result list";
   if (typeof error.code !== "string" || !ERROR_CODE_RE.test(error.code)) return "the API answered with an error";
-  const known = ERROR_TEXTS.find(([part]) => error.code.includes(part));
-  return `${known ? known[1] : "the API answered with an error"} (${error.code})`;
+  return `the API answered with an error (${error.code})`;
 };
+
+export const errorStatus = (error) =>
+  RATE_LIMITED_CODES.includes(error?.code) ? "rate_limited" : "parse_error";

@@ -6,14 +6,14 @@ export const SETTINGS_SCHEMA = [
     options: ["json", "html"],
     optionLabels: ["JSON results", "HTML results"],
     default: "json",
-    description: "Which Google Images response the results come from. When the transport drives a real browser, newer degoog versions always use HTML results.",
+    description: "Which Google Images response the results come from. With 4play (lolcat), newer degoog versions always use HTML results, whatever you pick here.",
   },
   {
     key: "jsonFormatInfo",
     label: "JSON results",
     type: "info",
     description:
-      "JSON results need a transport that sends plain requests, and Google often refuses those. With a transport that drives a real browser, pick HTML results.",
+      "JSON results are for transports that send plain requests, such as Fetch or Curl, and Google often refuses those. With 4play (lolcat), pick HTML results.",
     visibleWhen: { key: "resultsFormat", equals: "json" },
   },
   {

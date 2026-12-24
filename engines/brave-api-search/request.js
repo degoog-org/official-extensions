@@ -9,9 +9,18 @@ import {
   SEARCH_LANGS,
 } from "./const/search.js";
 
+const _homeRegion = (lang) => {
+  try {
+    return new Intl.Locale(lang).maximize().region?.toLowerCase();
+  } catch {
+    return undefined;
+  }
+};
+
 const _searchLang = (lang, region) => {
   const code = REGIONAL_LANGS[`${lang}-${region}`] ?? LANG_ALIASES[lang] ?? lang;
-  return SEARCH_LANGS.includes(code) ? code : "";
+  const codes = [code, `${lang}-${region}`.toLowerCase(), `${lang}-${_homeRegion(lang)}`];
+  return codes.find((candidate) => SEARCH_LANGS.includes(candidate)) ?? "";
 };
 
 export const buildSearchUrl = (query, page, timeFilter, safeSearch, context) => {

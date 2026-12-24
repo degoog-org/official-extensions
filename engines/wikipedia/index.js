@@ -1,6 +1,6 @@
 import { WIKI_HEADERS } from "./const/wiki.js";
 import { buildUrl, wikiHost } from "./request.js";
-import { describeError, parseResults } from "./parse.js";
+import { describeError, errorStatus, parseResults } from "./parse.js";
 
 export default class WikipediaEngine {
   isClientExposed = false;
@@ -21,7 +21,7 @@ export default class WikipediaEngine {
     });
     if (!Array.isArray(data?.query?.search)) {
       const message = `${this.name}: ${describeError(data?.error)}`;
-      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
+      throw context?.engineError?.(errorStatus(data?.error), message, { engine: this.name }) ?? new Error(message);
     }
     return parseResults(data, host, this.name);
   }
