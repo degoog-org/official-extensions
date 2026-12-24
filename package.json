@@ -291,7 +291,7 @@
       "path": "engines/google-cse",
       "name": "Google CSE",
       "description": "Google Custom Search.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
         "google-cse",
