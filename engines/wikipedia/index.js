@@ -1,6 +1,6 @@
 import { WIKI_HEADERS } from "./const/wiki.js";
 import { buildUrl, wikiHost } from "./request.js";
-import { parseResults } from "./parse.js";
+import { describeError, parseResults } from "./parse.js";
 
 export default class WikipediaEngine {
   isClientExposed = false;
@@ -20,7 +20,7 @@ export default class WikipediaEngine {
       throw e;
     });
     if (!Array.isArray(data?.query?.search)) {
-      const message = `${this.name}: ${data?.error?.info ?? "the answer has no result list"}`;
+      const message = `${this.name}: ${describeError(data?.error)}`;
       throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
     return parseResults(data, host, this.name);

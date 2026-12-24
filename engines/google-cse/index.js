@@ -87,13 +87,13 @@ export default class GoogleCseEngine {
 
     if (data.error) {
       dropToken(this.cx);
-      const message = data.error.message || "unknown error";
-      const rateLimited = data.error.code === 429;
+      const { code } = data.error;
+      const rateLimited = code === 429;
       throw this._fail(
         rateLimited ? "rate-limited" : "upstream-error",
-        `${this.name}: ${message}`,
+        `${this.name} answered with ${Number.isInteger(code) ? `error ${code}` : "an error"}`,
         context,
-        data.error.code,
+        code,
       );
     }
 

@@ -17,7 +17,7 @@ export const extractVqd = (html, status, context, name) => {
 const _items = (data, context, name) => {
   if (Array.isArray(data?.results)) return data.results;
   if (data?.response_type === CHALLENGE_RESPONSE_TYPE) throw _challenged(context, name);
-  if (data?.response_type === RESPONSE_TYPE) return [];
+  if (data?.response_type === RESPONSE_TYPE && data.results == null) return [];
   throw _breach(context, "parse_error", `${name} returned an answer without results`, name);
 };
 

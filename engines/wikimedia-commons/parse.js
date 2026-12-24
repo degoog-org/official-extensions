@@ -1,3 +1,5 @@
+import { ERROR_CODE_RE, ERROR_TEXTS } from "./const/api.js";
+
 const _stripHtml = (value) => {
   if (typeof value !== "string") return "";
   return value.replace(/<[^>]+>/g, "").trim();
@@ -42,4 +44,11 @@ export const parseResults = (data, source) => {
       };
     })
     .filter((r) => r && r.thumbnail && r.url);
+};
+
+export const describeError = (error) => {
+  if (!error) return "the answer has no result list";
+  if (typeof error.code !== "string" || !ERROR_CODE_RE.test(error.code)) return "the API answered with an error";
+  const known = ERROR_TEXTS.find(([part]) => error.code.includes(part));
+  return `${known ? known[1] : "the API answered with an error"} (${error.code})`;
 };

@@ -1,5 +1,5 @@
 import { buildHeaders, buildUrl } from "./request.js";
-import { parseResults } from "./parse.js";
+import { describeError, parseResults } from "./parse.js";
 
 export const type = "images";
 export { filters } from "./const/filters.js";
@@ -23,7 +23,7 @@ export default class WikimediaCommonsEngine {
       throw e;
     });
     if (data?.error || (!data?.query?.pages && data?.batchcomplete === undefined)) {
-      const message = `${this.name}: ${data?.error?.info ?? "the answer has no result list"}`;
+      const message = `${this.name}: ${describeError(data?.error)}`;
       throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
     return parseResults(data, this.name);
