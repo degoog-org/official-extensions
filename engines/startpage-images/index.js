@@ -10,6 +10,7 @@ import {
   extractSerpJson,
   isAnubisGate,
   isCaptcha,
+  isReadableMainline,
   parseMainline,
 } from "./parse.js";
 
@@ -123,6 +124,10 @@ export default class StartpageImagesEngine {
     const mainline = data?.render?.presenter?.regions?.mainline;
     if (!Array.isArray(mainline)) {
       throw this._parseError(context, `${this.name} response layout was not recognised`);
+    }
+
+    if (!isReadableMainline(mainline)) {
+      throw this._parseError(context, `${this.name} returned no result block it recognises`);
     }
 
     return parseMainline(mainline, this.name);

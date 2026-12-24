@@ -527,21 +527,21 @@
       "path": "engines/startpage-images",
       "name": "Startpage Images",
       "description": "Startpage image search with thumbnails proxied through Startpage.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "minDegoogVersion": "1.1.0"
     },
     {
       "path": "engines/startpage-videos",
       "name": "Startpage Videos",
       "description": "Startpage video search fetched anonymously through Startpage.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "minDegoogVersion": "1.1.0"
     },
     {
       "path": "engines/startpage-news",
       "name": "Startpage News",
       "description": "Startpage news search. Each result names its outlet.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "minDegoogVersion": "1.1.0"
     },
     {
