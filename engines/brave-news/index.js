@@ -30,14 +30,21 @@ export default class BraveNewsEngine {
     const html = await res.text();
     const parsed = parseResults(html, this.name, context);
     if (parsed.length === 0 && !isEmptyPage(html)) throw this._unreadableError(context);
-    const { results, cloaked } = await resolveGoLinks(parsed, headers, context);
+    const { results, cloaked, limited } = await resolveGoLinks(parsed, headers, context);
     if (cloaked > 0 && results.length === 0) throw this._unresolvedError(context, cloaked);
+    if (limited && context?.emit) throw this._rateLimitedError(context, results.length, cloaked);
     return results;
   }
 
   _unreadableError(context) {
     const message = `${this.name} returned a page without readable results`;
     if (context?.engineError) return context.engineError("parse_error", message, { engine: this.name });
+    return new Error(message);
+  }
+
+  _rateLimitedError(context, kept, cloaked) {
+    const message = `${this.name} refused more link requests, kept ${kept} results of a page with ${cloaked} hidden links`;
+    if (context?.engineError) return context.engineError("rate_limited", message, { engine: this.name });
     return new Error(message);
   }
 

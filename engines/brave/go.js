@@ -117,7 +117,7 @@ export const resolveGoLinks = async (results, headers, context) => {
   const pending = results
     .map((result, index) => ({ result, index }))
     .filter(({ result }) => isGoLink(result.url));
-  if (pending.length === 0) return { results: _unique(results), cloaked: 0 };
+  if (pending.length === 0) return { results: _unique(results), cloaked: 0, limited: false };
 
   const progress = { expected: results.length };
   const direct = results.filter((result) => !isGoLink(result.url));
@@ -136,5 +136,5 @@ export const resolveGoLinks = async (results, headers, context) => {
 
   const workers = Math.min(GO_CONCURRENCY, pending.length);
   await Promise.all(Array.from({ length: workers }, worker));
-  return { results: _unique(resolved), cloaked: pending.length };
+  return { results: _unique(resolved), cloaked: pending.length, limited: requests.limited };
 };
