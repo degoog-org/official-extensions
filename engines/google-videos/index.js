@@ -10,25 +10,23 @@ export { regions } from "./const/regions.js";
 
 export const type = "videos";
 
-const FOURPLAY_TRANSPORT = /(^|-)lolcat-4play(-transport)?$/;
+const SERP_MATCH = { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH };
 
 export default class GoogleVideosEngine {
   isClientExposed = false;
   name = "Google Videos";
   safeSearch = "off";
   resultsFormat = "lite";
-  via4play = false;
   settingsSchema = SETTINGS_SCHEMA;
 
   configure(settings) {
-    this.via4play = FOURPLAY_TRANSPORT.test(settings.outgoingTransport || "");
     if (typeof settings.safeSearch === "string") this.safeSearch = settings.safeSearch;
     if (settings.resultsFormat === "lite" || settings.resultsFormat === "html")
       this.resultsFormat = settings.resultsFormat;
   }
 
   async executeSearch(query, page = 1, timeFilter, context) {
-    if (this.via4play || this.resultsFormat === "html") {
+    if (context?.handlesChallenges || this.resultsFormat === "html") {
       return this._searchHtml(query, page, timeFilter, context);
     }
     return this._searchLite(query, page, timeFilter, context);
@@ -61,13 +59,13 @@ export default class GoogleVideosEngine {
     return new Error(message);
   }
 
-  async _fetchChecked(url, userAgent, context) {
-    let html = await this._fetchHtml(url, userAgent, context);
+  async _fetchChecked(url, userAgent, context, match) {
+    let html = await this._fetchHtml(url, userAgent, context, match);
     const eid = sniffEid(html);
     if (eid) {
       console.warn("[google-videos] soft captcha hit, retrying with sei");
       await napTime();
-      html = await this._fetchHtml(withSei(url, eid), userAgent, context);
+      html = await this._fetchHtml(withSei(url, eid), userAgent, context, match);
       if (sniffEid(html)) throw this._softCaptchaError(context);
     }
     if (isSorryPage(html)) throw this._sorryError(context);
@@ -77,7 +75,7 @@ export default class GoogleVideosEngine {
   async _searchHtml(query, page, timeFilter, context) {
     const url = buildSearchUrl(query, page, timeFilter, this.safeSearch, context);
     const userAgent = context?.userAgent?.() || gsaAgent();
-    const html = await this._fetchChecked(url, userAgent, context);
+    const html = await this._fetchChecked(url, userAgent, context, SERP_MATCH);
 
     if (isInterstitial(html)) throw this._interstitialError(context);
 
@@ -90,17 +88,12 @@ export default class GoogleVideosEngine {
     return results;
   }
 
-  _serpMatch() {
-    if (!this.via4play) return {};
-    return { match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH } };
-  }
-
-  async _fetchHtml(url, userAgent, context) {
+  async _fetchHtml(url, userAgent, context, match) {
     const doFetch = context?.fetch ?? fetch;
     const response = await doFetch(url, {
       headers: buildHeaders(userAgent, context),
       redirect: "follow",
-      ...this._serpMatch(),
+      ...(match ? { match } : {}),
     });
 
     context?.sentinel?.(response, this.name);

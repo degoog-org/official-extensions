@@ -301,7 +301,7 @@
     {
       "path": "engines/google-images",
       "name": "Google Images",
-      "description": "Google image search. Pick JSON or HTML in engine settings. With the 4play (lolcat) transport, HTML results are always used.",
+      "description": "Google image search. Pick JSON or HTML in engine settings. Each one says which kind of transport it needs.",
       "version": "1.5.1",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [

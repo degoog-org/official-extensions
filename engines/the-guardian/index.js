@@ -19,8 +19,7 @@ export default class TheGuardianEngine {
 
   _requestError(e, context) {
     if (e?.name === "SentinelBreach") return e;
-    const reason = `${e?.name} ${e?.message}`.replace(/https?:\/\/\S+/g, "");
-    const timedOut = /timeout|timed out/i.test(reason);
+    const timedOut = e?.name === "TimeoutError";
     const message = timedOut ? `${this.name} request timeout` : `${this.name} could not be reached`;
     return context?.engineError?.(timedOut ? "timeout" : "network", message, { engine: this.name }) ?? new Error(message);
   }

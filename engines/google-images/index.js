@@ -15,20 +15,16 @@ export { regions } from "./const/regions.js";
 
 export const type = "images";
 export const description =
-  "Google Images search. Pick JSON or HTML results in the engine settings. With the 4play (lolcat) transport, HTML results are always used.";
-
-const FOURPLAY_TRANSPORT = /(^|-)lolcat-4play(-transport)?$/;
+  "Google Images search. Pick JSON or HTML results in the engine settings. Each one says which kind of transport it needs.";
 
 export default class GoogleImagesEngine {
   isClientExposed = false;
   name = "Google Images";
   safeSearch = "moderate";
   resultsFormat = "json";
-  via4play = false;
   settingsSchema = SETTINGS_SCHEMA;
 
   configure(settings) {
-    this.via4play = FOURPLAY_TRANSPORT.test(settings.outgoingTransport || "");
     if (typeof settings.safeSearch === "string")
       this.safeSearch = settings.safeSearch;
     if (
@@ -40,7 +36,7 @@ export default class GoogleImagesEngine {
   }
 
   async executeSearch(query, page = 1, timeFilter, context) {
-    if (this.via4play || this.resultsFormat === "html") {
+    if (context?.handlesChallenges || this.resultsFormat === "html") {
       return this._searchHtml(query, page, timeFilter, context);
     }
     return this._searchJson(query, page, timeFilter, context);
@@ -82,11 +78,6 @@ export default class GoogleImagesEngine {
     }
   }
 
-  _serpMatch() {
-    if (!this.via4play) return {};
-    return { match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH } };
-  }
-
   async _searchHtml(query, page, timeFilter, context) {
     const doFetch = context?.fetch ?? fetch;
     const response = await doFetch(
@@ -100,7 +91,7 @@ export default class GoogleImagesEngine {
           Cookie: "CONSENT=YES+",
         },
         redirect: "follow",
-        ...this._serpMatch(),
+        match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH },
       },
     );
 
