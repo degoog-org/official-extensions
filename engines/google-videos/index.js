@@ -35,8 +35,9 @@ export default class GoogleVideosEngine {
     return new Error(message);
   }
 
-  _pacedError(context) {
-    const message = `${this.name} would not hand over any result link in time, it is rate limiting this IP`;
+  _shortPageError(context, resolved, total) {
+    const count = resolved ? `only ${resolved} of ${total}` : `none of the ${total}`;
+    const message = `${this.name}: ${count} result links resolved`;
     if (context?.engineError) {
       return context.engineError("rate_limited", message, { engine: this.name });
     }
@@ -77,8 +78,9 @@ export default class GoogleVideosEngine {
 
     const links = parseDesktop(cheerio.load(html), this.name);
     const results = await resolveGotos(links, userAgent, context);
-    if (links.length > 0 && results.length === 0 && !context?.signal?.aborted) {
-      throw this._pacedError(context);
+    const short = context?.emit ? results.length * 2 < links.length : results.length === 0;
+    if (links.length > 0 && short && !context?.signal?.aborted) {
+      throw this._shortPageError(context, results.length, links.length);
     }
     return results;
   }
