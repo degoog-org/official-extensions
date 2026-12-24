@@ -555,7 +555,7 @@
       "path": "engines/yandex-visual",
       "name": "Yandex Visual Search",
       "description": "Reverse image search on Yandex. Finds pages that use the image and images that look like it. Uploads the searched image to Yandex.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "minDegoogVersion": "1.1.0"
     },
     {

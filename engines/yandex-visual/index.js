@@ -25,16 +25,12 @@ export default class YandexVisualEngine {
       this.include = settings.include;
   }
 
+  _breach(context, status, message) {
+    return context?.engineError?.(status, message, { engine: NAME }) ?? new Error(message);
+  }
+
   _blocked(context, where) {
-    return (
-      context?.engineError?.(
-        "captcha",
-        `${NAME} asked for a captcha ${where}`,
-        {
-          engine: NAME,
-        },
-      ) ?? new Error(`${NAME} asked for a captcha ${where}`)
-    );
+    return this._breach(context, "captcha", `${NAME} asked for a captcha ${where}`);
   }
 
   async _upload(image, context) {
@@ -53,7 +49,7 @@ export default class YandexVisualEngine {
     if (CAPTCHA_RE.test(res.url ?? "") || CAPTCHA_RE.test(text))
       throw this._blocked(context, "on upload");
     const cbirId = parseCbirId(text);
-    if (!cbirId) throw new Error(`${NAME} didn't accept the image`);
+    if (!cbirId) throw this._breach(context, "parse_error", `${NAME} didn't accept the image`);
     return cbirId;
   }
 
@@ -75,7 +71,7 @@ export default class YandexVisualEngine {
     if (!state) {
       if (CAPTCHA_RE.test(res.url ?? "") || CAPTCHA_RE.test(html))
         throw this._blocked(context, "on the results page");
-      throw new Error(`${NAME} changed its results page`);
+      throw this._breach(context, "parse_error", `${NAME} changed its results page`);
     }
     return parseResults(state, host, this.include);
   }
