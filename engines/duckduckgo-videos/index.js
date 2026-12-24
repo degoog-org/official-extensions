@@ -43,8 +43,7 @@ export default class DuckDuckGoVideosEngine {
       { headers },
     );
     context?.sentinel?.(initRes, this.name);
-    const vqd = extractVqd(await initRes.text());
-    if (!vqd) return [];
+    const vqd = extractVqd(await initRes.text(), initRes.status, context, this.name);
 
     const params = buildVideoParams(query, page, vqd, region, safe);
     const res = await doFetch(`https://duckduckgo.com/v.js?${params.toString()}`, {
@@ -52,6 +51,6 @@ export default class DuckDuckGoVideosEngine {
     });
     context?.sentinel?.(res, this.name);
 
-    return parseVideos(await res.json(), this.name);
+    return parseVideos(await res.json(), this.name, context);
   }
 }

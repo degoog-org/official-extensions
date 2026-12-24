@@ -48,6 +48,15 @@ export default class GoogleEngine {
     return new Error(message);
   }
 
+  _shortPageError(context, resolved, total) {
+    const count = resolved ? `only ${resolved} of ${total}` : `none of the ${total}`;
+    const message = `${this.name}: ${count} result links resolved`;
+    if (context?.engineError) {
+      return context.engineError("rate_limited", message, { engine: this.name });
+    }
+    return new Error(message);
+  }
+
   _softCaptchaError(context) {
     const message = `${this.name} kept returning its soft CAPTCHA page`;
     if (context?.engineError) {
@@ -74,7 +83,12 @@ export default class GoogleEngine {
     if (isInterstitial(html)) throw this._interstitialError(context);
 
     const links = parseDesktop(cheerio.load(html), this.name);
-    return resolveGotos(links, userAgent, context);
+    const results = await resolveGotos(links, userAgent, context);
+    const short = context?.emit ? results.length * 2 < links.length : results.length === 0;
+    if (links.length > 0 && short && !context?.signal?.aborted) {
+      throw this._shortPageError(context, results.length, links.length);
+    }
+    return results;
   }
 
   async _fetchHtml(url, userAgent, context) {

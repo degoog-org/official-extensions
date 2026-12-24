@@ -1,4 +1,5 @@
-import { RESULTS_KEY, VIDEOS_RESPONSE } from "./const/search.js";
+import * as cheerio from "cheerio";
+import { RESULTS_KEY, RESULTS_SECTION_SELECTOR, RESULT_SELECTOR, VIDEOS_RESPONSE } from "./const/search.js";
 import { findClosing, readHoisted, readLiteral, readObject, splitTopLevel } from "./scan.js";
 
 const _resolver = (hoisted) => (token) => {
@@ -33,4 +34,9 @@ export const parseResults = (html, source) => {
   return splitTopLevel(html.slice(listStart + 1, listEnd))
     .map((entry) => _toResult(entry, resolve, source))
     .filter(Boolean);
+};
+
+export const isEmptyPage = (html) => {
+  const $ = cheerio.load(html);
+  return $(RESULTS_SECTION_SELECTOR).length > 0 && $(RESULT_SELECTOR).length === 0;
 };

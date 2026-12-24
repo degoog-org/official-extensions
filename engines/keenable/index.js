@@ -23,18 +23,20 @@ export default class KeenableSearchEngine {
     const doFetch = context?.fetch ?? fetch;
     const body = buildRequestBody(query, safePage, timeFilter, context);
 
-    try {
-      const response = await doFetch(API_URL, {
-        method: "POST",
-        headers: buildHeaders(this.apiKey),
-        body: JSON.stringify(body),
-      });
-      context?.sentinel?.(response, this.name);
-      if (!response.ok) return [];
-      return parseResults(await response.json(), this.name, safePage);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const response = await doFetch(API_URL, {
+      method: "POST",
+      headers: buildHeaders(this.apiKey),
+      body: JSON.stringify(body),
+    });
+    context?.sentinel?.(response, this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.results)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseResults(data, this.name, safePage);
   }
 }

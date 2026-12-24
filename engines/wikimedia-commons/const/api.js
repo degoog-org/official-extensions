@@ -7,3 +7,11 @@ export const WM_TYPE_QUERY = {
   lineart: "filemime:image/svg+xml",
   animated: "filemime:image/gif",
 };
+
+export const ERROR_CODE_RE = /^[a-z][a-z0-9_-]{0,63}$/i;
+
+export const RATE_LIMITED_CODES = [
+  "ratelimited",
+  "cirrussearch-too-busy-error",
+  "cirrussearch-regex-too-busy-error",
+];

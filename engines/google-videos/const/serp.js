@@ -26,7 +26,7 @@ export const SOFT_CAPTCHA_WAIT_MS = 10000;
 export const GOTO_PATH = "/goto";
 export const GOTO_PAGE_MAX_BYTES = 8192;
 export const GOTO_HOLD_MAX_BYTES = 65536;
-export const GOTO_HOLD_MAX_DELAY_MS = 30000;
+export const GOTO_HOLD_MAX_DELAY_MS = 10000;
 export const GOTO_HOLD_MAX_HOPS = 2;
 export const GOTO_HEADERS = {
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -37,3 +37,6 @@ export const GOTO_HEADERS = {
   "Sec-Fetch-Site": "none",
   "Sec-Fetch-User": "?1",
 };
+
+export const SERP_READY_SELECTOR = "a h3, #botstuff, #captcha-form";
+export const SERP_SORRY_PATH = "/sorry/";

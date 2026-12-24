@@ -1,4 +1,4 @@
-import { IMAGES_RESPONSE, RESULTS_KEY } from "./const/search.js";
+import { IMAGES_RESPONSE, NO_RESULTS, RESULTS_KEY } from "./const/search.js";
 import { findClosing, readHoisted, readLiteral, readObject, splitTopLevel } from "./scan.js";
 
 const _resolver = (hoisted) => (token) => {
@@ -33,4 +33,9 @@ export const parseResults = (html, source) => {
   return splitTopLevel(html.slice(listStart + 1, listEnd))
     .map((entry) => _toResult(entry, resolve, source))
     .filter(Boolean);
+};
+
+export const isEmptyPage = (html) => {
+  const anchor = html.indexOf(IMAGES_RESPONSE);
+  return anchor >= 0 && html.indexOf(NO_RESULTS, anchor) >= 0;
 };

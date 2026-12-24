@@ -3,7 +3,9 @@ import {
   GO_CONCURRENCY,
   GO_PAGE_MAX_BYTES,
   GO_PATH_PREFIX,
+  GO_RATE_LIMITED,
   GO_TIMEOUT_MS,
+  PLACEHOLDER_TLD,
   SEARCH_ORIGIN,
 } from "./const/search.js";
 
@@ -20,12 +22,21 @@ export const isGoLink = (href) => {
   return !!parsed && parsed.origin === SEARCH_ORIGIN && parsed.pathname.startsWith(GO_PATH_PREFIX);
 };
 
-export const toGoUrl = (href) => _parse(href, SEARCH_ORIGIN)?.href ?? "";
+export const toGoUrl = (href) => {
+  const parsed = _parse(href, SEARCH_ORIGIN);
+  if (!parsed) return "";
+  const token = parsed.hash.slice(1);
+  if (!token) return parsed.href;
+  parsed.hash = "";
+  parsed.pathname = `${parsed.pathname.replace(/\/+$/, "")}/${token}`;
+  return parsed.href;
+};
 
 export const isExternal = (url) => {
   const parsed = _parse(url);
   if (!parsed) return false;
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+  if (parsed.hostname.endsWith(PLACEHOLDER_TLD)) return false;
   return parsed.origin !== SEARCH_ORIGIN;
 };
 
@@ -59,7 +70,9 @@ const _signal = (context) => {
   return context?.signal ? AbortSignal.any([context.signal, timeout]) : timeout;
 };
 
-const _follow = async (goUrl, headers, context) => {
+const _isRedirect = (status) => status >= 300 && status < 400;
+
+const _follow = async (goUrl, headers, context, requests) => {
   const doFetch = context?.fetch ?? fetch;
   try {
     const response = await doFetch(goUrl, {
@@ -68,6 +81,11 @@ const _follow = async (goUrl, headers, context) => {
       headers,
       signal: _signal(context),
     });
+    if (response.status === GO_RATE_LIMITED) requests.limited = true;
+    if (!response.ok && !_isRedirect(response.status)) {
+      await response.body?.cancel();
+      return "";
+    }
     const location = response.headers.get("location") || "";
     const target = location ? _parse(location, goUrl)?.href ?? "" : "";
     if (isExternal(target)) {
@@ -99,18 +117,18 @@ export const resolveGoLinks = async (results, headers, context) => {
   const pending = results
     .map((result, index) => ({ result, index }))
     .filter(({ result }) => isGoLink(result.url));
-  if (pending.length === 0) return { results: _unique(results), cloaked: 0 };
+  if (pending.length === 0) return { results: _unique(results), cloaked: 0, limited: false };
 
   const progress = { expected: results.length };
   const direct = results.filter((result) => !isGoLink(result.url));
   if (direct.length > 0) context?.emit?.(direct, progress);
   const resolved = [...results];
-  let next = 0;
+  const requests = { next: 0, limited: false };
 
   const worker = async () => {
-    while (next < pending.length && !context?.signal?.aborted) {
-      const { result, index } = pending[next++];
-      const url = await _follow(result.url, headers, context);
+    while (requests.next < pending.length && !requests.limited && !context?.signal?.aborted) {
+      const { result, index } = pending[requests.next++];
+      const url = await _follow(result.url, headers, context, requests);
       resolved[index] = { ...result, url };
       if (url) context?.emit?.([resolved[index]], progress);
     }
@@ -118,5 +136,5 @@ export const resolveGoLinks = async (results, headers, context) => {
 
   const workers = Math.min(GO_CONCURRENCY, pending.length);
   await Promise.all(Array.from({ length: workers }, worker));
-  return { results: _unique(resolved), cloaked: pending.length };
+  return { results: _unique(resolved), cloaked: pending.length, limited: requests.limited };
 };

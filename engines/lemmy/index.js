@@ -22,13 +22,16 @@ export default class LemmyEngine {
     const url = buildSearchUrl(baseUrl, query, page, this);
     const doFetch = context?.fetch ?? fetch;
 
-    try {
-      const response = await doFetch(url, buildRequestInit(context));
-      context?.sentinel?.(response, this.name);
-      return parseSearch(await response.json(), baseUrl, this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const response = await doFetch(url, buildRequestInit(context));
+    context?.sentinel?.(response, this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (![data?.communities, data?.posts, data?.comments].some(Array.isArray)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseSearch(data, baseUrl, this.name);
   }
 }

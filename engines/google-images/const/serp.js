@@ -55,3 +55,6 @@ export const SORRY_SIGNATURES = [
   "unusual traffic from your computer network",
   "/sorry/index?continue=",
 ];
+
+export const SERP_READY_SELECTOR = "[data-lpage][data-docid], #botstuff, #captcha-form";
+export const SERP_SORRY_PATH = "/sorry/";

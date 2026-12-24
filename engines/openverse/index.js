@@ -14,13 +14,16 @@ export default class OpenverseEngine {
     const doFetch = context?.fetch ?? fetch;
     const url = buildSearchUrl(query, page, context);
 
-    try {
-      const response = await doFetch(url, { headers: buildHeaders(context) });
-      context?.sentinel?.(response, this.name);
-      return parseResults(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const response = await doFetch(url, { headers: buildHeaders(context) });
+    context?.sentinel?.(response, this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.results)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseResults(data, this.name);
   };
 }

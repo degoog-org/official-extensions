@@ -1,3 +1,5 @@
+import { ERROR_CODE_RE, RATE_LIMITED_CODES } from "./const/api.js";
+
 const _stripHtml = (value) => {
   if (typeof value !== "string") return "";
   return value.replace(/<[^>]+>/g, "").trim();
@@ -43,3 +45,12 @@ export const parseResults = (data, source) => {
     })
     .filter((r) => r && r.thumbnail && r.url);
 };
+
+export const describeError = (error) => {
+  if (!error) return "the answer has no result list";
+  if (typeof error.code !== "string" || !ERROR_CODE_RE.test(error.code)) return "the API answered with an error";
+  return `the API answered with an error (${error.code})`;
+};
+
+export const errorStatus = (error) =>
+  RATE_LIMITED_CODES.includes(error.code) ? "rate_limited" : "network";

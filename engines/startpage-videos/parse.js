@@ -1,4 +1,10 @@
-import { ANUBIS_MARKER, BASE_URL, CAPTCHA_MARKERS } from "./const/serp.js";
+import {
+  ANUBIS_MARKER,
+  BASE_URL,
+  BLOCK_PREFIX,
+  CAPTCHA_MARKERS,
+  NO_RESULTS_BLOCK,
+} from "./const/serp.js";
 
 export const isCaptcha = (html) => {
   const head = html.slice(0, 6000);
@@ -36,11 +42,19 @@ const _absolute = (url) => {
   }
 };
 
+const _isResultBlock = (block) =>
+  typeof block?.display_type === "string" &&
+  block.display_type.startsWith(BLOCK_PREFIX) &&
+  Array.isArray(block.results);
+
+export const isReadableMainline = (mainline) =>
+  mainline.some((block) => _isResultBlock(block) || block?.display_type === NO_RESULTS_BLOCK) ||
+  !mainline.some((block) => block?.results?.length > 0);
+
 export const parseMainline = (mainline, name, useAnonymousView) => {
   const results = [];
   for (const block of mainline) {
-    if (typeof block?.display_type !== "string" || !block.display_type.startsWith("video-")) continue;
-    if (!Array.isArray(block.results)) continue;
+    if (!_isResultBlock(block)) continue;
     for (const item of block.results) {
       let url = item.clickUrl ?? "";
       if (typeof url !== "string" || !url.startsWith("http")) continue;

@@ -13,15 +13,18 @@ export default class NasaImagesEngine {
   executeSearch = async (query, page = 1, _timeFilter, context) => {
     const doFetch = context?.fetch ?? fetch;
 
-    try {
-      const response = await doFetch(buildSearchUrl(query, page), {
-        headers: buildHeaders(context),
-      });
-      context?.sentinel?.(response, this.name);
-      return parseItems(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const response = await doFetch(buildSearchUrl(query, page), {
+      headers: buildHeaders(context),
+    });
+    context?.sentinel?.(response, this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.collection?.items)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseItems(data, this.name);
   };
 }
