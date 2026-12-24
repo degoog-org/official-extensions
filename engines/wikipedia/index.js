@@ -15,8 +15,14 @@ export default class WikipediaEngine {
     const response = await doFetch(buildUrl(host, q, page), { headers: WIKI_HEADERS });
     context?.sentinel?.(response, this.name);
 
-    let data;
-    try { data = await response.json(); } catch { return []; }
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.query?.search)) {
+      const message = `${this.name}: ${data?.error?.info ?? "the answer has no result list"}`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
+    }
     return parseResults(data, host, this.name);
   }
 }

@@ -77,7 +77,15 @@ export default class ImmichEngine {
     const { url, init } = buildSearchRequest(this.immichUrl, this.apiKey, query, page, this.pageSize);
     const response = await doFetch(url, init);
     context.sentinel?.(response, this.name);
-    return parseAssets(await response.json(), {
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.assets?.items)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
+    }
+    return parseAssets(data, {
       base: this.publicUrl || this.immichUrl,
       source: this.name,
       t: this.t,

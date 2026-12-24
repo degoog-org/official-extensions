@@ -401,7 +401,7 @@
       "path": "engines/wikipedia",
       "name": "Wikipedia",
       "description": "Wikipedia search through the MediaWiki API.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "minDegoogVersion": "0.19.0",
       "legacyIds": [
         "wikipedia",
@@ -436,19 +436,19 @@
       "path": "engines/internet-archive",
       "name": "Internet Archive",
       "description": "File-type engine for archive.org. Books, software, whatever they have.",
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
     {
       "path": "engines/lemmy",
       "name": "Lemmy World",
       "description": "Lemmy search for posts, comments, and communities.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "path": "engines/brave-api-search",
       "name": "Brave API Search",
       "description": "Brave web search through their API, not the HTML page.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "minDegoogVersion": "1.1.0"
     },
     {
@@ -473,28 +473,28 @@
       "path": "engines/openverse",
       "name": "Openverse",
       "description": "CC-licensed images from Flickr, Wikimedia, and museum collections, through the Openverse API.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "minDegoogVersion": "0.23.0"
     },
     {
       "path": "engines/wikimedia-commons",
       "name": "Wikimedia Commons",
       "description": "Wikimedia Commons images through the MediaWiki API.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "minDegoogVersion": "0.23.0"
     },
     {
       "path": "engines/nasa-images",
       "name": "NASA Images",
       "description": "NASA Image and Video Library search.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "minDegoogVersion": "0.23.0"
     },
     {
       "path": "engines/hacker-news",
       "name": "Hacker News",
       "description": "Hacker News stories through the Algolia API.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "path": "engines/duckduckgo-news",
@@ -507,7 +507,7 @@
       "path": "engines/the-guardian",
       "name": "The Guardian",
       "description": "Guardian news through the Open Platform API. Needs a free key from open-platform.theguardian.com.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "path": "engines/duckduckgo-videos",
@@ -548,7 +548,7 @@
       "path": "engines/immich",
       "name": "Immich",
       "description": "Search your Immich photo library with Immich's smart search, on the Images tab or with !immich. Read only. Needs an API key with asset.read and asset.view.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "minDegoogVersion": "1.1.0"
     },
     {
@@ -562,7 +562,7 @@
       "path": "engines/keenable",
       "name": "Keenable",
       "description": "Keenable web search through their API (requires an API key).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "minDegoogVersion": "1.1.0"
     }
   ],

@@ -12,17 +12,20 @@ export default class WikimediaCommonsEngine {
   executeSearch = async (query, page = 1, _timeFilter, context) => {
     const doFetch = context?.fetch ?? fetch;
 
-    try {
-      const response = await doFetch(buildUrl(query, page, context), {
-        headers: buildHeaders(context),
-      });
+    const response = await doFetch(buildUrl(query, page, context), {
+      headers: buildHeaders(context),
+    });
 
-      context?.sentinel?.(response, this.name);
+    context?.sentinel?.(response, this.name);
 
-      return parseResults(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (data?.error || (!data?.query?.pages && data?.batchcomplete === undefined)) {
+      const message = `${this.name}: ${data?.error?.info ?? "the answer has no result list"}`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseResults(data, this.name);
   };
 }
