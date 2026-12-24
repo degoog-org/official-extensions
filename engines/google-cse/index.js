@@ -57,7 +57,7 @@ export default class GoogleCseEngine {
     const token = await cseToken(this.cx, context);
     if (!token) {
       throw this._fail(
-        "network",
+        "parse_error",
         `${this.name} could not obtain a CSE token`,
         context,
       );
@@ -100,7 +100,7 @@ export default class GoogleCseEngine {
     if (!Array.isArray(data.results) && !data.cursor) {
       dropToken(this.cx);
       throw this._fail(
-        "network",
+        "parse_error",
         `${this.name} returned no result data. Google ends whole web search for Programmable Search Engines on 1 January 2027, check the cx in the engine settings`,
         context,
       );
