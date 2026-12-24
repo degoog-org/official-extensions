@@ -15,7 +15,7 @@ export { regions } from "./const/regions.js";
 
 export const type = "images";
 export const description =
-  "Google Images search. Pick JSON or HTML results in the engine settings. Each one names the Store transport it works best with.";
+  "Google Images search. Pick JSON or HTML results in the engine settings. With the 4play (lolcat) transport, HTML results are always used.";
 
 const FOURPLAY_TRANSPORT = /(^|-)lolcat-4play(-transport)?$/;
 
