@@ -8,3 +8,6 @@ export const VIDEOS_RESPONSE = 'type:"videos"';
 export const RESULTS_KEY = "results:[";
 
 export const HOISTED_FN = "(function(";
+
+export const RESULT_SELECTOR = "div[data-type='videos']";
+export const RESULTS_SECTION_SELECTOR = "#mixed-main";

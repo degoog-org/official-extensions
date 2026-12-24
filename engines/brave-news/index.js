@@ -1,6 +1,6 @@
 import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchUrl } from "./request.js";
-import { parseResults } from "./parse.js";
+import { isEmptyPage, parseResults } from "./parse.js";
 import { resolveGoLinks } from "./go.js";
 
 export { regions } from "./const/regions.js";
@@ -27,10 +27,18 @@ export default class BraveNewsEngine {
       redirect: "follow",
     });
     context?.sentinel?.(res, this.name);
-    const parsed = parseResults(await res.text(), this.name, context);
+    const html = await res.text();
+    const parsed = parseResults(html, this.name, context);
+    if (parsed.length === 0 && !isEmptyPage(html)) throw this._unreadableError(context);
     const { results, cloaked } = await resolveGoLinks(parsed, headers, context);
     if (cloaked > 0 && results.length === 0) throw this._unresolvedError(context, cloaked);
     return results;
+  }
+
+  _unreadableError(context) {
+    const message = `${this.name} returned a page without readable results`;
+    if (context?.engineError) return context.engineError("parse_error", message, { engine: this.name });
+    return new Error(message);
   }
 
   _unresolvedError(context, cloaked) {

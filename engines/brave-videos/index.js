@@ -1,6 +1,6 @@
 import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchUrl } from "./request.js";
-import { parseResults } from "./parse.js";
+import { isEmptyPage, parseResults } from "./parse.js";
 
 export { regions } from "./const/regions.js";
 
@@ -27,6 +27,15 @@ export default class BraveVideosEngine {
       redirect: "follow",
     });
     context?.sentinel?.(response, this.name);
-    return parseResults(await response.text(), this.name);
+    const html = await response.text();
+    const results = parseResults(html, this.name);
+    if (results.length === 0 && !isEmptyPage(html)) throw this._unreadableError(context);
+    return results;
+  }
+
+  _unreadableError(context) {
+    const message = `${this.name} returned a page without readable results`;
+    if (context?.engineError) return context.engineError("parse_error", message, { engine: this.name });
+    return new Error(message);
   }
 }

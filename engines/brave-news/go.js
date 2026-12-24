@@ -3,6 +3,7 @@ import {
   GO_CONCURRENCY,
   GO_PAGE_MAX_BYTES,
   GO_PATH_PREFIX,
+  GO_RATE_LIMITED,
   GO_TIMEOUT_MS,
   PLACEHOLDER_TLD,
   SEARCH_ORIGIN,
@@ -69,7 +70,9 @@ const _signal = (context) => {
   return context?.signal ? AbortSignal.any([context.signal, timeout]) : timeout;
 };
 
-const _follow = async (goUrl, headers, context) => {
+const _isRedirect = (status) => status >= 300 && status < 400;
+
+const _follow = async (goUrl, headers, context, requests) => {
   const doFetch = context?.fetch ?? fetch;
   try {
     const response = await doFetch(goUrl, {
@@ -78,6 +81,11 @@ const _follow = async (goUrl, headers, context) => {
       headers,
       signal: _signal(context),
     });
+    if (response.status === GO_RATE_LIMITED) requests.limited = true;
+    if (!response.ok && !_isRedirect(response.status)) {
+      await response.body?.cancel();
+      return "";
+    }
     const location = response.headers.get("location") || "";
     const target = location ? _parse(location, goUrl)?.href ?? "" : "";
     if (isExternal(target)) {
@@ -115,12 +123,12 @@ export const resolveGoLinks = async (results, headers, context) => {
   const direct = results.filter((result) => !isGoLink(result.url));
   if (direct.length > 0) context?.emit?.(direct, progress);
   const resolved = [...results];
-  let next = 0;
+  const requests = { next: 0, limited: false };
 
   const worker = async () => {
-    while (next < pending.length && !context?.signal?.aborted) {
-      const { result, index } = pending[next++];
-      const url = await _follow(result.url, headers, context);
+    while (requests.next < pending.length && !requests.limited && !context?.signal?.aborted) {
+      const { result, index } = pending[requests.next++];
+      const url = await _follow(result.url, headers, context, requests);
       resolved[index] = { ...result, url };
       if (url) context?.emit?.([resolved[index]], progress);
     }
