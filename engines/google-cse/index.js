@@ -57,7 +57,7 @@ export default class GoogleCseEngine {
     const token = await cseToken(this.cx, context);
     if (!token) {
       throw this._fail(
-        "unavailable",
+        "network",
         `${this.name} could not obtain a CSE token`,
         context,
       );
@@ -79,7 +79,7 @@ export default class GoogleCseEngine {
 
     if (!data) {
       throw this._fail(
-        "parse-error",
+        "parse_error",
         `${this.name} returned an unreadable response`,
         context,
       );
@@ -88,9 +88,9 @@ export default class GoogleCseEngine {
     if (data.error) {
       dropToken(this.cx);
       const { code } = data.error;
-      const rateLimited = code === 429;
+      const status = code === 403 ? "blocked" : "network";
       throw this._fail(
-        rateLimited ? "rate-limited" : "upstream-error",
+        code === 429 ? "rate_limited" : status,
         `${this.name} answered with ${Number.isInteger(code) ? `error ${code}` : "an error"}`,
         context,
         code,
@@ -100,7 +100,7 @@ export default class GoogleCseEngine {
     if (!Array.isArray(data.results) && !data.cursor) {
       dropToken(this.cx);
       throw this._fail(
-        "upstream-error",
+        "network",
         `${this.name} returned no result data. Google ends whole web search for Programmable Search Engines on 1 January 2027, check the cx in the engine settings`,
         context,
       );
