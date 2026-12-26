@@ -13,6 +13,4 @@ export const SEARCH_LANGS = [
   "sk", "sl", "es", "sv", "ta", "te", "th", "tr", "uk", "vi",
 ];
 
-export const LANG_ALIASES = { no: "nb", zh: "zh-hans" };
-
-export const REGIONAL_LANGS = { "zh-HK": "zh-hant", "zh-TW": "zh-hant" };
+export const LANG_ALIASES = { no: "nb" };

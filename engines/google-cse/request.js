@@ -5,7 +5,6 @@ import {
   REGION_CODES,
   SAFE_MAP,
   TIME_RANGE_DAYS,
-  TRADITIONAL_CHINESE_REGIONS,
 } from "./const/cse.js";
 
 const _stamp = (date) => {
@@ -33,10 +32,10 @@ const _rangeSort = (timeFilter, context) => {
 
 const _interfaceLanguage = (context) => {
   const lang = context?.lang || "en";
-  if (lang === "zh") {
-    return TRADITIONAL_CHINESE_REGIONS.includes(context?.region) ? "zh-TW" : "zh-CN";
-  }
-  return lang;
+  if (lang !== "zh") return lang;
+  const region = regions.includes(context?.region) ? context.region : undefined;
+  const { script } = new Intl.Locale(lang, { region }).maximize();
+  return `${lang}-${new Intl.Locale(lang, { script }).maximize().region}`;
 };
 
 export const buildSearchUrl = (

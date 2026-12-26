@@ -5,21 +5,25 @@ import {
   LANG_ALIASES,
   MAX_OFFSET,
   PAGE_SIZE,
-  REGIONAL_LANGS,
   SEARCH_LANGS,
 } from "./const/search.js";
 
-const _homeRegion = (lang) => {
+const _likely = (lang, region) => {
   try {
-    return new Intl.Locale(lang).maximize().region?.toLowerCase();
+    return new Intl.Locale(lang, region ? { region } : {}).maximize();
   } catch {
-    return undefined;
+    return {};
   }
 };
 
 const _searchLang = (lang, region) => {
-  const code = REGIONAL_LANGS[`${lang}-${region}`] ?? LANG_ALIASES[lang] ?? lang;
-  const codes = [code, `${lang}-${region}`.toLowerCase(), `${lang}-${_homeRegion(lang)}`];
+  const { script } = _likely(lang, region);
+  const codes = [
+    `${lang}-${script}`.toLowerCase(),
+    LANG_ALIASES[lang] ?? lang,
+    `${lang}-${region}`.toLowerCase(),
+    `${lang}-${_likely(lang).region}`.toLowerCase(),
+  ];
   return codes.find((candidate) => SEARCH_LANGS.includes(candidate)) ?? "";
 };
 
