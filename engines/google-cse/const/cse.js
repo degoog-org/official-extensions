@@ -19,3 +19,5 @@ export const TIME_RANGE_DAYS = {
   month: 30,
   year: 365,
 };
+
+export const REGION_CODES = { GB: "uk" };

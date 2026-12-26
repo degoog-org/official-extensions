@@ -47,11 +47,13 @@ export const GOOGLE_LAYOUT_MAP = {
 
 export const MUTANT_SIGNATURES = [
   "/httpservice/retry/enablejs",
-  'Please click <a href="/httpservice',
+  '<a href="/httpservice',
 ];
 
 export const SORRY_SIGNATURES = [
   'id="captcha-form"',
-  "unusual traffic from your computer network",
   "/sorry/index?continue=",
 ];
+
+export const SERP_READY_SELECTOR = "[data-lpage][data-docid], #botstuff, #captcha-form";
+export const SERP_SORRY_PATH = "/sorry/";

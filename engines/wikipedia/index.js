@@ -1,6 +1,6 @@
 import { WIKI_HEADERS } from "./const/wiki.js";
 import { buildUrl, wikiHost } from "./request.js";
-import { parseResults } from "./parse.js";
+import { describeError, errorStatus, parseResults } from "./parse.js";
 
 export default class WikipediaEngine {
   isClientExposed = false;
@@ -15,8 +15,14 @@ export default class WikipediaEngine {
     const response = await doFetch(buildUrl(host, q, page), { headers: WIKI_HEADERS });
     context?.sentinel?.(response, this.name);
 
-    let data;
-    try { data = await response.json(); } catch { return []; }
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.query?.search)) {
+      const message = `${this.name}: ${describeError(data?.error)}`;
+      throw context?.engineError?.(data?.error ? errorStatus(data.error) : "parse_error", message, { engine: this.name }) ?? new Error(message);
+    }
     return parseResults(data, host, this.name);
   }
 }

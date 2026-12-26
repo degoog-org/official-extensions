@@ -1,3 +1,18 @@
+import { CHALLENGE_SELECTOR, CHALLENGE_STATUS, SEARCH_BOX_SELECTOR } from "./const/search.js";
+
+const _breach = (context, status, message, name) =>
+  context?.engineError?.(status, message, { engine: name }) ??
+  Object.assign(new Error(message), { status });
+
+export const assertResultsPage = ($, status, context, name) => {
+  if (status === CHALLENGE_STATUS || $(CHALLENGE_SELECTOR).length > 0) {
+    throw _breach(context, "captcha", `${name} returned a bot challenge`, name);
+  }
+  if ($(SEARCH_BOX_SELECTOR).length === 0) {
+    throw _breach(context, "parse_error", `${name} returned a page that is not a results page`, name);
+  }
+};
+
 export const extractVqd = (html) => {
   const match =
     html.match(/vqd=['"]([^'"]+)['"]/) ||

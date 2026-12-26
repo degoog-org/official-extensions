@@ -1,3 +1,9 @@
+const RESULTS_SELECTOR = '[data-svcptid="VideoResults"]';
+
+const _breach = (context, status, message, name) =>
+  context?.engineError?.(status, message, { engine: name }) ??
+  Object.assign(new Error(message), { status });
+
 const _parseMmeta = (raw) => {
   try { return JSON.parse(raw); } catch { return null; }
 };
@@ -18,11 +24,12 @@ const _tileDuration = ($tile) => {
   return hit?.[0] ?? "";
 };
 
-export const parseResults = ($, name) => {
+export const parseResults = ($, name, context) => {
   const results = [];
   const seen = new Set();
 
-  const $tiles = $('[data-svcptid="VideoResults"]').find("[mmeta]");
+  const $container = $(RESULTS_SELECTOR);
+  const $tiles = $container.find("[mmeta]");
   $tiles.each((_, el) => {
     const $el = $(el);
     const data = _parseMmeta($el.attr("mmeta") ?? "");
@@ -40,5 +47,8 @@ export const parseResults = ($, name) => {
     results.push({ title, url: videoUrl, snippet: "", source: name, thumbnail, duration });
   });
 
+  if (results.length === 0 && ($tiles.length > 0 || $container.length === 0)) {
+    throw _breach(context, "parse_error", `${name} returned a page without readable video results`, name);
+  }
   return results;
 };

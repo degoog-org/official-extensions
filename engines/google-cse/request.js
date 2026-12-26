@@ -1,5 +1,11 @@
 import { regions } from "./const/regions.js";
-import { ELEMENT_URL, PAGE_SIZE, SAFE_MAP, TIME_RANGE_DAYS } from "./const/cse.js";
+import {
+  ELEMENT_URL,
+  PAGE_SIZE,
+  REGION_CODES,
+  SAFE_MAP,
+  TIME_RANGE_DAYS,
+} from "./const/cse.js";
 
 const _stamp = (date) => {
   const pad = (n) => String(n).padStart(2, "0");
@@ -24,6 +30,14 @@ const _rangeSort = (timeFilter, context) => {
   return `date:r:${_stamp(start)}:${_stamp(end)}`;
 };
 
+const _interfaceLanguage = (context) => {
+  const lang = context?.lang || "en";
+  if (lang !== "zh") return lang;
+  const region = regions.includes(context?.region) ? context.region : undefined;
+  const { script } = new Intl.Locale(lang, { region }).maximize();
+  return `${lang}-${new Intl.Locale(lang, { script }).maximize().region}`;
+};
+
 export const buildSearchUrl = (
   { query, page, timeFilter, token, cx, category, safeSearch },
   context,
@@ -31,7 +45,7 @@ export const buildSearchUrl = (
   const params = new URLSearchParams({
     rsz: "filtered_cse",
     num: String(PAGE_SIZE),
-    hl: context?.lang || "en",
+    hl: _interfaceLanguage(context),
     cselibv: token.libVersion,
     cx,
     q: query,
@@ -50,7 +64,9 @@ export const buildSearchUrl = (
   if (start) params.set("start", String(start));
 
   const region = context?.region;
-  if (region && regions.includes(region)) params.set("gl", region.toLowerCase());
+  if (region && regions.includes(region)) {
+    params.set("gl", REGION_CODES[region] ?? region.toLowerCase());
+  }
 
   return `${ELEMENT_URL}?${params.toString()}`;
 };

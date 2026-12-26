@@ -12,3 +12,6 @@ export const CAPTCHA_MARKERS = [
   "CAPTCHA Verification",
   "captcha-section",
 ];
+
+export const BLOCK_PREFIX = "images-";
+export const NO_RESULTS_BLOCK = "notice-noresults-empty";

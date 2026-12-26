@@ -1,6 +1,7 @@
 import { parseGoogleImagesHtml, isInterstitial, isSorryPage } from "./parse-html.js";
 import { parseGoogleImagesJson } from "./parse-json.js";
 import { SETTINGS_SCHEMA } from "./settings.js";
+import { SERP_READY_SELECTOR, SERP_SORRY_PATH } from "./const/serp.js";
 import {
   acceptLanguage,
   buildHtmlUrl,
@@ -14,7 +15,7 @@ export { regions } from "./const/regions.js";
 
 export const type = "images";
 export const description =
-  "Google Images search. Pick JSON or HTML results in the engine settings. Each one names the Store transport it works best with.";
+  "Google Images search. Pick JSON or HTML results in the engine settings. HTML results work best with the 4play (lolcat) transport.";
 
 export default class GoogleImagesEngine {
   isClientExposed = false;
@@ -35,7 +36,7 @@ export default class GoogleImagesEngine {
   }
 
   async executeSearch(query, page = 1, timeFilter, context) {
-    if (this.resultsFormat === "html") {
+    if (context?.handlesChallenges || this.resultsFormat === "html") {
       return this._searchHtml(query, page, timeFilter, context);
     }
     return this._searchJson(query, page, timeFilter, context);
@@ -56,7 +57,25 @@ export default class GoogleImagesEngine {
     );
 
     context?.sentinel?.(response, this.name);
-    return parseGoogleImagesJson(await response.text(), this.name);
+    const body = await response.text();
+    const results = parseGoogleImagesJson(body, this.name);
+    if (results) return results;
+    this._guardPage(body, context);
+    throw this._breach(context, "parse_error", `${this.name} returned a page without parseable results`);
+  }
+
+  _breach(context, status, message) {
+    if (context?.engineError) return context.engineError(status, message, { engine: this.name });
+    return new Error(message);
+  }
+
+  _guardPage(html, context) {
+    if (isSorryPage(html)) {
+      throw this._breach(context, "captcha", `${this.name} served its reCAPTCHA page, so it has flagged this IP`);
+    }
+    if (isInterstitial(html)) {
+      throw this._breach(context, "interstitial", `${this.name} returned a JavaScript/consent interstitial`);
+    }
   }
 
   async _searchHtml(query, page, timeFilter, context) {
@@ -72,30 +91,14 @@ export default class GoogleImagesEngine {
           Cookie: "CONSENT=YES+",
         },
         redirect: "follow",
+        match: { domMatch: SERP_READY_SELECTOR, failUrlMatch: SERP_SORRY_PATH },
       },
     );
 
     context?.sentinel?.(response, this.name);
     const html = await response.text();
 
-    if (isSorryPage(html)) {
-      const message = `${this.name} served its reCAPTCHA page, so it has flagged this IP`;
-      if (context?.engineError) throw context.engineError("captcha", message, { engine: this.name });
-      throw new Error(message);
-    }
-
-    if (isInterstitial(html)) {
-      if (context?.engineError) {
-        throw context.engineError(
-          "interstitial",
-          `${this.name} returned a JavaScript/consent interstitial`,
-          { engine: this.name },
-        );
-      }
-      throw new Error(
-        `${this.name} returned a JavaScript/consent interstitial`,
-      );
-    }
+    this._guardPage(html, context);
 
     return parseGoogleImagesHtml(html, this.name);
   }

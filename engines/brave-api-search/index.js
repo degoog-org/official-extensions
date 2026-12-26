@@ -70,6 +70,14 @@ export default class BraveApiSearchEngine {
     },
   ];
 
+  _requestError(e, context) {
+    if (e?.name === "SentinelBreach") return e;
+    const timedOut = e?.name === "TimeoutError";
+    const message = timedOut ? `${this.name} request timeout` : `${this.name} could not be reached`;
+    const error = context?.engineError?.(timedOut ? "timeout" : "network", message, { engine: this.name }) ?? new Error(message);
+    return Object.assign(error, { cause: e });
+  }
+
   async executeSearch(query, page = 1, timeFilter, context) {
     if (!this.apiKey) return [];
     if ((page || 1) - 1 > MAX_OFFSET) return [];
@@ -83,15 +91,20 @@ export default class BraveApiSearchEngine {
       context
     );
 
-    try {
-      const response = await doFetch(url, {
-        headers: buildHeaders(this.apiKey),
-      });
-      context?.sentinel?.(response, this.name);
-      return parseResults(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    const response = await doFetch(url, {
+      headers: buildHeaders(this.apiKey),
+    }).catch((e) => {
+      throw this._requestError(e, context);
+    });
+    context?.sentinel?.(response, this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw this._requestError(e, context);
+    });
+    if (data?.web ? !Array.isArray(data.web.results) : data?.type !== "search") {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
     }
+    return parseResults(data, this.name);
   }
 }

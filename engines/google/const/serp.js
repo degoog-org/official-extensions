@@ -10,12 +10,11 @@ export const TBS_MAP = {
 
 export const MUTANT_SIGNATURES = [
   "/httpservice/retry/enablejs",
-  'Please click <a href="/httpservice',
+  '<a href="/httpservice',
 ];
 
 export const SORRY_SIGNATURES = [
   'id="captcha-form"',
-  "unusual traffic from your computer network",
   "/sorry/index?continue=",
 ];
 
@@ -28,7 +27,7 @@ export const GOTO_ORIGIN = "https://www.google.com";
 export const GOTO_PATH = "/goto";
 export const GOTO_PAGE_MAX_BYTES = 8192;
 export const GOTO_HOLD_MAX_BYTES = 65536;
-export const GOTO_HOLD_MAX_DELAY_MS = 30000;
+export const GOTO_HOLD_MAX_DELAY_MS = 10000;
 export const GOTO_HOLD_MAX_HOPS = 2;
 export const GOTO_TIMEOUT_MS = 5000;
 export const GOTO_HEADERS = {

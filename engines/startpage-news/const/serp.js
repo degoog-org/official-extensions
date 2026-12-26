@@ -14,3 +14,6 @@ export const CAPTCHA_MARKERS = [
   "CAPTCHA Verification",
   "captcha-section",
 ];
+
+export const BLOCK_PREFIX = "news-";
+export const NO_RESULTS_BLOCK = "notice-noresults-empty";

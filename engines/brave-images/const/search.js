@@ -7,4 +7,6 @@ export const IMAGES_RESPONSE = 'response:{type:"images"';
 
 export const RESULTS_KEY = "results:[";
 
+export const NO_RESULTS = "results:[]";
+
 export const HOISTED_FN = "(function(";
