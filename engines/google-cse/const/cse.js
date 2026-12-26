@@ -20,5 +20,4 @@ export const TIME_RANGE_DAYS = {
   year: 365,
 };
 
-export const TRADITIONAL_CHINESE_REGIONS = ["TW", "HK"];
 export const REGION_CODES = { GB: "uk" };
