@@ -20,6 +20,7 @@ const _waitUpTo = (promise, ms) => {
 let _cache = null;
 let _lang = "en";
 let _maxWaitMs = DEFAULT_MAX_WAIT_MS;
+let _suggestOnly = false;
 let _apiBase = "";
 let _basePath = "";
 let _tpl = "";
@@ -140,6 +141,13 @@ export const interceptor = {
 
   settingsSchema: [
     {
+      key: "suggestOnly",
+      label: "Only suggest corrections",
+      type: "toggle",
+      description:
+        "Always search exactly what was typed and show the correction as Did you mean, instead of rewriting the search.",
+    },
+    {
       key: "maxWaitMs",
       label: "Maximum wait (ms)",
       type: "number",
@@ -154,6 +162,7 @@ export const interceptor = {
   configure(settings) {
     _lang = _toLang(settings.language || "en");
     _maxWaitMs = _toMaxWait(settings.maxWaitMs);
+    _suggestOnly = settings.suggestOnly === true || settings.suggestOnly === "true";
   },
 
   async init(ctx) {
@@ -168,6 +177,7 @@ export const interceptor = {
 
     if (_skipOnce.has(q)) {
       _skipOnce.delete(q);
+      _corrections.delete(q);
       return { query };
     }
 
@@ -181,7 +191,7 @@ export const interceptor = {
       promise.then(clear, clear);
     }
 
-    const result = await _waitUpTo(promise, _maxWaitMs);
+    const result = _suggestOnly ? null : await _waitUpTo(promise, _maxWaitMs);
     if (result) {
       _remember(q, result);
       return { query: result.query };
