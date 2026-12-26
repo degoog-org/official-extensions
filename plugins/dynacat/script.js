@@ -1,11 +1,12 @@
 (function () {
+  var BASE = window.__DEGOOG_BASE_URL__ ?? "";
   var params = new URLSearchParams(window.location.search);
-  if (params.get("q") || window.location.pathname !== "/") return;
+  if (params.get("q") || (window.location.pathname.slice(BASE.length) || "/") !== "/") return;
 
   var main = document.getElementById("main-home");
   if (!main) return;
 
-  var API = "/api/plugin/" + __PLUGIN_ID__;
+  var API = BASE + "/api/plugin/" + __PLUGIN_ID__;
   var state = { cards: [], pages: [], draft: null, page: "", pageName: "", error: "", timer: null };
   var root = null;
   var canEdit = Boolean(window.__DEGOOG_AUTH__ && window.__DEGOOG_AUTH__.authenticated === true);

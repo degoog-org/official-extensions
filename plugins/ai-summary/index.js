@@ -92,6 +92,14 @@ const fetchModels = async (settings) => {
   };
 };
 
+const isQuestion = (query) => query.trim().endsWith("?");
+
+const canSummarize = (query) =>
+  !_settings.questionMarkOnly || _settings.askFirst || isQuestion(query);
+
+const waitsForClick = (query) =>
+  _settings.askFirst && !(_settings.questionMarkOnly && isQuestion(query));
+
 const LANGUAGE_RE = /^[a-z]{2}$/;
 
 const pickLanguage = (raw) => {
@@ -139,15 +147,14 @@ export const slot = {
     const reqs = adapterRequirements(_settings.provider, _settings.openAICompatProvider);
     if (reqs.baseUrl && !_settings.baseUrl) return false;
     if (reqs.apiKey && !_settings.apiKey) return false;
-    if (_settings.questionMarkOnly && !query.trim().endsWith("?")) return false;
-    return true;
+    return canSummarize(query);
   },
 
   async execute(query, context) {
     const results = context?.results ?? [];
     if (results.length === 0) return { html: "" };
     if (!_settings.model) return { html: "" };
-    if (_settings.questionMarkOnly && !query.trim().endsWith("?")) return { html: "" };
+    if (!canSummarize(query)) return { html: "" };
     const sources = buildSources(results, context?.signFaviconUrl);
     return {
       html: buildPanelHtml(
@@ -157,6 +164,7 @@ export const slot = {
         _settings.hideOnError,
         _settings.enableInputStyling,
         _settings.openLinksInNewTab,
+        waitsForClick(query),
       ),
     };
   },
@@ -225,7 +233,7 @@ export const routes = [
       const results = Array.isArray(body.results) ? body.results : [];
       if (!query || results.length === 0) return jsonError("Missing query or results", 400);
       if (!_settings.model) return jsonError("AI summary not configured", 400);
-      if (_settings.questionMarkOnly && !query.endsWith("?")) return jsonError("Question-only mode", 403);
+      if (!canSummarize(query)) return jsonError("Question-only mode", 403);
       const language = pickLanguage(body.language);
       return runStream({
         messages: summaryMessages(query, results),

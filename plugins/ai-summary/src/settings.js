@@ -62,6 +62,7 @@ export const parseSettings = (raw) => {
     systemPrompt: asStr(raw["systemPrompt"]),
     maxTokens: Math.max(16, maxTokens),
     questionMarkOnly: asBool(raw["questionMarkOnly"]),
+    askFirst: asBool(raw["askFirst"]),
     enableThinking: thinking === ThinkingMode.On,
     disableThinking: thinking === ThinkingMode.Off,
     reasoningEffort: normaliseEffort(asStr(raw["reasoningEffort"])),
@@ -174,6 +175,13 @@ export const settingsSchema = [
     label: "Only trigger on questions (?)",
     type: "toggle",
     description: "Only summarize when the query ends with `?`.",
+  },
+  {
+    key: "askFirst",
+    label: "Ask before summarizing",
+    type: "toggle",
+    description:
+      "Shows a button and sends nothing to the provider until it is clicked. With **Only trigger on questions** also on, queries ending in `?` are summarized right away and the rest wait for a click.",
   },
   {
     key: "hideOnError",

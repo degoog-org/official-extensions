@@ -1,4 +1,5 @@
-const GO_PATH = `/api/plugin/${__PLUGIN_ID__}/go`;
+const BASE = window.__DEGOOG_BASE_URL__ ?? "";
+const GO_PATH = `${BASE}/api/plugin/${__PLUGIN_ID__}/go`;
 const POST_QUERY_KEY = "degoog-post-query";
 
 const redirectIfDoubleBang = (raw) => {

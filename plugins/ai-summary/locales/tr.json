@@ -9,6 +9,7 @@
     "writing": "Yanıt yazılıyor\u2026",
     "no-response": "Yanıt alınamadı. Tekrar deneyin.",
     "request-failed": "İstek başarısız oldu. Tekrar deneyin.",
+    "retry": "Tekrar dene",
     "read-more": "Daha fazla oku",
     "show-less": "Daha az göster",
     "site": "{n} site",

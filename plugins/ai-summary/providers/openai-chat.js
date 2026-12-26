@@ -1,7 +1,7 @@
 import { resolveProviderBaseUrl } from "./base-url.js";
 import { withExtras } from "./headers.js";
 import { readSse } from "./sse.js";
-import { ChatRole, ChunkKind, TokenParam } from "./types.js";
+import { ChatRole, ChunkKind, TokenParam, ToolChoice } from "./types.js";
 
 const THINK_OPEN = "<think>";
 const THINK_CLOSE = "</think>";
@@ -91,7 +91,7 @@ const _toOpenAIMessage = (m) => {
 };
 
 const _toolFields = (opts) =>
-  opts.tools?.length
+  opts.tools?.length && opts.toolChoice !== ToolChoice.None
     ? { tools: opts.tools.map((tool) => ({ type: "function", function: tool })), tool_choice: opts.toolChoice }
     : {};
 

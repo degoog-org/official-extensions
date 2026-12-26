@@ -321,12 +321,17 @@
   background: transparent;
 }
 
+.glance-ai[tabindex]:focus-visible {
+  outline-offset: 0.5rem;
+}
+
 .glance-ai:has(.glance-ai-collapse:not([hidden])) {
   padding-bottom: 1.5rem;
   margin-bottom: 1rem;
 }
 
-.glance-ai-expand {
+.glance-ai-expand,
+.glance-ai-ask {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -337,10 +342,10 @@
   border: none;
   border-radius: 0.25rem;
   background: var(--bg);
-  color: var(--white);
+  color: var(--text-primary);
   font-size: 0.75rem;
   cursor: pointer;
-  transition: color 0.15s;
+  transition: background 0.15s;
   border: 2px solid var(--primary);
   border-radius: 2rem;
 }
@@ -351,8 +356,9 @@
   line-height: 1;
 }
 
-.glance-ai-expand:hover {
-  color: var(--text-primary);
+.glance-ai-expand:hover,
+.glance-ai-ask:hover {
+  background: rgba(var(--primary-rgb), 0.12);
 }
 
 .glance-ai-expand[hidden],
@@ -594,6 +600,16 @@
 .glance-ai-typing {
   font-size: 0.8125rem;
   color: var(--text-secondary);
+}
+
+.glance-ai-retry {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .glance-ai-skeleton {

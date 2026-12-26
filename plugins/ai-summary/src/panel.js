@@ -91,7 +91,17 @@ export const sourcesHtml = (t, sources, newTab = false) => {
   return `<div class="glance-ai-head">${title}${toggleHtml(t, sources)}</div>${railHtml(sources, newTab)}`;
 };
 
-export const buildPanelHtml = (t, query, sources, hideOnError, enableInputStyling, openLinksInNewTab) => {
+const askHtml = '<button class="glance-ai-ask" type="button">{{ t:ai-summary-slot.summarize }}</button>';
+
+export const buildPanelHtml = (
+  t,
+  query,
+  sources,
+  hideOnError,
+  enableInputStyling,
+  openLinksInNewTab,
+  waiting = false,
+) => {
   const sourcesJson = JSON.stringify(
     sources.map((s) => ({ i: s.index, u: s.url, t: s.title, h: s.host, s: s.snippet, f: s.favicon })),
   );
@@ -100,12 +110,14 @@ export const buildPanelHtml = (t, query, sources, hideOnError, enableInputStylin
     : "glance-ai-input-wrap";
   return (
     '<div class="glance-ai degoog-panel degoog-panel--slot degoog-panel--slot-body-padded degoog-vstack"' +
-    ` data-stream="1" data-query="${escapeHtml(query)}"` +
+    (waiting ? ` tabindex="-1" role="region" aria-label="${escapeHtml(t("ai-summary-slot.badge"))}"` : "") +
+    ` data-stream="${waiting ? "0" : "1"}" data-query="${escapeHtml(query)}"` +
     ` data-hide-on-error="${hideOnError ? "1" : "0"}"` +
     ` data-new-tab="${openLinksInNewTab ? "1" : "0"}"` +
     ` data-sources="${escapeHtml(sourcesJson)}">` +
     sourcesHtml(t, sources, openLinksInNewTab) +
-    '<div class="glance-ai-summary-wrap">' +
+    (waiting ? askHtml : "") +
+    `<div class="glance-ai-summary-wrap"${waiting ? " hidden" : ""}>` +
     '<div class="glance-ai-body glance-ai-body--clamped">' +
     '<div class="glance-snippet glance-ai-stream degoog-text degoog-text--md" data-state="pending">' +
     '<div class="skeleton-glance glance-ai-skeleton" aria-hidden="true">' +

@@ -2,7 +2,7 @@ import * as cheerio from "cheerio";
 import { SETTINGS_SCHEMA } from "./settings.js";
 import { SAFE_SEARCH_MAP, SEARCH_URL } from "./const/search.js";
 import { buildHeaders, buildPageParams, buildParams } from "./request.js";
-import { extractVqd, parseResults } from "./parse.js";
+import { assertResultsPage, extractVqd, parseResults } from "./parse.js";
 
 export { regions } from "./const/regions.js";
 
@@ -30,8 +30,12 @@ export default class DuckDuckGoEngine {
     } else {
       const initRes = await doFetch(url, { headers, redirect: "follow" });
       context?.sentinel?.(initRes, this.name);
-      const vqd = extractVqd(await initRes.text());
-      if (!vqd) return [];
+      const initHtml = await initRes.text();
+      const vqd = extractVqd(initHtml);
+      if (!vqd) {
+        assertResultsPage(cheerio.load(initHtml), initRes.status, context, this.name);
+        return [];
+      }
 
       const pageParams = buildPageParams(params, page, vqd);
       response = await doFetch(`${SEARCH_URL}?${pageParams.toString()}`, {
@@ -41,6 +45,9 @@ export default class DuckDuckGoEngine {
     }
 
     context?.sentinel?.(response, this.name);
-    return parseResults(cheerio.load(await response.text()), this.name);
+    const $ = cheerio.load(await response.text());
+    const results = parseResults($, this.name);
+    if (results.length === 0) assertResultsPage($, response.status, context, this.name);
+    return results;
   }
 }

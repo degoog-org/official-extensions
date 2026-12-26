@@ -1,21 +1,10 @@
-const RESULT_SELECTOR = "a.iusc";
+import { isRelated } from "./relate.js";
 
-const _normalize = (s) =>
-  (s || "")
-    .normalize("NFKD")
-    .replace(/\p{M}+/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+const RESULT_SELECTOR = "a.iusc";
 
 const _breach = (context, status, message, name) =>
   context?.engineError?.(status, message, { engine: name }) ??
   Object.assign(new Error(message), { status });
-
-const STOPWORDS = new Set([
-  "with", "the", "for", "and", "of", "to", "in", "a", "an", "or",
-  "at", "on", "by", "from", "how", "what", "why", "when", "where",
-]);
 
 export const assertUsableResultsPage = ($, context, name) => {
   if ($(RESULT_SELECTOR).length === 0) {
@@ -24,15 +13,7 @@ export const assertUsableResultsPage = ($, context, name) => {
 };
 
 export const assertResultsRelate = (results, query, context, name) => {
-  const positiveQuery = query.replace(/(^|\s)-\S+/g, " ");
-  const terms = [...new Set(
-    _normalize(positiveQuery).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
-  )];
-  if (!terms.length || !results.length) return;
-  const seen = new Set(
-    results.slice(0, 5).flatMap((r) => _normalize(`${r.title} ${r.snippet || ""}`).split(" ")),
-  );
-  if (!terms.some((t) => seen.has(t))) {
+  if (!isRelated(results, query)) {
     throw _breach(context, "interstitial", `${name} returned results unrelated to the query`, name);
   }
 };

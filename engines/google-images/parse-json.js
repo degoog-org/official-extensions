@@ -1,7 +1,7 @@
 export function parseGoogleImagesJson(text, sourceName) {
   const body = String(text ?? "");
   const jsonStart = body.indexOf('{"ischj":');
-  if (jsonStart < 0) return [];
+  if (jsonStart < 0) return null;
 
   try {
     const data = JSON.parse(body.substring(jsonStart));
@@ -26,6 +26,6 @@ export function parseGoogleImagesJson(text, sourceName) {
 
     return results;
   } catch {
-    return [];
+    return null;
   }
 }

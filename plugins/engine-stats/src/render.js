@@ -124,10 +124,10 @@ export const summaryHtml = (rows) => {
     .join("");
 };
 
-export const windowsHtml = (windows, active) =>
+export const windowsHtml = (windows, active, basePath = "") =>
   windows
     .map(
       (w) =>
-        `<a class="es-tab${w === active ? " es-tab--on" : ""}" href="/search?q=${encodeURIComponent(`!engine-stats ${w}`)}">${esc(w)}</a>`,
+        `<a class="es-tab${w === active ? " es-tab--on" : ""}" href="${basePath}/search?q=${encodeURIComponent(`!engine-stats ${w}`)}">${esc(w)}</a>`,
     )
     .join("");

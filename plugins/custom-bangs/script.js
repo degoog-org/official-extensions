@@ -1,4 +1,5 @@
-const BANGS_API = `/api/plugin/${__PLUGIN_ID__}/bangs`;
+const BASE = window.__DEGOOG_BASE_URL__ ?? "";
+const BANGS_API = `${BASE}/api/plugin/${__PLUGIN_ID__}/bangs`;
 const POST_QUERY_KEY = "degoog-post-query";
 const PLACEHOLDER = /\{\{\{s\}\}\}|%s/g;
 

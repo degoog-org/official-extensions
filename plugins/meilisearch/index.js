@@ -1,4 +1,5 @@
 let meiliUrl = "";
+let _basePath = "";
 let _signProxyUrl = null;
 let apiKey = "";
 let indexes = [];
@@ -147,6 +148,7 @@ export default {
   ],
 
   async init(ctx) {
+    _basePath = String(ctx.apiBase || "").split("/api/plugin/")[0];
     if (ctx.signProxyUrl) _signProxyUrl = ctx.signProxyUrl;
     template = ctx.template;
     resultItemTpl = await ctx.readFile("result.html");
@@ -174,7 +176,7 @@ export default {
     if (!meiliUrl || indexes.length === 0) {
       return {
         title: "Meilisearch",
-        html: `<div class="command-result"><p>Meilisearch is not configured. Go to <a href="/settings">Settings → Plugins</a> to set up your Meilisearch URL and indexes.</p></div>`,
+        html: `<div class="command-result"><p>Meilisearch is not configured. Go to <a href="${_basePath}/settings">Settings → Plugins</a> to set up your Meilisearch URL and indexes.</p></div>`,
       };
     }
 

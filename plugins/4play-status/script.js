@@ -9,7 +9,7 @@
       typeof __PLUGIN_ID__ !== "undefined"
         ? __PLUGIN_ID__
         : currentScript?.src.match(/\/plugins\/([^/]+)\//)?.[1] || "";
-    return pluginId ? `/api/plugin/${encodeURIComponent(pluginId)}` : "";
+    return pluginId ? `${window.__DEGOOG_BASE_URL__ ?? ""}/api/plugin/${encodeURIComponent(pluginId)}` : "";
   };
   const REFRESH_MS = 10000;
   const TICK_MS = 1000;
@@ -50,7 +50,7 @@
     const firefoxLink = root.querySelector("[data-firefox]");
     const testBtn = root.querySelector("[data-test]");
     const testResult = root.querySelector("[data-test-result]");
-    const apiBase = apiBaseFromRoot(root) || apiBaseFromScript();
+    const apiBase = apiBaseFromScript() || apiBaseFromRoot(root);
 
     let refreshTimer = null;
 

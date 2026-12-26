@@ -1,3 +1,5 @@
+import { isRelated, normalize } from "./relate.js";
+
 const _decodeUrl = (href) => {
   if (!href.startsWith("https://www.bing.com/ck/a?")) return href;
   try {
@@ -13,14 +15,6 @@ const _decodeUrl = (href) => {
 
 const RESULT_SELECTOR = 'li[class*="b_algo"]';
 
-const _normalize = (s) =>
-  (s || "")
-    .normalize("NFKD")
-    .replace(/\p{M}+/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
 const _breach = (context, status, message, name) =>
   context?.engineError?.(status, message, { engine: name }) ??
   Object.assign(new Error(message), { status });
@@ -29,28 +23,15 @@ export const assertUsableResultsPage = ($, query, context, name) => {
   if ($(RESULT_SELECTOR).length === 0) {
     throw _breach(context, "interstitial", `${name} returned no search results`, name);
   }
-  const normTitle = _normalize($("title").first().text());
-  const normQuery = _normalize(query);
+  const normTitle = normalize($("title").first().text());
+  const normQuery = normalize(query);
   if (normTitle && normQuery && !normTitle.startsWith(normQuery)) {
     throw _breach(context, "interstitial", `${name} returned results for a different query`, name);
   }
 };
 
-const STOPWORDS = new Set([
-  "with", "the", "for", "and", "of", "to", "in", "a", "an", "or",
-  "at", "on", "by", "from", "how", "what", "why", "when", "where",
-]);
-
 export const assertResultsRelate = (results, query, context, name) => {
-  const positiveQuery = query.replace(/(^|\s)-\S+/g, " ");
-  const terms = [...new Set(
-    _normalize(positiveQuery).split(" ").filter((t) => t.length >= 3 && !STOPWORDS.has(t)),
-  )];
-  if (!terms.length || !results.length) return;
-  const seen = new Set(
-    results.slice(0, 5).flatMap((r) => _normalize(`${r.title} ${r.snippet || ""}`).split(" ")),
-  );
-  if (!terms.some((t) => seen.has(t))) {
+  if (!isRelated(results, query)) {
     throw _breach(context, "interstitial", `${name} returned results unrelated to the query`, name);
   }
 };

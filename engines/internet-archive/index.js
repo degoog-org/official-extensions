@@ -14,6 +14,14 @@ export default class InternetArchiveEngine {
       headers: buildHeaders(context),
     });
     context?.sentinel?.(response, this.name);
-    return parseDocs(await response.json(), this.name);
+    const data = await response.json().catch((e) => {
+      if (e instanceof SyntaxError) return null;
+      throw e;
+    });
+    if (!Array.isArray(data?.response?.docs)) {
+      const message = `${this.name} sent an answer without a result list`;
+      throw context?.engineError?.("parse_error", message, { engine: this.name }) ?? new Error(message);
+    }
+    return parseDocs(data, this.name);
   }
 }
