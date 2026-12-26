@@ -144,9 +144,10 @@ export const resolveGotos = async (results, userAgent, context) => {
     console.warn(`[google-videos] dropped ${dropped} of ${results.length} results, their links did not resolve in time`);
   }
   const seen = new Set();
-  return resolved.filter((result) => {
+  const unique = resolved.filter((result) => {
     if (!result.url || seen.has(result.url)) return false;
     seen.add(result.url);
     return true;
   });
+  return { results: unique, dropped };
 };

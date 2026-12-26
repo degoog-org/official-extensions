@@ -83,10 +83,11 @@ export default class GoogleEngine {
     if (isInterstitial(html)) throw this._interstitialError(context);
 
     const links = parseDesktop(cheerio.load(html), this.name);
-    const results = await resolveGotos(links, userAgent, context);
-    const short = context?.emit ? results.length * 2 < links.length : results.length === 0;
+    const { results, dropped } = await resolveGotos(links, userAgent, context);
+    const kept = links.length - dropped;
+    const short = context?.emit ? kept < dropped : kept === 0;
     if (links.length > 0 && short && !context?.signal?.aborted) {
-      throw this._shortPageError(context, results.length, links.length);
+      throw this._shortPageError(context, kept, links.length);
     }
     return results;
   }
