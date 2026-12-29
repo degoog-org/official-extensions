@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "חיפוש",
+    "clear": "ניקוי החיפוש",
+    "refine": "הוסיפו מילים"
+  },
+  "engines": {
+    "label": "מנועים שענו",
+    "hide": "להשמיט את {engine}",
+    "show": "לספור שוב את {engine}",
+    "without": "{shown} מתוך {total} ללא {engines}",
+    "silent": "{engine} לא ענה",
+    "retry": "ניסיון נוסף",
+    "share": "{count} מתוך {total} מנועים",
+    "answered": "{count} מתוך {total} מנועים ענו",
+    "found": "מנועים שמצאו את זה",
+    "heard": "{count} מנועים ענו"
+  },
+  "noscript": {
+    "text": "הדף הזה דורש JavaScript."
+  }
+}

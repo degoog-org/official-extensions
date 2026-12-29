@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="__LANG_ATTR__" __THEME_ATTRS__ __RTL_SUPPORT__>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="description" content="{{t:app.description}}" />
+    <link rel="icon" href="/public/favicon/favicon.ico?v=__APP_VERSION__" type="image/x-icon" />
+    <link rel="manifest" href="/public/favicon/site.webmanifest" crossorigin="use-credentials" />
+    <link rel="search" type="application/opensearchdescription+xml" title="{{t:app.title}}" href="/opensearch.xml" />
+    <title>{{t:app.title}}</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        var r = document.documentElement;
+        if (t === "light") r.setAttribute("data-theme", "light");
+        else if (t === "dark") r.setAttribute("data-theme", "dark");
+        else {
+          var m = window.matchMedia("(prefers-color-scheme: dark)");
+          r.setAttribute("data-theme", m.matches ? "dark" : "light");
+        }
+      })();
+    </script>
+    <script type="module" src="/public/app.js?v=__APP_VERSION__" blocking="render"></script>
+    <link rel="stylesheet" href="/public/themes/degoog-theme/style.css?v=__APP_VERSION__" />
+    __THEME_CSS__ __PLUGIN_ASSETS__ __CUSTOM_CSS__
+  </head>
+  <body __BODY_CLASS__>
+    <noscript>
+      <p class="spine-noscript">{{t:spine.noscript}}</p>
+      <style>
+        body:not(.nojs):has(#main-home, #results-tabs) #app {
+          display: none;
+        }
+      </style>
+    </noscript>
+    __PAGE_CONTENT__ __THEME_TEMPLATES__
+    <script type="module" src="__THEME_PATH__/js/column.js"></script>
+    <script type="module" src="__THEME_PATH__/js/results.js"></script>
+    <script type="module" src="__THEME_PATH__/js/home.js"></script>
+    <script type="module" src="__THEME_PATH__/js/dock.js"></script>
+    <script type="module" src="__THEME_PATH__/js/cut.js"></script>
+    <script type="module" src="__THEME_PATH__/js/attach.js"></script>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+html #results-page .imdb-result {
+  max-width: none;
+}
+
+html #results-page .imdb-result .tmdb-tab-bar {
+  gap: 2px;
+  margin-bottom: 0.75rem;
+}
+
+html #results-page .imdb-result .tmdb-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--chip-r);
+  font-size: 0.875rem;
+}
+
+html #results-page .imdb-result .tmdb-tab-btn--active {
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-weight: 650;
+}
+
+html #results-page .imdb-result .tmdb-tab-btn:focus-visible {
+  outline: 2px solid var(--text-link);
+  outline-offset: -2px;
+}
+
+html #results-page .imdb-result .imdb-hero {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+html #results-page .imdb-result .imdb-poster {
+  float: inline-start;
+  width: 10rem;
+  height: 15rem;
+  margin-inline-end: var(--pad);
+  border-radius: var(--field-r);
+}
+
+html #results-page .imdb-result .imdb-meta {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+  margin-bottom: 0.15rem;
+}
+
+html #results-page .imdb-result .imdb-title {
+  margin-bottom: 0.15rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+html #results-page .imdb-result .tmdb-tagline {
+  font-style: normal;
+  margin-bottom: 0.25rem;
+}
+
+html #results-page .imdb-result .imdb-plot {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+html #results-page .imdb-result .imdb-plot:not(.tmdb-bio) {
+  display: flow-root;
+}
+
+html #results-page .imdb-result .imdb-meta-grid {
+  clear: both;
+  margin: 0.75rem 0 0.5rem;
+}
+
+html #results-page .imdb-result .imdb-grid-label,
+html #results-page .imdb-result .imdb-section-heading {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+html #results-page .imdb-result .tmdb-accordion {
+  clear: both;
+  margin: 0;
+  border-radius: 0;
+}
+
+html #results-page .imdb-result .tmdb-accordion .tmdb-accordion {
+  margin: 0.25rem 0;
+}
+
+html #results-page .imdb-result .tmdb-accordion-summary {
+  padding: 0 0 var(--space-2);
+}
+
+html #results-page .imdb-result .tmdb-accordion-meta {
+  margin-inline: auto 0;
+}
+
+html #results-page .imdb-result .tmdb-accordion-body {
+  padding-bottom: 0;
+}
+
+html #results-page .imdb-result .imdb-cast-scroll {
+  padding: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+[dir="rtl"] #results-page .imdb-result .imdb-cast-scroll {
+  -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
+  mask-image: linear-gradient(to left, #000 88%, transparent);
+}
+
+html #results-page .imdb-result .imdb-cast-strip {
+  gap: 0.4rem;
+}
+
+html #results-page .imdb-result .imdb-cast-card {
+  width: 12.5rem;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 0.55rem;
+  text-align: start;
+  background: var(--bg);
+  border-radius: var(--chip-r);
+}
+
+html #results-page .imdb-result .imdb-cast-photo-wrap {
+  grid-row: 1 / 3;
+  width: 3rem;
+  height: 3.25rem;
+  aspect-ratio: auto;
+}
+
+html #results-page .imdb-result .imdb-cast-initial {
+  font-size: 1.1rem;
+  background: var(--bg-hover);
+}
+
+html #results-page .imdb-result .imdb-cast-card .imdb-cast-name {
+  align-self: end;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+html #results-page .imdb-result .imdb-cast-character {
+  align-self: start;
+  padding: 0;
+  font-size: 0.75rem;
+  white-space: normal;
+}
+
+html #results-page .imdb-result .imdb-movie-card,
+html #results-page .imdb-result .imdb-movie-poster,
+html #results-page .imdb-result .tmdb-season-poster {
+  border-radius: var(--chip-r);
+}
+
+[dir="rtl"] #results-page .imdb-result .tmdb-accordion:not([open]) > .tmdb-accordion-summary::before {
+  transform: rotate(135deg);
+}
+
+html #results-page .imdb-result :is(.imdb-section-heading, .imdb-filmography-scroll) {
+  clear: both;
+}
+
+html #results-page .imdb-result .imdb-hero ~ .imdb-section-heading {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+html #results-page .imdb-result .imdb-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+html #results-page .imdb-result .imdb-hero-text > .imdb-title-link {
+  order: -1;
+}
+
+html #results-page .imdb-result .imdb-hero ~ .tmdb-accordion {
+  padding-top: 1.25rem;
+}
+
+html #results-page .imdb-result .imdb-meta-grid:not(:empty) + .tmdb-accordion {
+  margin-top: 1.25rem;
+}
+
+html #results-page .imdb-result .imdb-movie-poster {
+  background: var(--bg-hover);
+}
+
+html #results-page .imdb-result .imdb-movie-card {
+  align-items: flex-start;
+  text-align: start;
+}
+
+html #results-page .imdb-result :is(.imdb-movie-title, .imdb-movie-year) {
+  width: 100%;
+  text-align: start;
+  font-size: 0.8125rem;
+}
+
+html #results-page .imdb-result .imdb-filmography-scroll {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+html #results-page .imdb-result .imdb-filmography-strip {
+  padding-bottom: 0;
+}
+
+html #results-page .imdb-result .imdb-filmography-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 767px) {
+  html #results-page .imdb-result .imdb-filmography-title {
+    font-size: 1.5rem;
+  }
+}
+
+html #results-page .imdb-result .tmdb-tab-bar {
+  gap: var(--space-2);
+}
+
+html #results-page .imdb-result :is(.tmdb-accordion, .tmdb-accordion-body) {
+  overflow: visible;
+}
+
+html #results-page .imdb-result .tmdb-accordion-summary {
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) var(--space-1);
+  padding: var(--space-1);
+  border-radius: 4px;
+}
+
+html #results-page .imdb-result .imdb-cast-scroll {
+  margin: -4px;
+  padding: 4px;
+  scroll-padding-inline: 4px 3rem;
+}
+
+html #results-page .imdb-result .tmdb-accordion-summary:focus-visible {
+  outline-offset: 0;
+}
+
+html #results-page .imdb-result .imdb-cast-scroll:not([data-fade="end"], [data-fade="both"]) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}

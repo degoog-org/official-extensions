@@ -1,0 +1,84 @@
+#app #search-bar-home {
+  --ac-start: clamp(1rem, 2vw, 1.75rem);
+}
+
+#app #results-search-bar {
+  --ac-start: 1.1rem;
+}
+
+@media (max-width: 767px) {
+  #app #search-bar-home {
+    --ac-start: calc(1rem - 2px);
+  }
+
+  #app #results-search-bar {
+    --ac-start: 0.9rem;
+  }
+}
+
+#app .degoog-search-bar.ac-open {
+  border-radius: var(--r);
+}
+
+#app .degoog-search-bar .ac-dropdown {
+  top: calc(100% + var(--s2));
+  left: 0;
+  right: 0;
+  max-height: min(29rem, var(--menu-room, 60svh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--s1);
+  scroll-padding-block: 1.5rem;
+  border-radius: var(--r);
+}
+
+#app .degoog-search-bar .ac-dropdown .ac-item {
+  min-height: var(--field-h);
+  margin-inline: var(--s1);
+  padding: 0;
+  padding-inline: calc(var(--ac-start) - var(--s1));
+  border: 0;
+  border-radius: var(--r-s);
+}
+
+#app .degoog-search-bar .ac-dropdown .degoog-ac-rich {
+  padding-block: var(--s2);
+}
+
+#app .ac-dropdown .degoog-ac-source {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+#app .degoog-search-bar .ac-dropdown .ac-item:is(:hover, .ac-active) {
+  background: var(--pop-on);
+}
+
+#app .ac-dropdown .ac-item:is(:hover, .ac-active) .degoog-ac-source {
+  color: var(--ink-2);
+}
+
+#app .degoog-search-bar .ac-dropdown:is([data-fade="start"], [data-fade="both"])::before,
+#app .degoog-search-bar .ac-dropdown:is([data-fade="end"], [data-fade="both"])::after {
+  content: "";
+  position: sticky;
+  z-index: 1;
+  display: block;
+  flex: none;
+  height: 1.5rem;
+  pointer-events: none;
+}
+
+#app .degoog-search-bar .ac-dropdown:is([data-fade="start"], [data-fade="both"])::before {
+  top: calc(-1 * var(--s1));
+  margin-bottom: -1.5rem;
+  background: linear-gradient(var(--pop), transparent);
+}
+
+#app .degoog-search-bar .ac-dropdown:is([data-fade="end"], [data-fade="both"])::after {
+  bottom: calc(-1 * var(--s1));
+  height: 1.5rem;
+  margin-top: calc(-1 * 1.5rem);
+  background: linear-gradient(transparent, var(--pop) 80%);
+}

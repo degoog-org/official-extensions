@@ -1,0 +1,158 @@
+@view-transition {
+  navigation: auto;
+}
+
+#results-page > .spine {
+  view-transition-name: spine-inner;
+}
+
+#results-page > .spine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--col);
+  view-transition-name: spine;
+}
+
+#app:has(> #main-home)::before {
+  view-transition-name: spine;
+}
+
+#app > #main-home {
+  view-transition-name: spine-home;
+}
+
+#home-search::before,
+#results-search-bar {
+  view-transition-name: spine-field;
+}
+
+#home-logo,
+#results-page .spine .results-logo {
+  view-transition-name: spine-logo;
+}
+
+#home-search::before {
+  content: "";
+  position: absolute;
+  top: var(--home-pad, var(--space-6));
+  inset-inline: 0;
+  height: var(--field-h, 3.75rem);
+  border-radius: var(--field-r);
+  background: var(--col-field);
+}
+
+#search-bar-home,
+#search-bar-home:is(:hover, :focus-within) {
+  height: var(--field-h, 3.75rem);
+  background: none;
+}
+
+#results-page .spine .results-logo {
+  width: fit-content;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.36s;
+}
+
+::view-transition-group(spine) {
+  z-index: 1;
+}
+
+::view-transition-group(spine-field) {
+  z-index: 2;
+}
+
+::view-transition-group(spine-home),
+::view-transition-group(spine-inner) {
+  z-index: 3;
+}
+
+::view-transition-group(spine-logo) {
+  z-index: 4;
+}
+
+:root:has(:is(#results-page, #main-home))::view-transition-group(spine-field) {
+  border-radius: var(--field-r);
+  background: light-dark(color-mix(in srgb, var(--col) 82%, #ffffff), color-mix(in srgb, var(--col) 84%, #ffffff));
+}
+
+::view-transition-old(spine) {
+  display: none;
+}
+
+::view-transition-new(spine) {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r);
+  background: var(--col);
+  object-fit: none;
+  object-position: -200vw 0;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(spine):only-child {
+  display: block;
+  animation: spine-out 0.12s both;
+}
+
+::view-transition-new(spine):only-child {
+  animation: spine-in 0.12s 0.24s both;
+}
+
+::view-transition-old(spine-field) {
+  display: none;
+}
+
+::view-transition-new(spine-field) {
+  width: auto;
+  height: auto;
+  animation: spine-in 0.12s 0.24s both;
+  mix-blend-mode: normal;
+}
+
+:root:has(#main-home)::view-transition-new(spine-field) {
+  display: none;
+}
+
+::view-transition-old(spine-logo),
+::view-transition-new(spine-logo) {
+  width: 100%;
+  height: auto;
+}
+
+::view-transition-old(spine-home):only-child,
+::view-transition-old(spine-inner):only-child,
+::view-transition-old(spine-logo):only-child {
+  animation: spine-out 0.12s both;
+}
+
+::view-transition-new(spine-home):only-child,
+::view-transition-new(spine-inner):only-child,
+::view-transition-new(spine-logo):only-child {
+  animation: spine-in 0.12s 0.24s both;
+}
+
+@keyframes spine-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes spine-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

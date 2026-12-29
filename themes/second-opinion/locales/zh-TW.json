@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "搜尋",
+    "clear": "清除搜尋",
+    "refine": "新增關鍵詞"
+  },
+  "engines": {
+    "label": "已回應的引擎",
+    "hide": "排除 {engine}",
+    "show": "重新計入 {engine}",
+    "without": "{total} 筆中的 {shown} 筆，不含 {engines}",
+    "silent": "{engine} 沒有回應",
+    "retry": "重試",
+    "share": "{count}/{total} 個引擎",
+    "answered": "{count}/{total} 個引擎已回應",
+    "found": "找到此結果的引擎",
+    "heard": "{count} 個引擎已回應"
+  },
+  "noscript": {
+    "text": "此頁面需要 JavaScript。"
+  }
+}

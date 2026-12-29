@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "搜索",
+    "clear": "清除搜索",
+    "refine": "添加关键词"
+  },
+  "engines": {
+    "label": "已响应的引擎",
+    "hide": "排除 {engine}",
+    "show": "重新计入 {engine}",
+    "without": "{total} 条中的 {shown} 条，不含 {engines}",
+    "silent": "{engine} 没有响应",
+    "retry": "重试",
+    "share": "{count}/{total} 个引擎",
+    "answered": "{count}/{total} 个引擎已响应",
+    "found": "找到此结果的引擎",
+    "heard": "{count} 个引擎已响应"
+  },
+  "noscript": {
+    "text": "此页面需要 JavaScript。"
+  }
+}
