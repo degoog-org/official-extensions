@@ -12,12 +12,6 @@
   background: var(--border);
 }
 
-@media (min-width: 768px) {
-  .filter-tabs {
-    flex-wrap: wrap;
-  }
-}
-
 :is(.ext-card-info, .ext-card-name-row, .ext-card-name) {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -212,10 +206,6 @@
 
 :is(.settings-page, .ext-modal) :is(.degoog-toggle-wrap, .settings-toggle-wrap, .engine-toggle) {
   padding-inline-end: 0;
-}
-
-.filter-bar {
-  box-shadow: none;
 }
 
 .filter-bar .filter-search .degoog-input {
@@ -426,14 +416,6 @@
 
 .settings-page .settings-section > .setting-section-heading-wrapper + .settings-desc {
   margin-top: var(--space-1);
-}
-
-.settings-page .filter-bar {
-  padding: var(--space-4);
-}
-
-.settings-page .store .filter-bar {
-  padding: 0;
 }
 
 .settings-page .filter-bar .filter-toggle {

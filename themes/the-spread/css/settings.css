@@ -10,14 +10,6 @@
   color: var(--on-mark);
 }
 
-:root:root .settings-page-body .filter-tabs {
-  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
-}
-
-:root:root[dir="rtl"] .settings-page-body .filter-tabs {
-  mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
-}
-
 :root:root .settings-page-body :is(.ext-card-actions, .ext-advanced-header) .degoog-toggle-wrap {
   padding-inline-end: 0;
 }
@@ -66,6 +58,14 @@
 }
 
 @media (max-width: 767px) {
+  :root:root .settings-page-body .filter-tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  :root:root[dir="rtl"] .settings-page-body .filter-tabs {
+    mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+  }
+
   :root:root .settings-page-body .settings-nav-mobile {
     margin-top: var(--s2);
   }
@@ -158,10 +158,6 @@
   background: var(--on-mark);
 }
 
-:root:root .settings-page-body .filter-bar {
-  box-shadow: none;
-}
-
 :root:root .settings-page-body .filter-bar :is(.degoog-input, button:not(.filter-tab)) {
   height: 2.75rem;
   min-height: 2.75rem;
@@ -178,10 +174,6 @@
 :root:root .settings-page-body :is(.settings-badge, .degoog-badge, [class*="experimental"]) {
   text-transform: none;
   letter-spacing: 0;
-}
-
-:root:root .settings-page-body .filter-bar-wrap {
-  padding-block: var(--s2);
 }
 
 :root:root .settings-page-body .ext-modal-body .ext-field {
@@ -221,14 +213,6 @@
 
 :root:root .settings-page-body .settings-nav-search {
   margin-bottom: var(--s3);
-}
-
-:root:root .settings-page-body .filter-bar {
-  padding: var(--s4) var(--s4) var(--s2);
-}
-
-:root:root .settings-page-body .store .filter-bar {
-  padding: 0;
 }
 
 :root:root .settings-page-body .filter-bar :is(select.degoog-select, .degoog-select-wrap, .filter-toggle, .store-repo-filter-btn) {
