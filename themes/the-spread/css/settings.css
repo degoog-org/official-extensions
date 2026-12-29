@@ -227,6 +227,10 @@
   padding: var(--s4) var(--s4) var(--s2);
 }
 
+:root:root .settings-page-body .store .filter-bar {
+  padding: 0;
+}
+
 :root:root .settings-page-body .filter-bar :is(select.degoog-select, .degoog-select-wrap, .filter-toggle, .store-repo-filter-btn) {
   height: 2.75rem;
   min-height: 2.75rem;
@@ -312,6 +316,10 @@
 }
 
 @media (max-width: 767px) {
+  :root:root .settings-page-body .store-nav {
+    flex-wrap: wrap;
+  }
+
   :root:root .settings-page-body .store-updates {
     flex-basis: 100%;
     width: 100%;

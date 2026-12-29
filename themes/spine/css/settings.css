@@ -334,7 +334,12 @@
     margin-inline-start: auto;
   }
 
+  .settings-page .store-nav {
+    flex-wrap: wrap;
+  }
+
   .settings-page .store-updates {
+    flex: 1 1 100%;
     width: 100%;
     margin: 0;
   }
@@ -425,6 +430,10 @@
 
 .settings-page .filter-bar {
   padding: var(--space-4);
+}
+
+.settings-page .store .filter-bar {
+  padding: 0;
 }
 
 .settings-page .filter-bar .filter-toggle {
