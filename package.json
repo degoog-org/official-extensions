@@ -117,7 +117,7 @@
       "path": "plugins/rss",
       "name": "Home RSS Feeds",
       "description": "Shows RSS feed items above search results.",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },
@@ -125,7 +125,7 @@
       "path": "plugins/freshrss",
       "name": "FreshRSS",
       "description": "Shows feeds from your FreshRSS instance, same layout as the home RSS plugin, through the FreshRSS API.",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },
@@ -187,7 +187,7 @@
       "path": "plugins/dynacat",
       "name": "Dynacat",
       "description": "Puts Dynacat widgets on the home page and behind !dynacat. The token stays on the server. A picker sets which widgets show, how wide they are, and in what order.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "minDegoogVersion": "1.3.0",
       "type": "command"
     },
@@ -213,31 +213,52 @@
       "path": "themes/degoog-docs",
       "name": "Degoog Docs",
       "description": "Matches the degoog documentation site.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "path": "themes/zen",
       "name": "Zen",
       "description": "Paper-colored theme with Bricolage Grotesque and Junicode.",
-      "version": "2.1.2"
+      "version": "2.1.3"
     },
     {
       "path": "themes/catpuccin",
       "name": "Catppuccin",
       "description": "Mocha (blue), Latte (light blue), Rose (red/coral), Peach (orange/amber).",
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "path": "themes/pokemon",
       "name": "Pokemon",
       "description": "Starter-inspired: Pikachu (yellow), Bulbasaur (green), Charmander (orange), Squirtle (blue).",
-      "version": "1.3.1"
+      "version": "1.3.2"
     },
     {
       "path": "themes/dynacat",
       "name": "Dynacat",
       "description": "Dynacat's dashboard colors on degoog. Violet-tinted neutrals, one purple accent, monospace type, flat 5px corners.",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "path": "themes/second-opinion",
+      "name": "Second Opinion",
+      "description": "EXPERIMENTAL - Shows beside each result which engines found it. The more engines aggregate, the heavier the title, and you can leave an engine out without searching again by filtering from the UI",
+      "version": "1.0.2",
+      "minDegoogVersion": "1.4.0"
+    },
+    {
+      "path": "themes/spine",
+      "name": "Spine",
+      "description": "EXPERIMENTAL - Search, tabs, filters and sidebar sit in one coloured column that scrolls separately from results",
+      "version": "1.0.3",
+      "minDegoogVersion": "1.4.0"
+    },
+    {
+      "path": "themes/the-spread",
+      "name": "The Spread",
+      "description": "EXPERIMENTAL - Large type and numbered results, with the first one set bigger, like a newspaper spread",
+      "version": "1.0.2",
+      "minDegoogVersion": "1.4.0"
     }
   ],
   "transports": [

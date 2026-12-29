@@ -1,0 +1,243 @@
+* {
+  font-family: var(--font);
+}
+
+code,
+pre,
+kbd,
+samp,
+code *,
+pre * {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-link);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.spine-go,
+.spine-tool,
+.spine-type {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.spine-tool {
+  width: var(--pill);
+  height: var(--pill);
+  display: grid;
+  place-items: center;
+  border-radius: var(--chip-r);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.spine-go {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: var(--chip-r);
+  background: var(--col-ink);
+  color: var(--col);
+  transition: transform 0.12s;
+}
+
+.spine-go:active {
+  transform: scale(0.94);
+}
+
+.spine-go i {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:is(.spine, .spine-slab) .search-bar-action-icon {
+  filter: brightness(0) invert(1);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+html :is(.spine, .spine-slab) :is(.search-bar-action-btn, .degoog-search-image-pick) {
+  display: grid;
+  place-items: center;
+  width: var(--pill);
+  height: var(--pill);
+  margin: 0;
+  padding: 0;
+  color: var(--col-ink);
+  border-radius: var(--chip-r);
+}
+
+html :is(.spine, .spine-slab) :is(.search-bar-action-btn, .degoog-search-image-pick):hover {
+  background: var(--col-hover);
+  color: var(--col-ink);
+}
+
+:is(.spine, .spine-slab) .search-bar-action-label:empty {
+  display: none;
+}
+
+:root[dir="rtl"] #app #btn-search > *,
+:root[dir="rtl"] #results-page .spine #results-search-btn > * {
+  transform: translateY(1px) scaleX(-1);
+}
+
+[dir="rtl"] :is(#search-input, #results-search-input) {
+  text-align: right;
+}
+
+[dir="rtl"] :is(#search-input, #results-search-input):placeholder-shown {
+  direction: rtl;
+}
+
+[dir="rtl"] :is(.related-search-link, .home-feed-card-source, .home-feed-card-title, .wiki-extract, .imdb-plot, .imdb-cast-name, .imdb-cast-character, .result-title, .result-snippet, .result-cite, .glance-snippet, .glance-ai p, .glance-ai li, .glance-ai-sources-label, .tmdb-tagline, .imdb-meta, .tmdb-accordion-meta, [class*="dyn-"]:not(svg, button)) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir="rtl"] #at-a-glance .glance-ai .glance-ai-expand {
+  margin-inline: 0 1rem;
+}
+
+[dir="rtl"] .imdb-result .imdb-cast-strip {
+  padding-inline: 0 4px;
+}
+
+:root:root :is(#results-page, #main-home) :is(.related-search-link, .sidebar-accordion-toggle, .degoog-panel, .result-title, .result-snippet, .imdb-title, .home-feed-card-title) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root:root #main-home :is(.dyn-bar, .dyn-bar > *) {
+  min-width: 0;
+}
+
+:root:root #main-home .dyn-bar .dyn-bar-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[dir="rtl"] #results-list .degoog-result--date {
+  float: inline-start;
+  margin: 0;
+  margin-inline-end: 10px;
+  unicode-bidi: isolate;
+}
+
+:root:root #at-a-glance .glance-ai .glance-ai-stack-icon + .glance-ai-stack-icon {
+  margin-inline: -6px 0;
+}
+
+:root:root #main-home .home-feed-card-date::before {
+  margin: 0;
+  margin-inline-end: 6px;
+}
+
+[dir="rtl"] #results-list .result-snippet {
+  display: flow-root;
+}
+
+[dir="rtl"] #at-a-glance .glance-ai .glance-ai-cite {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:root[dir="rtl"] #results-page :is(.imdb-plot, .wiki-extract, .tmdb-overview) {
+  direction: ltr;
+  text-align: right;
+}
+
+:root[dir="rtl"] #results-page .tmdb-bio[data-cut]::before {
+  content: "";
+  float: right;
+  width: 1.1em;
+  height: 4lh;
+  shape-outside: inset(3lh 0 0 0);
+}
+
+:root[dir="rtl"] :is(#at-a-glance, #results-list, .spine-page) :is(pre, code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:root[dir="rtl"] #at-a-glance pre {
+  text-align: left;
+}
+
+:root[dir="rtl"] #main-home .home-feed-card-title[data-cut]::before {
+  content: "";
+  float: right;
+  width: 1.1em;
+  height: 2lh;
+  shape-outside: inset(1lh 0 0 0);
+}
+
+:root[dir="rtl"] #main-home .home-feed-card-title {
+  direction: ltr;
+}
+
+[dir="rtl"] #results-page .result-engines {
+  direction: ltr;
+  text-align: right;
+}
+
+:root[dir="rtl"] #results-page #at-a-glance .glance-sources:has(> .spine-names) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+}
+
+:root[dir="rtl"] #results-page #at-a-glance .glance-sources > .spine-names {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  :root[dir="rtl"] #results-page #at-a-glance .glance-sources > .spine-names {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+html #results-page :is(.glance-link, .result-title, .imdb-title-link, .glance-ai-retry) {
+  border-radius: 4px;
+}
+
+html #results-page :is(.glance-link, a.result-title, .imdb-title-link) {
+  width: fit-content;
+  max-width: 100%;
+}

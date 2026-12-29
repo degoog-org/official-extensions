@@ -1,0 +1,288 @@
+html #results-page .results-slot-panel.degoog-panel {
+  margin: 0 0 0.75rem;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--bg-light);
+  box-shadow: none;
+}
+
+html #results-page .results-slot-panel:last-child {
+  margin-bottom: 0;
+}
+
+html #results-page .results-slot-panel > .results-slot-panel-body {
+  padding: var(--pad);
+  font-size: 0.9375rem;
+}
+
+html #results-page .results-slot-panel-body > .degoog-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+html #results-page .results-slot-panel-body a:hover {
+  text-decoration: underline;
+}
+
+#results-page .glance-box.degoog-vstack {
+  gap: 0.35rem;
+}
+
+html #results-page .glance-box .glance-snippet {
+  font-size: 0.96875rem;
+  line-height: 1.55;
+}
+
+#results-page .glance-box .glance-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-link);
+}
+
+#results-page .glance-box .glance-sources {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-head {
+  margin-bottom: 0.5rem;
+  justify-content: space-between;
+}
+
+html #at-a-glance .glance-ai .glance-ai-title {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+html #at-a-glance .glance-ai .glance-ai-sources-toggle {
+  border-radius: var(--chip-r);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8125rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-rail-card {
+  border-radius: var(--chip-r);
+  background: var(--bg);
+}
+
+html #at-a-glance .glance-ai .glance-ai-rail-host {
+  font-size: 0.75rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-body {
+  font-size: 0.96875rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-body :is(p, ul, ol) {
+  margin-block: 0 0.45rem;
+  line-height: 1.5;
+}
+
+html #at-a-glance .glance-ai .glance-ai-body--clamped {
+  min-height: 0;
+  max-height: 4.75rem;
+}
+
+html #at-a-glance .glance-ai :is(.glance-ai-expand, .glance-ai-spine) {
+  display: inline-flex;
+  width: auto;
+  margin: 0.25rem 0.5rem 0 0;
+  border: 0;
+  border-radius: var(--chip-r);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html #at-a-glance .glance-ai .glance-ai-expand {
+  padding: 0.35rem 0;
+  background: none;
+  color: var(--text-link);
+  margin-inline-end: 1rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-spine {
+  padding: 0.35rem 0.75rem;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+html #at-a-glance .glance-ai :is(.glance-ai-expand, .glance-ai-spine, .glance-ai-collapse)[hidden] {
+  display: none;
+}
+
+html #at-a-glance .glance-ai .glance-ai-collapse {
+  position: static;
+  align-self: flex-start;
+  min-height: var(--pill);
+  margin: 0;
+  padding: 0.35rem 0;
+  transform: none;
+  border: 0;
+  border-radius: var(--chip-r);
+  background: none;
+  box-shadow: none;
+  color: var(--text-link);
+  font-size: 0.875rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-input-wrap--styled,
+html #at-a-glance .glance-ai .glance-ai-input {
+  border-radius: var(--chip-r);
+}
+
+html #at-a-glance .glance-ai .glance-ai-input {
+  min-height: 3.5rem;
+  border: 0;
+  background: var(--bg);
+  padding: 0.55rem 0.7rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-reply {
+  font-size: 0.9375rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-reply.glance-ai-user {
+  border-radius: var(--field-r);
+  border-start-end-radius: 0;
+  background: var(--bg);
+}
+
+[dir="rtl"] #at-a-glance .glance-ai .glance-ai-reply.glance-ai-user {
+  align-self: flex-end;
+}
+
+html .glance-ai-pop,
+html .glance-ai-pop-row {
+  border-radius: var(--chip-r);
+}
+
+html #results-page .gh-slot-result :is(.gh-slot-heading) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html #results-page .gh-slot-wrap {
+  gap: 0.75rem;
+}
+
+html #results-page .gh-slot-card {
+  padding: 0.75rem;
+  border-radius: var(--chip-r);
+  background: var(--bg);
+}
+
+html #results-page .gh-slot-card:hover {
+  background: var(--bg-hover);
+}
+
+html #results-page .gh-slot-avatar {
+  border-radius: min(var(--r), 8px);
+}
+
+html #results-page .gh-slot-avatar--user {
+  border-radius: 50%;
+}
+
+#results-page .results-slot-panel > .results-slot-panel-title {
+  padding: var(--pad) var(--pad) 0;
+}
+
+html #results-page .results-slot-panel-title + .results-slot-panel-body {
+  padding-top: var(--space-3);
+}
+
+html #at-a-glance .glance-ai :is(p, li) {
+  text-wrap: pretty;
+}
+
+html #at-a-glance .glance-ai .glance-ai-cite {
+  align-items: baseline;
+  margin-inline: 0;
+  padding-inline: 0;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+html #at-a-glance .glance-ai .glance-ai-cite:is(:hover, .glance-ai-cite--open) {
+  box-shadow: -2px 0 0 var(--bg-hover);
+}
+
+html #at-a-glance .glance-ai :is(.glance-ai-cite, .glance-ai-body a, .glance-ai-messages a):focus-visible {
+  outline: none;
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  box-shadow: -2px 0 0 var(--primary);
+}
+
+html #at-a-glance .glance-ai .glance-ai-cite:focus-visible .glance-ai-cite-more {
+  color: inherit;
+  opacity: 1;
+}
+
+html #at-a-glance .glance-ai .glance-ai-cite-favicon {
+  position: relative;
+  top: 0.25rem;
+}
+
+html #at-a-glance .glance-ai :is(.glance-ai-cite-host, .glance-ai-cite-more) {
+  font-size: 0.75rem;
+}
+
+html #results-page .gh-slot-result .gh-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18rem, calc(50% - var(--space-3)))), 1fr));
+  gap: var(--space-3);
+  overflow: visible;
+  padding: 0;
+}
+
+html #results-page .gh-slot-result .gh-slot-card {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+
+html #results-page .gh-slot-result .gh-slot-card:only-child {
+  grid-column: 1 / -1;
+}
+
+html #results-page .gh-slot-result .gh-slot-heading {
+  margin-bottom: var(--space-2);
+}
+
+html #results-page .gh-slot-result :is(.gh-slot-repo-name, .gh-slot-user-name, .gh-slot-user-login) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html #results-page .gh-slot-result .gh-slot-repo-head {
+  flex-wrap: wrap;
+}
+
+html #results-page .gh-slot-result .gh-slot-repo-meta {
+  flex-basis: 6rem;
+}
+
+html #results-page .gh-slot-result .gh-slot-stars {
+  margin-inline-start: auto;
+}
+
+:root:root #at-a-glance .glance-ai .glance-ai-retry {
+  margin-inline-start: var(--space-2);
+}
+
+:root:root #results-page #at-a-glance .glance-ai [data-state="error"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+}
+
+:root:root #results-page #at-a-glance .glance-ai [data-state="error"] > .glance-ai-retry {
+  margin: 0;
+}

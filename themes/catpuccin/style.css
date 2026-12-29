@@ -8,6 +8,8 @@ body {
 
 :root,
 [data-theme="dark"] {
+  --store-card-radius: 12px;
+  --store-control-radius: 8px;
   --bg: #1e1e2e;
   --bg-light: #313244;
   --bg-hover: #45475a;

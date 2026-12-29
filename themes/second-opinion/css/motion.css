@@ -1,0 +1,44 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .degoog-search-bar:is(#search-bar-home, #results-search-bar) { view-transition-name: bar; }
+  :is(#home-logo, #results-header) .so-wordmark { view-transition-name: logo; }
+  .settings-gear,
+  #nav-settings-top { view-transition-name: gear; }
+  .apps-pocket-launcher { view-transition-name: apps; }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  ::view-transition-old(root) { animation: so-leave 0.09s linear both; }
+  ::view-transition-new(root) { animation-duration: 0.22s; animation-delay: 0.08s; animation-fill-mode: both; }
+  ::view-transition { background: var(--bg); }
+
+  html:has(#results-header .so-wordmark)::view-transition-group(logo) { animation-duration: 0.2s; }
+  html:has(#results-header .so-wordmark)::view-transition-group(bar) { animation-duration: 0.32s; animation-delay: 0.08s; animation-fill-mode: both; }
+  html:has(#results-header .so-wordmark)::view-transition-new(root) { animation-duration: 0.16s; animation-delay: 0.27s; }
+
+  ::view-transition-old(bar),
+  ::view-transition-old(logo),
+  ::view-transition-old(gear),
+  ::view-transition-old(apps) { display: none; }
+
+  ::view-transition-new(bar),
+  ::view-transition-new(logo),
+  ::view-transition-new(gear),
+  ::view-transition-new(apps) { animation: none; mix-blend-mode: normal; }
+
+  ::view-transition-old(apps):only-child { display: block; animation: none; }
+
+  ::view-transition-new(bar) { height: 100%; object-fit: fill; }
+
+  @media (max-width: 767px) {
+    ::view-transition { background: linear-gradient(to top, var(--deep) var(--bar), var(--bg) var(--bar)); }
+  }
+
+  @keyframes so-leave {
+    to { opacity: 0; }
+  }
+}

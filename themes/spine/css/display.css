@@ -1,0 +1,50 @@
+@media (min-width: 768px) and (min-height: 500px), (min-width: 768px) and (pointer: fine) {
+  #results-page.centered-mode {
+    grid-template-columns: var(--col-w) minmax(0, calc(var(--measure) + var(--gutter) + var(--inset)));
+    justify-content: center;
+  }
+
+  #results-page.centered-mode:has(#results-layout.media-mode) {
+    grid-template-columns: var(--col-w) minmax(0, 80rem);
+  }
+
+  #results-page.centered-mode .spine #results-header {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #results-page.centered-mode > .spine-page {
+    padding-inline-end: var(--inset);
+  }
+
+  #results-page.centered-mode .spine .spine-top {
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: var(--space-4);
+  }
+
+  #results-page.centered-mode .spine #results-tabs,
+  #results-page.centered-mode .spine #results-tabs + #tools-panel {
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  #results-page.centered-mode .spine-page > #results-meta {
+    max-width: var(--measure);
+    padding-inline: var(--pad);
+  }
+
+  #results-page.centered-mode .spine-page > :is(#slot-full-width-above-results, #results-layout) {
+    max-width: var(--measure);
+    padding-inline: 0;
+  }
+
+  #results-page.centered-mode .spine-page > #results-layout.media-mode {
+    max-width: none;
+  }
+}

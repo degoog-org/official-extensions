@@ -1,0 +1,447 @@
+html .apps-pocket-panel {
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  background: var(--bg-light);
+  color: var(--text-primary);
+}
+
+html .apps-pocket-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html .apps-pocket-tile {
+  min-width: 0;
+  border-radius: var(--chip-r);
+}
+
+html .apps-pocket-tile-label {
+  width: 100%;
+}
+
+#results-list > .command-result {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--r);
+  background: var(--bg-light);
+}
+
+#results-list > .command-result > :first-child {
+  margin-top: 0;
+}
+
+#results-list > .command-result > :last-child {
+  margin-bottom: 0;
+}
+
+#results-page #results-layout:not(.media-mode) #results-list:has(> .command-result) {
+  padding-inline: 0;
+}
+
+:is(#results-list, #at-a-glance) > .command-result {
+  max-width: none;
+  padding: var(--pad);
+}
+
+#results-list > .command-result + .command-result {
+  margin-top: var(--space-3);
+}
+
+:root:root :is(#results-list, #at-a-glance) .weather-result :is(.weather-week-wrap, .weather-hero, .weather-hero-icon) {
+  border: 0;
+}
+
+:root:root :is(#results-list, #at-a-glance) .weather-result .weather-week-wrap {
+  border-radius: 0;
+  background: none;
+}
+
+:root:root :is(#results-list, #at-a-glance) .weather-result .weather-week :is(th, td) {
+  border: 0;
+  padding-inline: 0;
+  text-align: start;
+}
+
+:root:root :is(#results-list, #at-a-glance) .weather-result .weather-hero {
+  padding-bottom: 0;
+}
+
+:root:root :is(#results-list, #at-a-glance) .define-result .define-meaning:last-child {
+  margin-bottom: 0;
+}
+
+html #results-page :is(.math-calc, .math-widget) {
+  max-width: none;
+  font-family: var(--font);
+}
+
+html #results-page .math-widget {
+  background: none;
+}
+
+html #results-page .math-calc .math-calc-result {
+  padding-inline: 0;
+}
+
+html #results-page .math-calc .math-calc-expr {
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--chip-r);
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1px var(--field-edge);
+}
+
+html #results-page .math-calc .math-calc-expr:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--text-link);
+}
+
+html #results-page .math-calc :is(.math-calc-keys, .math-calc-row) {
+  gap: var(--space-2);
+}
+
+html #results-page .math-calc .math-calc-key {
+  min-height: var(--control);
+  padding: 0;
+  border-radius: var(--chip-r);
+  background: var(--field-bg);
+  color: var(--text-primary);
+}
+
+html #results-page .math-calc .math-calc-key:hover {
+  background: var(--bg-hover);
+}
+
+html #results-page .math-calc .math-calc-eq,
+html #results-page .math-calc .math-calc-eq:hover {
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.ac-dropdown .degoog-ac-source {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+#results-page #at-a-glance > .command-result {
+  margin: 0 0 var(--space-3);
+  border-radius: var(--r);
+  background: var(--bg-light);
+}
+
+#results-page #at-a-glance > .command-result .command-result {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+:root:root :is(.dyn-card-type, .dyn-weather-place, .dyn-weather-feels, .dyn-wlabel, .dyn-row-side, .dyn-meter-label, .dyn-meter-detail, .dyn-meter-value, .dyn-row-meta, .degoog-result--video-duration, .result-insecure-badge) {
+  font-size: 0.75rem;
+}
+
+:root:root #results-page .weather-now-grid {
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+#results-page .help-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#results-page .help-tabs > * {
+  flex: none;
+}
+
+@media (max-width: 599px) {
+  #results-page .help-tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  :root[dir="rtl"] #results-page .help-tabs {
+    mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  #results-page .help-tabs > :last-child {
+    margin-inline-end: 1.5rem;
+  }
+}
+
+@media (max-width: 599px) {
+  :root:root #results-page .colors-boxes {
+    flex-direction: column;
+    height: auto;
+  }
+
+  :root:root #results-page .colors-boxes > .box {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 var(--space-4);
+  }
+
+  :root:root #results-page .colors-boxes > .box > * {
+    position: static;
+    transform: none;
+  }
+
+  :root:root #results-page .colors-boxes > .box > .colors-hex {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    order: -1;
+    width: auto;
+    min-width: 5.625rem;
+    min-height: 2.75rem;
+    margin: 0;
+  }
+
+  :root:root #results-page .es-table .es-engine {
+    flex-wrap: wrap;
+    min-width: 10rem;
+  }
+
+  :root:root #results-page .es-table .es-name {
+    flex: 1 1 calc(100% - 1.5rem);
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+:root:root #results-page .es-table-wrap {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+
+:root:root #results-page .es-table :is(th, td):last-child {
+  padding-inline-end: 2rem;
+}
+
+:root[dir="rtl"] #results-page .es-table-wrap {
+  mask-image: none;
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  #results-page #results-layout > #sidebar-col:not(:has(> :not(:empty))) {
+    display: none;
+  }
+}
+
+#results-page .help-search-wrap {
+  border-radius: var(--field-r);
+}
+
+#results-page .help-search-wrap input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+#results-page .help-hint code {
+  padding-inline: 0;
+}
+
+#results-page :is(.uuid-value, .uuid-copy) {
+  border-radius: var(--field-r);
+}
+
+:root:root #results-page .colors-command .colors-toolbar {
+  padding-top: 0;
+}
+
+:root:root #results-page .colors-command .colors-hint {
+  padding: 0;
+  background: none;
+  font-size: 0.8125rem;
+}
+
+#results-page .spine-page:has(#engine-stats) > :is(#results-meta, #results-layout) {
+  max-width: none;
+}
+
+:root:root #results-page #engine-stats.es-command {
+  padding: var(--space-4);
+}
+
+:root:root #results-page #engine-stats .es-card {
+  padding-inline: 0;
+}
+
+:root:root #results-page #engine-stats .es-table :is(th, td) {
+  padding-inline: var(--space-2);
+}
+
+:root:root #results-page #engine-stats .es-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+:root:root #results-page #engine-stats .es-table th:last-child,
+:root:root #results-page #engine-stats .es-table td:last-child {
+  padding-inline-end: 2rem;
+}
+
+:root:root #results-page #engine-stats .es-tab--on {
+  color: var(--ink-on-primary);
+}
+
+:root:root #results-page #engine-stats .es-table .es-engine {
+  flex-wrap: wrap;
+  max-width: 14rem;
+}
+
+:root:root #results-page #engine-stats .es-table .es-name {
+  flex: 1 1 calc(100% - 1.5rem);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:root:root #results-page #engine-stats .es-table .es-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
+:root:root #results-page #engine-stats .es-table :is(th, td) {
+  font-size: 0.8125rem;
+}
+
+:root:root #results-page .colors-boxes .colors-hex {
+  white-space: nowrap;
+}
+
+:root:root #results-page .colors-command .colors-lock {
+  background: none;
+  font-size: 1rem;
+}
+
+:root:root #results-page .colors-command .colors-lock i {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: min(var(--r), 8px);
+  background: rgb(0 0 0 / 0.72);
+}
+
+:root:root #results-page #engine-stats .es-table .es-chips {
+  column-gap: var(--space-3);
+}
+
+:root:root #results-page #engine-stats .es-table .es-chip {
+  padding-inline: 0;
+  background: none;
+}
+
+:root:root .fourplay-command :is(.fourplay-tile, .fourplay-session, .fourplay-hero, .fourplay-test-result) {
+  border: 0;
+  border-radius: var(--chip-r);
+  background: var(--bg);
+  box-shadow: none;
+}
+
+:root:root .fourplay-command .fourplay-tiles.degoog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 30%)), 1fr));
+  gap: var(--space-3);
+}
+
+:root:root .fourplay-command .fourplay-tiles > * {
+  grid-column: auto;
+}
+
+:root:root .fourplay-command .fourplay-tile {
+  height: 100%;
+  padding: var(--space-4);
+}
+
+:root:root .fourplay-command :is(.fourplay-tile-label, .degoog-badge, .fourplay-route-host, .fourplay-footer) {
+  font-size: 0.75rem;
+}
+
+:root:root .fourplay-command .fourplay-actions {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+:root:root .fourplay-command .fourplay-btn {
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: var(--pill);
+  padding-block: 0;
+  border-radius: var(--chip-r);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+:root:root .fourplay-command .fourplay-btn:hover {
+  background: var(--bg-hover);
+}
+
+:root:root .fourplay-command .fourplay-btn--firefox,
+:root:root .fourplay-command .fourplay-btn--firefox:hover {
+  background: var(--primary);
+  color: var(--ink-on-primary);
+}
+
+:root:root .fourplay-command .fourplay-session .fourplay-btn:not(.fourplay-btn--firefox) {
+  background: var(--bg-light);
+}
+
+:root:root .fourplay-command :is(.fourplay-refresh, button.degoog-icon-btn.fourplay-session-clear) {
+  flex: none;
+  width: var(--pill);
+  height: var(--pill);
+}
+
+:root:root .fourplay-command .fourplay-session {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+:root:root .fourplay-command .fourplay-session-info {
+  flex: 1 1 min(14rem, 100% - 4.5rem);
+}
+
+:root:root .fourplay-command .fourplay-session-state {
+  margin-inline-start: auto;
+}
+
+:root:root .fourplay-command .fourplay-section-head {
+  flex-wrap: wrap;
+}
+
+:root:root .fourplay-command .fourplay-section-head :is([data-show-tagalong], [data-clear-captchas]) {
+  margin-inline: auto 0;
+}
+
+:root:root .fourplay-command .fourplay-footer {
+  display: block;
+}
+
+@media (max-width: 479px) {
+  :root:root .fourplay-command .fourplay-tile-value {
+    font-size: 1.25rem;
+  }
+}
+
+:root:root .fourplay-command .fourplay-sessions {
+  container-type: inline-size;
+}
+
+@container (max-width: 34rem) {
+  :root:root .fourplay-command .fourplay-session .fourplay-session-state {
+    order: 3;
+  }
+
+  :root:root .fourplay-command .fourplay-session:has(.fourplay-btn--firefox) .fourplay-session-info {
+    flex-basis: calc(100% - 1.5rem);
+  }
+}

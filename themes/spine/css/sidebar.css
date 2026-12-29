@@ -1,0 +1,250 @@
+#results-page #sidebar-col,
+#results-page #sidebar-col.is-sticky {
+  display: block;
+  position: static;
+  order: 0;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  margin-top: var(--space-4);
+  padding: 0;
+}
+
+#results-page #sidebar-col #results-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+#results-page #sidebar-col #results-sidebar > :has(.related-search-link) {
+  order: -1;
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .degoog-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  margin: -0.625rem 0;
+  padding: 0.625rem 0;
+  border: 0;
+  border-radius: var(--chip-r);
+  background: none;
+  color: var(--col-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion-toggle:hover {
+  color: var(--col-ink);
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion-toggle svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion:not(details, .open) > .sidebar-accordion-body {
+  display: none;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion-body {
+  margin-top: var(--space-2);
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .related-search-link {
+  display: block;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: var(--chip-r);
+  color: var(--col-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .related-search-link b {
+  font-weight: 650;
+  color: var(--col-ink);
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .related-search-link:hover {
+  color: var(--col-ink);
+  text-decoration: underline;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-info {
+  min-width: 0;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-label {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-meta {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--col-soft);
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-failed .engine-stat-meta {
+  color: var(--warning);
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-retry-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill);
+  padding: 0 var(--space-3);
+  border-radius: var(--chip-r);
+  background: var(--col-field);
+  color: var(--col-ink);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-retry-link:hover {
+  background: var(--col-hover);
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-card .wiki-overview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-thumb:not(.wiki-thumb--logo) {
+  float: none;
+  max-width: 100%;
+  width: 100%;
+  height: 6rem;
+  margin: 0 0 var(--space-1);
+  object-fit: cover;
+  border-radius: var(--chip-r);
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-title {
+  color: var(--col-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-desc {
+  margin: 0;
+  color: var(--col-soft);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-extract {
+  margin: var(--space-1) 0 0;
+  color: var(--col-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+html #results-page :is(#sidebar-col, #image-filters-bar) .wiki-footer-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--pill);
+  margin: 0;
+  color: var(--col-soft);
+  font-size: 0.8125rem;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .sidebar-accordion-body:has(> .related-search-link, > * > .related-search-link) {
+  margin-top: 0;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-info:has(.engine-origin:not(:empty)) .engine-stat-meta {
+  padding-inline-start: 1.5rem;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-label {
+  align-items: flex-start;
+}
+
+#results-page :is(#sidebar-col, #image-filters-bar) .engine-stat-label .engine-origin:not(:empty) {
+  flex: none;
+  align-items: center;
+  height: 1.35em;
+}
+
+#results-page .spine #sidebar-col a:not(.engine-retry-link),
+#results-page #results-layout .sidebar-accordion a:not(.engine-retry-link),
+#results-page .engine-stat-reason {
+  border-radius: 4px;
+}
+
+#results-page .engine-stat-reason[data-tooltip]::after {
+  inset: 50% auto auto 100%;
+  margin: 0 0 0 var(--space-2);
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 9rem;
+}
+
+#results-page #results-search-bar button:focus-visible,
+#search-bar-home button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  #results-page .sidebar-accordion:has(> .sidebar-accordion-toggle:focus-visible) {
+    outline: 2px solid var(--text-link);
+    outline-offset: -2px;
+  }
+
+  #results-page .sidebar-accordion > .sidebar-accordion-toggle:focus-visible {
+    outline: none;
+  }
+}
+
+#results-page #results-sidebar {
+  reading-flow: flex-visual;
+}

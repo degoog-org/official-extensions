@@ -1,0 +1,102 @@
+[dir="rtl"] :is(
+  .result-cite,
+  .so-host,
+  .result-engines,
+  .image-source,
+  .glance-link,
+  .glance-snippet,
+  .glance-snippet p,
+  .glance-snippet li,
+  .glance-ai-sources-toggle span,
+  .glance-ai-rail-title,
+  .wiki-desc,
+  .wiki-extract,
+  .pagination-page-label,
+  .engine-stat-label,
+  .related-search-link,
+  .ac-item span,
+  .imdb-title,
+  .imdb-meta,
+  .imdb-plot,
+  .imdb-cast-name,
+  .imdb-cast-character,
+  .tmdb-tagline,
+  .tmdb-crew,
+  .tmdb-accordion-meta,
+  .home-feed-card-title,
+  .home-feed-card-source,
+  .dyn-row-title,
+  .dyn-row-meta,
+  .dyn-weather-feels,
+  .media-preview-title,
+  .colors-hex,
+  .gh-slot-user-login,
+  .gh-slot-user-name,
+  .gh-slot-repo-name,
+  .gh-slot-repo-lang,
+  .gh-slot-user-stats span,
+  .gh-slot-desc,
+  .weather-value,
+  .weather-hour-precip,
+  .weather-week-heading,
+  .password-result code,
+  .password-hint,
+  .help-trigger,
+  .help-row-desc,
+  .dyn-picker-hint,
+  .fourplay-subtitle,
+  .fourplay-tile-value,
+  .fourplay-tile-sub,
+  .fourplay-session-origin,
+  .fourplay-session-meta,
+  .fourplay-session-state,
+  .fourplay-route,
+  .fourplay-modal-note,
+  .fourplay-footer,
+  .fourplay-test-result,
+  .ext-modal-title,
+  .ext-modal-desc,
+  #confirm-modal .ext-modal-body,
+  .math-calc-result,
+  .define-phonetic,
+  .define-result li,
+  .dyn-pill,
+  .dyn-meter-detail,
+  .dyn-row-side,
+  .dyn-row-value,
+  .search-history-result .result-title
+) { unicode-bidi: plaintext; text-align: right; }
+
+[dir="rtl"] :is(.result-cite, .so-host, .image-source) { direction: ltr; }
+
+[dir="rtl"] .home-feed-card-date::before { display: inline-block; margin-inline: 0 0.375rem; }
+[dir="rtl"] .glance-ai-cite { direction: ltr; }
+
+:is(.result-title, .result-snippet, .image-title)[dir="auto"] { text-align: left; }
+html[dir="rtl"] :is(.result-title, .result-snippet, .image-title)[dir="auto"] { text-align: right; }
+html[dir="rtl"] #pagination .pagination-nav i { scale: -1 1; }
+html[dir="rtl"] .result-snippet:dir(ltr) { display: block; -webkit-line-clamp: none; }
+
+@media (max-width: 767px) {
+  html[dir="rtl"] :is(.help-tabs, .es-table-wrap) {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+  }
+}
+html[dir="rtl"] .help-container code { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .glance-ai .glance-ai-stream[data-state="error"] { unicode-bidi: normal; }
+[dir="rtl"] .glance-snippet pre { direction: ltr; text-align: left; }
+[dir="rtl"] .glance-snippet :not(pre) > code { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .gh-slot-desc { display: block; -webkit-line-clamp: none; line-clamp: none; }
+[dir="rtl"] :is(input:is([type="text"], [type="search"], [type="number"], :not([type])), textarea) { unicode-bidi: plaintext; text-align: right; }
+[dir="rtl"] .math-calc-keys { direction: ltr; }
+[dir="rtl"] .degoog-search-bar:is(#search-bar-home, #results-search-bar) .search-input[data-latin]:not(:focus, :placeholder-shown) {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent calc(100% - 1rem));
+  mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent calc(100% - 1rem));
+}
+[dir="rtl"] .search-icon { margin-inline: 0 0.75rem; }
+[dir="rtl"] .colors-toolbar { padding-inline: 0 1rem; }
+[dir="rtl"] .search-history-result .history-delete-btn { margin-inline: auto 0; }
+[dir="rtl"] .help-aliases { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .fourplay-hero-text { unicode-bidi: plaintext; text-align: center; }
+[dir="rtl"] .fourplay-section-head [data-show-tagalong] { direction: ltr; margin-inline: 0 auto; }

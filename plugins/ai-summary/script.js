@@ -603,6 +603,11 @@
     const { signal } = wiring;
     expandBtn?.addEventListener("click", () => applyExpand(true, true), { signal });
     collapseBtn?.addEventListener("click", () => applyExpand(false), { signal });
+    bodyEl?.addEventListener("focusin", ({ target: focused }) => {
+      if (!bodyEl.classList.contains("glance-ai-body--clamped") || !focused.matches(":focus-visible")) return;
+      applyExpand(true);
+      bodyEl.scrollTop = 0;
+    }, { signal });
     robot?.addEventListener("click", () => {
       if (target.dataset.state !== "done") return;
       if (squashed) return applyExpand(true);

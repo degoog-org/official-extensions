@@ -1,0 +1,167 @@
+#results-page .spine #results-header:has(.results-search-bar) {
+  padding: var(--space-4);
+}
+
+#main-home form[action*="/nojs/"] .spine-types:not(:has(.spine-type ~ .spine-type)) {
+  display: none;
+}
+
+#home-footer .home-footer-separator + a[href="/"] {
+  margin-inline-start: 0.25em;
+}
+
+#results-page .spine-page #at-a-glance:has(> .glance-box) {
+  padding: var(--pad);
+  border-radius: var(--r);
+  background: var(--bg-light);
+  font-size: 0.9375rem;
+}
+
+:root:root #results-page .spine-page #at-a-glance > .glance-box:not(.degoog-panel) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#results-list .image-grid > a.image-card {
+  display: block;
+  margin-bottom: 4px;
+  break-inside: avoid;
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  #results-page:has(.nojs-results-form) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #results-page:has(.nojs-results-form) > .spine {
+    display: contents;
+  }
+
+  #results-page:has(.nojs-results-form) > .spine::before {
+    content: none;
+  }
+
+  #results-page:has(.nojs-results-form) .spine #results-header {
+    display: flex;
+    order: 1;
+    padding: 0.75rem;
+    background: var(--col);
+    color: var(--col-ink);
+  }
+
+  #results-page:has(.nojs-results-form) .spine .spine-head {
+    display: flex;
+  }
+
+  #results-page:has(.nojs-results-form) .spine .results-logo {
+    display: block;
+    font-size: 1.375rem;
+  }
+
+  #results-page:has(.nojs-results-form) .spine .results-logo > * {
+    display: inline;
+  }
+
+  #results-page:has(.nojs-results-form) .spine .results-logo::before {
+    content: none;
+  }
+
+  #results-page:has(.nojs-results-form) .spine .spine-tools > a {
+    justify-content: flex-end;
+  }
+
+  #results-page:has(.nojs-results-form) .spine #results-search-bar {
+    display: flex;
+    min-height: var(--tap);
+  }
+
+  #results-page:has(.nojs-results-form) .spine .spine-bar-row {
+    display: flex;
+  }
+
+  #results-page:has(.nojs-results-form) .spine .spine-tools {
+    display: flex !important;
+    margin-inline-start: auto;
+  }
+
+  #results-page:has(.nojs-results-form) .spine-sheet > details {
+    order: 2;
+    padding: 0 0.75rem 0.75rem;
+    background: var(--col);
+    color: var(--col-ink);
+  }
+
+  #results-page:has(.nojs-results-form) .spine #results-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-inline-end: 1.5rem;
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  :root[dir="rtl"] #results-page:has(.nojs-results-form) .spine #results-tabs {
+    mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  #results-page:has(.nojs-results-form) .spine #results-tabs .results-tab {
+    flex: none;
+    min-width: 0;
+  }
+
+  #results-page:has(.nojs-results-form) .spine #results-tabs .results-tab.active {
+    scroll-margin-inline: 1.5rem;
+    scroll-initial-target: nearest;
+  }
+
+  #results-page:has(.nojs-results-form) > .spine-page {
+    order: 3;
+    min-width: 0;
+    padding-bottom: 1rem;
+  }
+
+  #results-page:has(.nojs-results-form) .spine-sheet > #sidebar-col {
+    order: 4;
+    width: auto;
+    margin: 0;
+    padding: 0.75rem;
+    background: var(--col);
+    color: var(--col-ink);
+  }
+}
+
+#results-page .spine-page #pagination,
+#results-page .spine-page #pagination .pagination-pages {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#results-page .spine-page #pagination .pagination-pages {
+  row-gap: var(--space-2);
+}
+
+#results-page #at-a-glance .skeleton-glance .skeleton-line {
+  background-image: linear-gradient(90deg, var(--bg) 25%, var(--bg-hover) 50%, var(--bg) 75%);
+}
+
+.spine-noscript {
+  display: none;
+}
+
+body:not(.nojs):has(#main-home, #results-tabs) .spine-noscript {
+  display: block;
+  margin: 0;
+  padding: 18vh var(--gutter) var(--space-8);
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-align: center;
+}

@@ -1,0 +1,27 @@
+#app :is(.degoog-input, .degoog-btn, .degoog-panel, .degoog-dropdown, .degoog-select-wrap select, .search-btn, .tools-date-apply, .ac-dropdown, .skeleton-feed-card),
+#app :is(.fourplay-logo, .fourplay-btn, .fourplay-refresh, .fourplay-test-result, .fourplay-session-clear),
+#app :is(.glance-ai-pop, .glance-ai-input-wrap--styled, .glance-ai-body .glance-snippet pre, .glance-ai-reply pre),
+#app :is(.apps-pocket-tile, .apps-pocket-tile-icon, .apps-pocket-launcher, .apps-pocket-panel),
+#app :is(.dyn-card, .dyn-picker, .dyn-select, .dyn-btn, .dyn-pill, .dyn-tile, .dyn-pick),
+#app :is(.es-card, .gh-slot-card, .image-search-strip, .image-search-command-pick),
+#app :is(.math-calc-expr, .math-calc-key, .qr-result .qr-image),
+#app :is(.imdb-movie-card, .imdb-movie-poster, .tmdb-accordion .tmdb-accordion, .tmdb-season-poster),
+#app :is(.voice-search-toast, .voice-search-stop, .voice-search-command-start),
+#app .command-result,
+#app .colors-boxes.boxes {
+  border-radius: var(--r);
+}
+
+#app :is(.glance-ai-cite, .glance-ai-rail-icon, .gh-slot-avatar, .image-search-strip-thumb, .image-search-strip-toggle, .image-search-strip-query, .colors-command .box .colors-hex, .dyn-thumb),
+#app .glance-ai-body .glance-snippet code,
+#app :is(.dyn-meter-track, .dyn-meter-fill, .dyn-wbar, .dyn-wtip) {
+  border-radius: var(--r-s);
+}
+
+#app :is(.tools-field, .tools-field-toggle) {
+  border-radius: var(--r);
+}
+
+#app .glance-ai-reply.glance-ai-user {
+  border-radius: var(--r) 0 var(--r) var(--r);
+}

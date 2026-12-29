@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "Cerca",
+    "clear": "Cancella la ricerca",
+    "refine": "Aggiungi parole"
+  },
+  "engines": {
+    "label": "Motori che hanno risposto",
+    "hide": "Escludi {engine}",
+    "show": "Conta di nuovo {engine}",
+    "without": "{shown} su {total} senza {engines}",
+    "silent": "{engine} non ha risposto",
+    "retry": "Riprova",
+    "share": "{count} motori su {total}",
+    "answered": "{count} motori su {total} hanno risposto",
+    "found": "Motori che hanno trovato questo",
+    "heard": "{count} motori hanno risposto"
+  },
+  "noscript": {
+    "text": "Questa pagina richiede JavaScript."
+  }
+}

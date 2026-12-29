@@ -1,0 +1,1113 @@
+#app .degoog-panel {
+  border-radius: var(--r);
+  box-shadow: none;
+}
+
+#app #results-main :is(.results-slot-panel, .results-slot-panel-body) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  font-size: 1rem;
+}
+
+#app #results-main :is(#at-a-glance, #slot-above-results) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0 0 var(--s6);
+}
+
+#app #results-main :is(#at-a-glance, #slot-above-results):empty {
+  display: none;
+}
+
+#app #results-main .degoog-panel--slot-title {
+  padding: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mark);
+}
+
+#app #results-main :is(.glance-box, .glance-ai).degoog-panel {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+#app #results-main .glance-box.degoog-panel {
+  background: var(--field);
+}
+
+#app #results-main .glance-box {
+  gap: 0.15rem;
+}
+
+#app #results-main .glance-box .glance-snippet {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+#app #results-main .glance-box .glance-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--mark);
+}
+
+#app #results-main .glance-box .glance-sources {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+#app .glance-ai-head {
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+#app .glance-ai-title {
+  gap: 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mark);
+}
+
+#app .glance-ai-sources-toggle {
+  min-height: var(--control);
+  padding-block: 0;
+  padding-inline: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tint-2);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+#app #results-main .glance-ai-body--clamped {
+  min-height: 0;
+  max-height: 3.5rem;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#app #results-main .glance-ai-body .glance-snippet :is(ul, ol) {
+  margin: 0;
+  padding-inline-start: 1.35rem;
+}
+
+#app #results-main .glance-ai-body .glance-ai-cite {
+  min-height: 1.25rem;
+  margin-block: 0;
+  font-size: 0.75rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+#app #results-main .glance-ai-body .glance-ai-cite-host {
+  font-size: 0.75rem;
+}
+
+#app #results-main .glance-ai-body .glance-snippet p {
+  line-height: 1.75rem;
+}
+
+#app #results-main .glance-ai-body .glance-snippet {
+  max-width: none;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+#app .glance-ai-key {
+  padding: 0;
+  background: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#app #results-main .glance-ai :is(.glance-ai-expand, .glance-ai-collapse) {
+  position: static;
+  transform: none;
+  align-self: flex-start;
+  width: auto;
+  min-height: var(--control);
+  margin: var(--s2) 0 0;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tint-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#app #results-main .glance-ai :is(.glance-ai-expand, .glance-ai-collapse):hover {
+  background: var(--field);
+}
+
+#app .glance-ai-rail-card {
+  border-radius: var(--r);
+  background: var(--tint-2);
+}
+
+#app .glance-ai-rail-card:hover {
+  background: var(--field);
+}
+
+#app :is(.glance-ai-chat-input, .glance-ai-input, .glance-ai-send, .glance-ai-chat textarea, .glance-ai-chat button) {
+  border-radius: var(--r);
+}
+
+#app :is(#at-a-glance, #slot-above-results) .command-result {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#app #results-main .command-result:is(.imdb-result, .weather-result) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--s4);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+#app #results-main .command-result.imdb-result {
+  display: block;
+}
+
+#app #results-main :is(.imdb-result, .tmdb-tab-panel)::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#app #results-main .tmdb-tab-bar {
+  contain: inline-size;
+  gap: var(--s5);
+  margin: 0 0 var(--s3);
+}
+
+#app #results-main .tmdb-tab-btn {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#app #results-main .imdb-hero {
+  display: contents;
+}
+
+#app #results-main .imdb-poster {
+  float: inline-start;
+  width: 10rem;
+  height: 15rem;
+  margin: 0;
+  margin-inline-end: var(--s4);
+  border-radius: var(--r);
+  background: var(--tint-2);
+}
+
+#app #results-main .imdb-hero-text {
+  display: flex;
+  flex-direction: column;
+}
+
+#app #results-main .imdb-title-link,
+#app #results-main .imdb-title {
+  order: -1;
+}
+
+#app #results-main .imdb-meta {
+  margin: 0 0 var(--s2);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+#app #results-main .imdb-title {
+  margin: 0 0 var(--s1);
+  font-size: 2rem;
+  font-stretch: 95%;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+#app #results-main .tmdb-tagline {
+  margin: 0 0 0.3rem;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mark);
+}
+
+#app #results-main .tmdb-crew {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+#app #results-main .tmdb-crew-label {
+  color: var(--ink-2);
+}
+
+#app #results-main .imdb-plot {
+  margin: var(--s2) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+#app #results-main .tmdb-accordion {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+#app #results-main .tmdb-accordion-summary {
+  clear: both;
+  min-height: var(--control);
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+#app #results-main .tmdb-accordion-meta {
+  margin-inline: auto 0;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+#app #results-main .tmdb-accordion-body {
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+
+#app #results-main .imdb-cast-scroll {
+  contain: inline-size;
+  margin: -4px;
+  padding: 4px;
+}
+
+#app #results-main .imdb-cast-strip {
+  gap: var(--s2);
+  padding-inline-end: 2.5rem;
+}
+
+#app #results-main .imdb-cast-card {
+  display: grid;
+  grid-template-columns: 2.5rem auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.55rem;
+  align-content: center;
+  width: auto;
+  padding: 0.3rem;
+  padding-inline-end: 0.75rem;
+  border-radius: var(--r);
+  background: var(--tint-2);
+  text-align: start;
+}
+
+#app #results-main .imdb-cast-photo-wrap {
+  grid-row: span 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: max(0px, calc(var(--r) - 4px));
+  overflow: hidden;
+  background: var(--field);
+}
+
+#app #results-main .imdb-cast-initial {
+  background: var(--field);
+  font-size: 1rem;
+  color: var(--mark);
+}
+
+#app #results-main .imdb-cast-card .imdb-cast-name {
+  align-self: end;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+#app #results-main .imdb-cast-character {
+  align-self: start;
+  padding: 0;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-result {
+  display: block;
+  container: weather / inline-size;
+}
+
+#app #results-main .weather-location {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mark);
+}
+
+#app #results-main .weather-hero {
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+#app #results-main .weather-hero-icon {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: none;
+  font-size: 2.5rem;
+  color: var(--mark);
+}
+
+#app #results-main .weather-temp {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+#app #results-main .weather-desc {
+  margin-inline-start: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 1;
+  color: var(--ink);
+}
+
+#app #results-main .weather-feels {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-now-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+  margin: 0;
+}
+
+#app #results-main .weather-now-item {
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+#app #results-main .weather-now-icon {
+  opacity: 1;
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-week-heading {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+#app #results-main .weather-week-hint {
+  margin-inline-start: 0.4rem;
+  opacity: 1;
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-week-wrap {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+#app #results-main .weather-week {
+  display: grid;
+  grid-template-columns: auto repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  column-gap: 0.35rem;
+  width: 100%;
+}
+
+#app #results-main .weather-week :is(thead, tbody) {
+  display: contents;
+}
+
+#app #results-main .weather-week :is(thead tr, .weather-week-row) {
+  display: grid;
+  grid-row: 1 / span 4;
+  grid-template-rows: subgrid;
+  align-items: center;
+  row-gap: 0.1rem;
+  padding-block: 0.45rem;
+}
+
+#app #results-main .weather-week thead tr {
+  grid-column: 1;
+  padding-inline-end: 0.25rem;
+}
+
+#app #results-main .weather-week thead th {
+  padding: 0;
+  border: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: start;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+#app #results-main .weather-week-row {
+  justify-items: center;
+  padding-inline: 0.15rem;
+  border-radius: var(--r);
+  background: var(--tint-2);
+}
+
+#app #results-main .weather-week-row:hover {
+  background: var(--field);
+}
+
+#app #results-main .weather-week-row td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+
+#app #results-main .weather-day-precip {
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-hourly {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  contain: inline-size;
+  margin-top: 0.4rem;
+  padding: 3px;
+}
+
+#app #results-main .weather-hour-card {
+  flex: 1 0 4.25rem;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--field);
+}
+
+#app #results-main .weather-hour-time {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+#app #results-main .weather-hour-precip {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+@container weather (max-width: 30rem) {
+  #app #results-main .weather-now-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #app #results-main .weather-desc {
+    display: block;
+    margin: 0.35rem 0 0;
+    line-height: 1.3;
+  }
+
+  #app #results-main .weather-week {
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: none;
+    justify-content: space-between;
+    gap: 0.2rem 0.5rem;
+  }
+
+  #app #results-main .weather-week :is(thead tr, .weather-week-row) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: subgrid;
+    grid-template-rows: none;
+    padding: 0.35rem 0.75rem;
+  }
+
+  #app #results-main .weather-week thead th:last-child,
+  #app #results-main .weather-week-row .weather-day-precip {
+    justify-self: end;
+  }
+
+  #app #results-main .weather-week-row .weather-day-precip {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25em;
+    width: 4em;
+  }
+
+  #app #results-main .weather-week thead th:is(:first-child, :nth-child(3)) {
+    justify-self: center;
+  }
+
+  #app #results-main .weather-day {
+    min-width: 2.5rem;
+    text-align: start;
+  }
+}
+
+@media (max-width: 40rem) {
+  #app #results-main .imdb-poster {
+    width: 4.25rem;
+    height: 6.375rem;
+    margin-inline-end: var(--s3);
+  }
+
+  #app #results-main .imdb-plot {
+    clear: both;
+  }
+
+  #app #results-main .imdb-title {
+    font-size: 1.5rem;
+  }
+
+}
+
+#app #results-main .imdb-title-link .imdb-filmography-title {
+  margin: 0 0 var(--s1);
+  font-size: 1.5rem;
+  font-stretch: 95%;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+#app #results-main .imdb-section-heading {
+  clear: both;
+  margin: 0 0 var(--s2);
+  padding-top: var(--s5);
+}
+
+#app #results-main .imdb-filmography-scroll {
+  contain: inline-size;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+[dir="rtl"] #app #results-main .imdb-filmography-scroll {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+}
+
+#app #results-main .imdb-filmography-strip {
+  padding-inline-end: 2.5rem;
+}
+
+#app #results-main .tmdb-accordion {
+  padding-top: 1.25rem;
+}
+
+#app #results-main #at-a-glance:has(+ #slot-above-results:not(:empty)) {
+  margin-bottom: var(--s3);
+}
+
+#app #results-main :is(.define-result, .math-calc, .math-widget),
+#app #results-main .results-slot-panel:has(.gh-slot-result) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--s3) var(--s4) var(--s4);
+  border-radius: var(--r);
+  background: var(--tint);
+}
+
+#app #results-main .define-word {
+  margin: 0;
+  color: var(--mark);
+}
+
+#app #results-main .define-meaning:last-child {
+  margin-bottom: 0;
+}
+
+#app #results-main .math-calc-expr {
+  padding: 0;
+  background: none;
+}
+
+#app #results-main .math-calc-result {
+  padding: 0;
+}
+
+#app #results-main .math-calc-key {
+  min-height: var(--field-h);
+  padding: 0;
+  border-radius: var(--r-s);
+  background: var(--field);
+}
+
+#app #results-main .math-calc-key:hover {
+  background: var(--tint-2);
+}
+
+#app #results-main .math-calc-eq,
+#app #results-main .math-calc-eq:hover {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+#app :is(.degoog-btn--primary, .tools-date-apply, .media-preview-visit, .dyn-btn--primary, .es-tab--on, .tools-option.active.degoog-menu-item--primary) {
+  color: var(--on-mark);
+}
+
+#app #results-main .results-slot-panel:has(.gh-slot-result) .results-slot-panel-title {
+  margin: 0 0 var(--s2);
+  padding: 0;
+}
+
+#app #results-main .results-slot-panel:has(.gh-slot-result) .results-slot-panel-body {
+  padding: 0;
+}
+
+#app #results-main .gh-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s3);
+  overflow: visible;
+  padding: 0;
+}
+
+#app #results-main .gh-slot-grid > :only-child {
+  grid-column: 1 / -1;
+}
+
+#app #results-main .gh-slot-card {
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  border-radius: var(--r-s);
+  background: var(--field);
+}
+
+#app #results-main .gh-slot-card:hover {
+  background: var(--tint-2);
+}
+
+#app #results-main :is(.gh-slot-repo-name, .gh-slot-user-name, .gh-slot-user-login) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#app #results-main .gh-slot-repo {
+  container-type: inline-size;
+}
+
+@container (max-width: 17rem) {
+  #app #results-main .gh-slot-repo-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  #app #results-main .gh-slot-repo-head .gh-slot-avatar {
+    grid-row: 1 / span 2;
+  }
+
+  #app #results-main .gh-slot-repo-meta {
+    display: contents;
+  }
+
+  #app #results-main .gh-slot-repo-name {
+    grid-column: 2 / -1;
+  }
+
+  #app #results-main .gh-slot-repo-lang {
+    grid-area: 2 / 2;
+  }
+
+  #app #results-main .gh-slot-repo-head .gh-slot-stars {
+    grid-area: 2 / 3;
+  }
+}
+
+@media (max-width: 40rem) {
+  #app #results-main .gh-slot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#app #results-main .weather-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s6);
+  align-content: start;
+}
+
+#app #results-main .weather-result > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#app #results-main .weather-result > .weather-hero {
+  grid-column: 1;
+  align-self: center;
+}
+
+#app #results-main .weather-result > .weather-now-grid {
+  grid-column: 2;
+  align-self: center;
+  margin-bottom: var(--s3);
+}
+
+@media (max-width: 767px) {
+  #app #results-main .weather-result > :is(.weather-hero, .weather-now-grid) {
+    grid-column: 1 / -1;
+  }
+
+  #app #results-main .weather-now-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#app #results-main .glance-ai .glance-ai-input {
+  background: var(--field);
+}
+
+#app #results-main .glance-ai :is(.glance-snippet, .glance-ai-reply) pre {
+  margin-top: var(--s3);
+  background: var(--tint-2);
+}
+
+#app #results-main .glance-ai :is(.glance-snippet, .glance-ai-reply) :not(pre) > code {
+  background: var(--tint-2);
+}
+
+#app #results-main .glance-ai .glance-ai-cite {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-radius: min(var(--r-s), 4px);
+}
+
+#app .apps-pocket-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+#app .apps-pocket-tile {
+  min-width: 0;
+}
+
+#app .apps-pocket-tile-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#app #results-main .glance-ai-body .glance-ai-cite:is(:hover, .glance-ai-cite--open) {
+  background: var(--tint-2);
+}
+
+#app #results-main .glance-ai :is(.glance-ai-cite, .glance-snippet a, .glance-ai-reply a):focus-visible {
+  outline: 0;
+  border-radius: min(var(--r-s), 4px);
+  background: var(--mark);
+  box-shadow: -1px 0 0 var(--mark), -2px 0 0 var(--mark);
+  color: var(--on-mark);
+}
+
+[dir="rtl"] #app #results-main .glance-ai :is(.glance-ai-cite, .glance-snippet a, .glance-ai-reply a):focus-visible {
+  box-shadow: 1px 0 0 var(--mark), 2px 0 0 var(--mark);
+}
+
+#app #results-main .glance-ai .glance-ai-cite:focus-visible :is(.glance-ai-cite-host, .glance-ai-cite-more) {
+  color: var(--on-mark);
+}
+
+@media (forced-colors: active) {
+  #app #results-main .glance-ai :is(.glance-ai-cite, .glance-snippet a, .glance-ai-reply a):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
+}
+
+#app #results-main .command-result.imdb-result:has(> .tmdb-tabs) {
+  padding-top: var(--s2);
+}
+
+#app #results-main .glance-ai-body--clamped {
+  min-height: 3.5rem;
+}
+
+#app #results-main .colors-style.degoog-input {
+  height: 2.75rem;
+  background-color: var(--field);
+}
+
+#app #results-main .colors-command .box .colors-lock {
+  inset: 50% auto auto 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-s);
+  translate: -50% -50%;
+  font-size: 16px;
+}
+
+#app #results-main .help-hint code {
+  padding: 0;
+  background: none;
+  font-weight: 600;
+}
+
+#app #main-home .dyn-root :is(.dyn-card-type, .dyn-weather-place, .dyn-weather-feels, .dyn-wtip, .dyn-wlabel, .dyn-pill, .dyn-row-side, .dyn-row-meta, .dyn-meter-label, .dyn-meter-detail, .dyn-meter-value, .dyn-bar-name),
+#app #results-main .dyn-root :is(.dyn-card-type, .dyn-weather-place, .dyn-weather-feels, .dyn-wtip, .dyn-wlabel, .dyn-pill, .dyn-row-side, .dyn-row-meta, .dyn-meter-label, .dyn-meter-detail, .dyn-meter-value, .dyn-bar-name) {
+  font-size: max(12px, 0.75rem);
+}
+
+#app #results-layout :is(.glance-ai-cite .glance-ai-cite-host, .imdb-cast-card .imdb-cast-character, .degoog-result--thumb .degoog-result--video-duration, .es-chip, .help-hint code, th) {
+  font-size: max(12px, 0.75rem);
+}
+
+#app #results-main :is(.help-panel-card, .help-tab, .help-tab-count, .es-chip) {
+  border-radius: var(--r-s);
+}
+
+#app #results-main .es-tab {
+  border-radius: var(--r);
+}
+
+#app #results-main :is(.speedtest-bar, .speedtest-bar-fill) {
+  border-radius: min(var(--r), 3px);
+}
+
+@media (max-width: 600px) {
+  #app #results-main .help-tab.active {
+    border-radius: 0;
+  }
+}
+
+#app .glance-box .skeleton-glance .skeleton-line {
+  background: linear-gradient(90deg, var(--field-2) 25%, var(--bg) 50%, var(--field-2) 75%);
+  background-size: 200% 100%;
+}
+
+#app #results-page #results-layout:not(.media-mode):has(#engine-stats) > #results-main {
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  #app #results-main .es-table-wrap {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  [dir="rtl"] #app #results-main .es-table-wrap {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  #app #results-main .es-table .es-engine {
+    box-sizing: border-box;
+    width: calc(100vw - 2 * var(--edge) - 7.5rem);
+    max-width: calc(100vw - 2 * var(--edge) - 7.5rem);
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  #app #results-main .es-table .es-name {
+    max-width: calc(100% - 8px - 0.5rem);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #app #results-main .es-table :is(th, td):last-child {
+    padding-inline-end: 2.5rem;
+  }
+}
+
+
+#app #results-main .glance-ai-stream:has(> .glance-ai-retry) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s3);
+}
+
+#app #results-main .glance-ai-retry {
+  margin: 0;
+}
+
+#app #results-main .qr-image {
+  box-sizing: border-box;
+  width: 18rem;
+  max-width: 100%;
+  height: auto;
+  padding: 16px;
+  background: #fff;
+}
+
+#app #results-main .weather-week tbody .weather-hourly-row {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#app #results-main .weather-hourly-row .weather-hourly-cell {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--r);
+}
+
+#app #results-main .weather-hourly-cell .weather-hourly-scroll {
+  contain: inline-size;
+}
+
+@container weather (min-width: 30.01rem) {
+  #app #results-main .weather-week tbody .weather-hourly-row {
+    order: 1;
+    margin-top: 0.35rem;
+  }
+
+}
+
+#app #results-main .weather-hourly-strip .weather-hour-card {
+  flex: none;
+  width: 3.75rem;
+  min-width: 3.75rem;
+}
+
+#app #results-main .weather-hourly-row .weather-hourly-cell {
+  padding: var(--s2) !important;
+}
+
+#app #results-main .tmdb-tab-btn--active {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+#app #results-main .tmdb-tab-btn--active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--mark);
+}
+
+#app #results-main .glance-ai .glance-ai-input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+
+#app #results-main :is(.glance-box, .glance-ai) .glance-sources {
+  unicode-bidi: isolate;
+}
+
+@container weather (min-width: 30.01rem) {
+  #app #results-main .weather-result .weather-now-grid {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
+@container weather (max-width: 40rem) {
+  #app #results-main .weather-result > .weather-now-grid {
+    grid-column: 1 / -1;
+  }
+}
+
+#app #results-main .weather-week tbody .weather-week-row.weather-row-expanded {
+  background: var(--field);
+}
+
+#app #results-main .weather-result .weather-hourly-row .weather-hourly-cell {
+  border: 0;
+}
+
+#app #results-main .command-result.qr-result {
+  padding-top: 0;
+}
+
+#app #results-main .qr-result .qr-label {
+  margin-top: 0;
+}
+
+#app #results-main .uuid-row .uuid-value {
+  border: 0;
+  background: var(--field);
+}
+
+#app #results-main .help-container .help-panel-card {
+  border: 0;
+  background: var(--field);
+}
+
+#app #results-main .help-container .help-tab-count {
+  border: 0;
+  background: var(--field);
+}
+
+#app #results-main .help-container .help-search-wrap {
+  box-shadow: none;
+}
+
+#app #results-page #results-layout:not(.media-mode):has(#engine-stats) {
+  column-gap: 0;
+}
+
+@media (max-width: 767px) {
+  #app #results-main .es-table .es-engine {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    column-gap: 0.5rem;
+    align-content: center;
+    align-items: start;
+  }
+
+  #app #results-main .es-table .es-engine .es-dot {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: calc(0.5lh - 4px);
+  }
+
+  #app #results-main .es-table .es-engine > :not(.es-dot) {
+    grid-column: 2;
+    max-width: none;
+  }
+}

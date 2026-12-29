@@ -1,0 +1,106 @@
+#app #results-tabs {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+#app #results-tabs:is([data-fade="start"], [data-fade="both"]),
+#app #results-tabs:is([data-fade="end"], [data-fade="both"]) {
+  --fade-to: to right;
+  mask-image: linear-gradient(var(--fade-to), transparent var(--fade-start-clear, 0px), #000 var(--fade-start-solid, 0px), #000 calc(100% - var(--fade-end-solid, 0px)), transparent calc(100% - var(--fade-end-clear, 0px)));
+}
+
+html[dir="rtl"] #app #results-tabs[data-fade] {
+  --fade-to: to left;
+}
+
+#app #results-tabs:is([data-fade="start"], [data-fade="both"]) {
+  --fade-start-clear: calc(var(--edge) - var(--s2));
+  --fade-start-solid: calc(var(--edge) + var(--s6));
+}
+
+#app #results-tabs:is([data-fade="end"], [data-fade="both"]) {
+  --fade-end-clear: calc(var(--edge) - var(--s2));
+  --fade-end-solid: calc(var(--edge) + var(--s6));
+}
+
+#app #results-tabs .tools-wrap {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 1;
+  flex: none;
+  align-self: stretch;
+  padding-inline-start: var(--s2);
+  background: var(--bg);
+}
+
+#app #results-tabs .tools-wrap::before,
+#app #results-tabs .tools-wrap::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--s6);
+  height: auto;
+  translate: none;
+  transform: none;
+  pointer-events: none;
+}
+
+#app #results-tabs .tools-wrap::before {
+  inset-inline: auto 100%;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+#app #results-tabs .tools-wrap::after {
+  inset-inline: 100% auto;
+  width: var(--edge);
+  background: var(--bg);
+  box-shadow: 2px 0 0 var(--bg);
+}
+
+html[dir="rtl"] #app #results-tabs .tools-wrap::after {
+  box-shadow: -2px 0 0 var(--bg);
+}
+
+html[dir="rtl"] #app #results-tabs .tools-wrap::before {
+  background: linear-gradient(to left, transparent, var(--bg));
+}
+
+#app #results-tabs .results-tab:has(+ .tools-wrap) {
+  margin-inline-end: var(--s3);
+}
+
+html[dir="rtl"] #app #pagination .pagination-nav i {
+  scale: -1 1;
+}
+
+#app #results-page #results-tabs.spread-bare {
+  display: none;
+}
+
+#app #results-page:has(> #results-tabs.spread-bare) #results-layout {
+  padding-top: 1.5rem;
+}
+
+#app #results-page:has(> #results-tabs.spread-bare) #results-list > .command-result:is(.help-container, .command-uuid, .command-speedtest, .password-result, .es-command, [class="command-result"]),
+#app #results-page:has(> #results-tabs.spread-bare) #results-list .colors-toolbar,
+#app #results-page:has(> #results-tabs.spread-bare) #results-list .ip-row:first-child {
+  padding-top: 0;
+}
+
+#app #results-page #results-list .help-container .help-search-wrap {
+  background: var(--field);
+}
+
+#app #results-page #results-list .command-uuid :is(.uuid-value, .uuid-copy) {
+  border-radius: var(--r);
+}
+
+#app #results-page:has(> #results-tabs.spread-bare) #sidebar-col {
+  padding-block: 0;
+}
+
+#app #results-page #results-list .command-result[class="command-result"] > :first-child,
+#app #results-page #results-list .password-result > :first-child {
+  margin-top: 0;
+}
