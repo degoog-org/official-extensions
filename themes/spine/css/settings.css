@@ -31,7 +31,7 @@
   border-radius: var(--field-r);
 }
 
-:is(.settings-page, .ext-modal) :is(.degoog-btn, .filter-tab, .store-thumb) {
+:is(.settings-page, .ext-modal) :is(.degoog-btn, .filter-tab) {
   border-radius: var(--chip-r);
 }
 
@@ -313,10 +313,6 @@
 .ext-card-actions .ext-configured-badge {
   width: 0.5rem;
   padding-inline: 0;
-}
-
-.settings-page .store-actions .store-icon-btn:last-child {
-  margin-inline-end: -0.75rem;
 }
 
 .store-repo-grid:has(> .store-repo:only-child) {

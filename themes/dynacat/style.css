@@ -10,6 +10,8 @@
   --degoog-search-bar-radius: 5px;
 
   --dc-radius: 5px;
+  --store-card-radius: var(--dc-radius);
+  --store-control-radius: var(--dc-radius);
   --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas,
     "Liberation Mono", Menlo, monospace;
 }

@@ -7,6 +7,8 @@
 }
 
 :root {
+  --store-card-radius: 0;
+  --store-control-radius: 0;
   --primary: #1b1a17;
   --primary-hover: #6b6860;
   --primary-rgb: 27, 26, 23;

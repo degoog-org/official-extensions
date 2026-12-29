@@ -364,10 +364,6 @@
   }
 }
 
-:root:root .settings-page-body .store-actions > .store-btn-uninstall {
-  margin-inline-end: -0.4375rem;
-}
-
 :root:root .settings-page-body .settings-row :is(input.degoog-input:not([type="checkbox"]):not([type="radio"]), select.degoog-input) {
   min-height: 2.75rem;
 }
@@ -388,7 +384,7 @@
   padding-block: var(--s4);
 }
 
-:root:root .settings-page-body :is(.store-updates-toggle, .store-updates-list, .store-card, .store-repo-card, .store-thumb) {
+:root:root .settings-page-body :is(.store-updates-toggle, .store-updates-list, .store-card, .store-repo-card) {
   border-radius: var(--r);
 }
 

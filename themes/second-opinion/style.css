@@ -78,6 +78,8 @@
   --r-small: min(var(--r), 0.25rem);
   --degoog-search-bar-radius: var(--r);
   --radius-md: var(--r-in);
+  --store-card-radius: var(--r);
+  --store-control-radius: var(--r-in);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

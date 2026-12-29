@@ -77,7 +77,6 @@ input:checked + :is(.degoog-toggle, .toggle-slider)::after { inset-inline: 0.187
 .degoog-toggle-wrap--transparent { padding-inline: 0; }
 .settings-row .degoog-toggle-wrap { margin-inline-end: 0; }
 .ext-card-actions:has(> .shortcut-recorder):not(:has(> .engine-toggle)) { padding-inline-end: 3.25rem; }
-.store-card-foot .store-actions .store-icon-btn:last-child { margin-inline-end: -0.6875rem; }
 .degoog-btn { padding-inline: 1rem; }
 
 .ext-card-info,

@@ -4,6 +4,8 @@
   --r: 12px;
   --chip-r: min(var(--r), 10px);
   --field-r: min(var(--r), 16px);
+  --store-card-radius: var(--r);
+  --store-control-radius: var(--chip-r);
   --inset: calc(var(--r) * 0.5);
   --space-1: 0.25rem;
   --space-2: 0.5rem;

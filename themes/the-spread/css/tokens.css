@@ -43,6 +43,8 @@
   --r-s: min(var(--r), 8px);
   --degoog-search-bar-radius: var(--r);
   --radius-md: var(--r);
+  --store-card-radius: var(--r);
+  --store-control-radius: var(--r);
   --edge: clamp(1rem, 3.4vw, 3rem);
   --s1: 0.25rem;
   --s2: 0.5rem;
