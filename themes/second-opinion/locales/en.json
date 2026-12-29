@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "Search",
+    "clear": "Clear search",
+    "refine": "Add words"
+  },
+  "engines": {
+    "label": "Engines that answered",
+    "hide": "Leave {engine} out",
+    "show": "Count {engine} again",
+    "without": "{shown} of {total} without {engines}",
+    "silent": "{engine} did not answer",
+    "retry": "Retry",
+    "share": "{count} of {total} engines",
+    "answered": "{count} of {total} engines answered",
+    "found": "Engines that found this",
+    "heard": "{count} engines answered"
+  },
+  "noscript": {
+    "text": "This page needs JavaScript."
+  }
+}

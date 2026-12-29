@@ -1,0 +1,30 @@
+<form action="/search" method="get" id="search-form-home" class="search-form">
+  <div class="search-bar degoog-search-bar" id="search-bar-home">
+    <input type="text" class="search-input" id="search-input" data-refine="{{t:spine.refine}}" name="q" autocomplete="off" dir="auto" placeholder="{{t:settings-page.server.group-search}}" aria-label="{{t:nojs.search-label}}" />
+    <div class="ac-dropdown" id="ac-dropdown-home"></div>
+    <div id="search-bar-actions-home" class="search-bar-actions"></div>
+    <button type="submit" class="spine-go" id="btn-search" aria-label="{{t:settings-page.server.group-search}}">
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="spine-home-row">
+    <div class="spine-types" role="group" aria-label="{{t:settings-page.ext-filter.types-aria}}">
+      <button type="button" class="spine-type" data-type="web" aria-pressed="true">{{t:search-templates.tabs.web}}</button>
+    </div>
+    <div class="button-row">
+      <button type="button" class="search-btn lucky-btn" id="btn-lucky">
+        <span class="lucky-default">{{t:index-templates.search.feeling-lucky}}</span>
+        <div class="lucky-slot">
+          <div class="lucky-slot-inner" id="lucky-slot-inner">
+            <span>{{t:index-templates.search.feeling-lucky}}</span>
+            <span class="lucky-alt">{{t:index-templates.search.feeling-curious}}</span>
+            <span class="lucky-alt">{{t:index-templates.search.feeling-adventurous}}</span>
+            <span class="lucky-alt">{{t:index-templates.search.feeling-playful}}</span>
+            <span class="lucky-alt">{{t:index-templates.search.feeling-stellar}}</span>
+            <span class="lucky-alt">{{t:index-templates.search.feeling-trendy}}</span>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</form>

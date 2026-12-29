@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="__LANG_ATTR__" __THEME_ATTRS__ __RTL_SUPPORT__>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="{{t:app.description}}" />
+    <link
+      rel="icon"
+      href="/public/favicon/favicon.ico?v=__APP_VERSION__"
+      type="image/x-icon"
+    />
+    <link
+      rel="manifest"
+      href="/public/favicon/site.webmanifest"
+      crossorigin="use-credentials"
+    />
+    <link
+      rel="search"
+      type="application/opensearchdescription+xml"
+      title="{{t:app.title}}"
+      href="/opensearch.xml"
+    />
+    <title>{{t:app.title}}</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        var r = document.documentElement;
+        if (t === "light") r.setAttribute("data-theme", "light");
+        else if (t === "dark") r.setAttribute("data-theme", "dark");
+        else {
+          var m = window.matchMedia("(prefers-color-scheme: dark)");
+          r.setAttribute("data-theme", m.matches ? "dark" : "light");
+        }
+      })();
+    </script>
+    <link
+      rel="preload"
+      href="__THEME_PATH__/fonts/atkinson-hyperlegible-next.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="modulepreload" href="/public/app.js?v=__APP_VERSION__" />
+    <link
+      rel="stylesheet"
+      href="/public/themes/degoog-theme/style.css?v=__APP_VERSION__"
+    />
+    __THEME_CSS__
+    <link rel="stylesheet" href="__THEME_PATH__/css/shell.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/results.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/voices.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/images.css" />
+    __PLUGIN_ASSETS__
+    <link rel="stylesheet" href="__THEME_PATH__/css/plugins.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/feeds.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/panels.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/states.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/phone.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/rtl.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/motion.css" />
+    <link rel="stylesheet" href="__THEME_PATH__/css/nojs.css" />
+    __CUSTOM_CSS__
+    <script type="module" src="/public/app.js?v=__APP_VERSION__"></script>
+    <script type="module" src="__THEME_PATH__/js/kit.js"></script>
+    <script src="__THEME_PATH__/js/engines.js" defer></script>
+    <script src="__THEME_PATH__/js/names.js" defer></script>
+    <script src="__THEME_PATH__/js/field.js" defer></script>
+    <link rel="expect" href="#so-ready" blocking="render" />
+  </head>
+  <body __BODY_CLASS__>
+    <noscript>
+      <p class="so-noscript">
+        <strong>{{t:noscript.text}}</strong>
+      </p>
+      <style>
+        body:not(.nojs) :is(#home-search, #media-preview-panel),
+        body:not(.nojs) #results-header::after { display: none !important; }
+      </style>
+    </noscript>
+    __PAGE_CONTENT__ __THEME_TEMPLATES__
+    <script>
+      (function () {
+        var spots = {
+          "degoog-home-header": "header",
+          "degoog-home-logo": "home-logo",
+          "degoog-home-search": "home-search",
+          "degoog-search-header": "results-header",
+        };
+        Object.keys(spots).forEach(function (id) {
+          var spot = document.getElementById(spots[id]);
+          var templates = document.querySelectorAll("template#" + id);
+          if (!spot || !templates.length) return;
+          spot.innerHTML = templates[templates.length - 1].innerHTML;
+          templates.forEach(function (template) {
+            template.remove();
+          });
+        });
+        var field = document.getElementById("results-search-input");
+        if (field) field.value = new URLSearchParams(location.search).get("q") || "";
+      })();
+    </script>
+    <span id="so-ready" hidden></span>
+  </body>
+</html>

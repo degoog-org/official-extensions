@@ -1,0 +1,465 @@
+:root:root :is(.settings-nav-item, .degoog-panel, .degoog-input, .degoog-select, .degoog-btn, .filter-bar, .filter-tab, .degoog-dropdown, .degoog-badge, .degoog-search-bar--square-advanced, .degoog-modal, .modal-content, .ext-card, .degoog-toggle, .toggle-slider) {
+  border-radius: var(--r);
+}
+
+:root:root :is(.degoog-checkbox, .degoog-menu-item, .degoog-badge) {
+  border-radius: var(--r-s);
+}
+
+:root:root .settings-page-body :is(.btn--primary, .degoog-btn--primary, .settings-save, .settings-auth-submit) {
+  color: var(--on-mark);
+}
+
+:root:root .settings-page-body .filter-tabs {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+:root:root[dir="rtl"] .settings-page-body .filter-tabs {
+  mask-image: linear-gradient(to left, #000 calc(100% - 1.5rem), transparent);
+}
+
+:root:root .settings-page-body :is(.ext-card-actions, .ext-advanced-header) .degoog-toggle-wrap {
+  padding-inline-end: 0;
+}
+
+:root:root .settings-page-body .ext-card-actions {
+  justify-content: flex-start;
+}
+
+:root:root .settings-page-body .ext-card-actions > .degoog-toggle-wrap {
+  margin-inline-start: auto;
+}
+
+:root:root .settings-page-body .ext-card-actions .ext-configured-badge {
+  padding-inline: 0;
+}
+
+:root:root .settings-page-body .ext-card:has(.ext-card-actions > .degoog-drag-handle:only-child) {
+  position: relative;
+}
+
+:root:root .settings-page-body .ext-card-actions:has(> .degoog-drag-handle:only-child) {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  inset-inline-end: var(--s4);
+  width: auto;
+}
+
+:root:root .settings-page-body :is(.ext-group-label, .settings-accordion-group-heading) {
+  font-size: 1rem;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root:root .settings-page-body .ext-group + .ext-group .ext-group-label {
+  margin-top: var(--s4);
+}
+
+:root:root .settings-page-body .ext-advanced-section {
+  border-top-width: 1px;
+}
+
+:root:root .settings-page-body .ext-modal-footer {
+  padding-bottom: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  :root:root .settings-page-body .settings-nav-mobile {
+    margin-top: var(--s2);
+  }
+
+  :root:root .settings-page-body .settings-tab-select {
+    height: 2.75rem;
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+
+:root:root .settings-page-body .settings-group > .settings-row + .settings-row {
+  border-top: 1px solid var(--bg);
+}
+
+:root:root .settings-page-body .settings-row-label {
+  font-weight: 600;
+}
+
+:root:root .settings-page-body .favicon-shape-option {
+  opacity: 1;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-radius: var(--r);
+}
+
+:root:root .settings-page-body .favicon-shape-option.is-active {
+  outline-color: var(--mark);
+}
+
+:root:root .settings-page-body .favicon-shape-option:focus-visible {
+  outline-color: var(--ink);
+}
+
+:root:root .settings-page-body .store-repo-grid > .store-repo:only-child {
+  grid-column: 1 / -1;
+}
+
+:root:root .settings-page-body .settings-auth-form :is(.settings-auth-input, .settings-auth-submit) {
+  height: 2.75rem;
+  min-height: 0;
+  padding-block: 0;
+}
+
+:root:root .settings-page-body .settings-auth-input:is(:focus, :focus-visible) {
+  border-color: transparent;
+  outline-offset: -3px;
+}
+
+:root:root .degoog-wizard .degoog-wizard__title {
+  font-family: inherit;
+}
+
+:root:root .degoog-wizard .degoog-wizard__skip {
+  margin-inline-start: -0.75rem;
+}
+
+#app #not-found-robot {
+  position: relative;
+  left: -1.4em;
+}
+
+@media (max-width: 479px) {
+  #app #not-found-robot {
+    font-size: min(0.75rem, 2.75vw);
+  }
+}
+
+:root:root .settings-page-body :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"])) {
+  width: 2.5rem;
+  height: 1.5rem;
+  border-radius: 1rem;
+  background: var(--ink-3);
+}
+
+:root:root .settings-page-body :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"]))::after {
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0;
+  background: var(--field);
+}
+
+:root:root .settings-page-body input:checked + :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"])) {
+  background: var(--mark);
+}
+
+:root:root .settings-page-body input:checked + :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"]))::after {
+  left: calc(100% - 1.3125rem);
+  background: var(--on-mark);
+}
+
+:root:root .settings-page-body .filter-bar {
+  box-shadow: none;
+}
+
+:root:root .settings-page-body .filter-bar :is(.degoog-input, button:not(.filter-tab)) {
+  height: 2.75rem;
+  min-height: 2.75rem;
+}
+
+:root:root .settings-page-body .settings-nav-search {
+  background: var(--field);
+}
+
+:root:root .settings-page-body .degoog-btn {
+  min-height: 2.5rem;
+}
+
+:root:root .settings-page-body :is(.settings-badge, .degoog-badge, [class*="experimental"]) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root:root .settings-page-body .filter-bar-wrap {
+  padding-block: var(--s2);
+}
+
+:root:root .settings-page-body .ext-modal-body .ext-field {
+  border-top-width: 1px;
+}
+
+:root:root .settings-page-body .ext-modal-body .ext-field-range {
+  width: 100%;
+  margin-inline: 0;
+}
+
+:root:root .settings-page-body .store-group-title {
+  font-size: 1rem;
+}
+
+:root:root .settings-page-body .store-panel-body .btn--secondary {
+  padding-inline: var(--s4);
+}
+
+:root:root .settings-page-body .api-playground-op-body .api-playground-actions {
+  padding-top: 0;
+}
+
+:root:root .settings-page-body .api-playground-op-body .api-playground-response {
+  margin-top: var(--s4);
+}
+
+@media (max-width: 767px) {
+  :root:root .settings-page-body .api-playground-summary {
+    white-space: normal;
+  }
+}
+
+:root:root .settings-page-body .ext-field-multiselect-chip {
+  color: var(--ink);
+}
+
+:root:root .settings-page-body .settings-nav-search {
+  margin-bottom: var(--s3);
+}
+
+:root:root .settings-page-body .filter-bar {
+  padding: var(--s4) var(--s4) var(--s2);
+}
+
+:root:root .settings-page-body .filter-bar :is(select.degoog-select, .degoog-select-wrap, .filter-toggle, .store-repo-filter-btn) {
+  height: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--r);
+}
+
+:root:root .settings-page-body .filter-bar .filter-toggle {
+  justify-content: center;
+  gap: 0;
+}
+
+:root:root .settings-page-body .degoog-drag-handle {
+  margin-inline-end: -0.25rem;
+}
+
+:root:root .settings-page-body .settings-row .degoog-toggle-wrap,
+:root:root .settings-page-body .settings-row.degoog-toggle-wrap {
+  padding-inline-end: 0;
+}
+
+:root:root .settings-page-body .settings-row .degoog-toggle {
+  margin-inline-end: 0;
+}
+
+:root:root .settings-page-body .settings-row .btn:has(+ *),
+:root:root .settings-page-body .settings-page-actions > .degoog-btn {
+  padding-inline: var(--s4);
+}
+
+:root:root .settings-page-body .favicon-shape-options {
+  padding-inline: 0.25rem;
+}
+
+:root:root .settings-page-body .settings-section > .settings-desc + .settings-page-actions {
+  padding-top: var(--s2);
+}
+
+:root:root .settings-page-body .ext-card-actions:has(.shortcut-reset):not(:has(.degoog-toggle-wrap)) {
+  padding-inline-end: 4rem;
+}
+
+:root:root .settings-page-body .ext-card-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root:root .settings-page-body :is(.api-playground-op-body, .api-playground) :is(input:not([type="checkbox"]):not([type="radio"]), select, .degoog-btn),
+:root:root .settings-page-body .settings-section :is(.api-playground-filter, .api-playground-source) :is(input, select) {
+  min-height: 2.75rem;
+}
+
+:root:root .settings-page-body .api-playground-op.open .api-playground-op-toggle,
+:root:root .settings-page-body .api-playground-op-toggle[aria-expanded="true"] {
+  border-bottom: 1px solid var(--field-2);
+}
+
+:root:root .settings-page-body .ext-modal :is(.settings-save, .degoog-btn) {
+  min-height: 2.5rem;
+  border-radius: var(--r);
+}
+
+:root:root .settings-page-body .ext-modal select.degoog-input,
+:root:root .settings-page-body .ext-modal .degoog-input:not(textarea) {
+  min-height: 2.75rem;
+}
+
+:root:root .degoog-wizard .degoog-btn {
+  min-height: 2.5rem;
+}
+
+:root:root .degoog-wizard .degoog-btn--primary,
+:root:root .settings-page-body .degoog-checkbox i,
+:root:root .degoog-checkbox i,
+:root:root .settings-page-body .store-updates-icon,
+:root:root .settings-page-body .store-updates-icon i {
+  color: var(--on-mark);
+}
+
+@media (min-width: 768px) {
+  :root:root .settings-page-body .settings-row:not(.settings-row--stack):not(.settings-row--check) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 767px) {
+  :root:root .settings-page-body .store-updates {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  :root:root .settings-page-body .store-updates-toggle {
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  :root:root .settings-page-body .store-updates-label {
+    display: inline;
+  }
+
+  :root:root .settings-page-body .store-updates-n {
+    display: none;
+  }
+
+  :root:root .settings-page-body .settings-nav-mobile {
+    margin-top: 0;
+  }
+
+  :root:root .settings-page-body .filter-selects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root:root .settings-page-body .filter-selects > .degoog-select-wrap {
+    width: 100%;
+  }
+
+  :root:root .settings-page-body .filter-selects select {
+    width: 100%;
+  }
+}
+
+:root:root .settings-page-body .settings-row .degoog-toggle-wrap {
+  margin-inline-end: 0;
+}
+
+@media (min-width: 768px) {
+  :root:root .settings-page-body .settings-sidebar {
+    width: calc(14rem + 0.5rem);
+    margin-inline-start: -0.5rem;
+    padding-inline-start: 0.5rem;
+  }
+
+  :root:root .settings-page-body #indexer-clear-btn {
+    padding-inline-end: 0;
+  }
+}
+
+:root:root .settings-page-body .store-actions > .store-btn-uninstall {
+  margin-inline-end: -0.4375rem;
+}
+
+:root:root .settings-page-body .settings-row :is(input.degoog-input:not([type="checkbox"]):not([type="radio"]), select.degoog-input) {
+  min-height: 2.75rem;
+}
+
+:root:root .settings-page-body .filter-bar .filter-toggle {
+  min-width: 2.75rem;
+}
+
+:root:root .settings-page-body .api-playground-op .api-playground-op-body {
+  padding-bottom: 0.5rem;
+}
+
+:root:root .settings-page-body .settings-group {
+  padding-block: 0;
+}
+
+:root:root .settings-page-body .settings-group .settings-row {
+  padding-block: var(--s4);
+}
+
+:root:root .settings-page-body :is(.store-updates-toggle, .store-updates-list, .store-card, .store-repo-card, .store-thumb) {
+  border-radius: var(--r);
+}
+
+:root:root .settings-page-body .api-playground-op-toggle {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:root:root .settings-page-body .settings-auth-input:is(:focus, :focus-visible) {
+  outline: 2px solid var(--mark);
+  outline-offset: -2px;
+}
+
+:root:root .settings-page-body :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"])) {
+  background: light-dark(#84848f, #767682);
+}
+
+:root:root .settings-page-body :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"]))::after {
+  background: #fff;
+}
+
+:root:root .settings-page-body input:checked + :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"])) {
+  background: var(--mark);
+}
+
+:root:root .settings-page-body input:checked + :is(.degoog-toggle, .toggle-slider:not([class~="degoog-toggle"]))::after {
+  background: var(--on-mark);
+}
+
+:root:root .settings-page-body .settings-section-heading .degoog-badge {
+  margin-inline: var(--s2) 0;
+}
+
+html[dir="rtl"] body.settings-page-body .settings-page-back i {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] body.settings-page-body .settings-nav-search .search-icon {
+  margin-inline: 0 0.75rem;
+}
+
+html[dir="rtl"] body.settings-page-body .settings-nav-mobile select.settings-tab-select {
+  padding-inline: var(--s4) 2.75rem;
+}
+
+html[dir="rtl"] body.settings-page-body :is(.store-card-name, .store-card-meta, .store-card-desc, .ext-card-name, .ext-card-desc) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+:root:root .settings-page-body :is(.settings-nav-item, .filter-tab, .settings-page-back):focus-visible {
+  border-radius: var(--r-s);
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+:root:root .settings-page-body .settings-page-back {
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem 0;
+}
+
+:root:root .settings-page-body .store-card-meta {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+:root:root .settings-page-body :is(.store-show-all, .store-card-author):focus-visible {
+  outline-offset: 4px;
+}
+
+:root:root .settings-page-body .settings-nav-search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}

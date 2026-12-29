@@ -1,0 +1,341 @@
+#app #sidebar-col :is(.sidebar-panel, .results-slot-panel) {
+  margin: 0 0 var(--s5);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app #sidebar-col .sidebar-accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--control);
+  margin-bottom: var(--s2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: start;
+}
+
+#app #sidebar-col .accordion-chevron {
+  color: var(--ink-3);
+}
+
+#app #sidebar-col :is(.sidebar-accordion-body, .degoog-panel--slot-body) {
+  padding: 0;
+}
+
+#app #sidebar-col .wiki-card :is(img, .wiki-thumb),
+#app #sidebar-col .kp-image {
+  border-radius: var(--r);
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: var(--control);
+  margin: 0 0 var(--s1);
+  font-size: 0.875rem;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-info {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-label {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink-2);
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-label .engine-origin {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.15rem;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-reason {
+  margin-inline-end: 0.3rem;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-reason[data-tooltip]::after {
+  inset-inline: 0 auto;
+  transform: none;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-meta {
+  flex: none;
+  max-width: 100%;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-retry-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: max(36px, 2.25rem);
+  padding: 0 var(--s3);
+  border-radius: var(--r);
+  background: var(--field);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-retry-link:hover {
+  background: var(--field-2);
+}
+
+#app #sidebar-col .related-search-link {
+  display: block;
+  padding: 0.35rem 0;
+  border: 0;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+#app #sidebar-col .related-search-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#app #sidebar-col .wiki-card {
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app #sidebar-col .wiki-title {
+  display: none;
+}
+
+#app #sidebar-col .wiki-desc {
+  margin: 0 0 var(--s2);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+#app #sidebar-col .wiki-extract {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+#app #sidebar-col .wiki-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  #app #sidebar-col :is(.sidebar-panel, .results-slot-panel) {
+    margin: 0 0 0.25rem;
+  }
+
+  #app #sidebar-col .sidebar-accordion-toggle {
+    margin: 0;
+  }
+}
+
+#app #sidebar-col .wiki-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  grid-template-rows: auto auto;
+  column-gap: var(--s3);
+  align-items: start;
+}
+
+#app #sidebar-col .wiki-overview .wiki-thumb {
+  grid-column: 2;
+  grid-row: 1;
+  float: none;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0 0 var(--s3);
+}
+
+#app #sidebar-col .wiki-overview .wiki-desc {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  margin-bottom: var(--s3);
+}
+
+#app #sidebar-col .wiki-overview .wiki-extract {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+#app #sidebar-col .results-slot-panel {
+  padding: var(--s4);
+  border-radius: var(--r);
+  background: var(--tint);
+}
+
+#app #sidebar-col .wiki-footer-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+#app #sidebar-col .related-search-link {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#app .wiki-footer-link.spread-out::after {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-inline-start: 0.4em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[dir="rtl"] #app .wiki-footer-link.spread-out::after {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] #app :is(.dyn-row-title) {
+  text-align: right;
+}
+
+[dir="rtl"] #app :is(.dyn-pill, .dyn-row-side, .dyn-row-meta, .dyn-row-value, .dyn-meter-head span) {
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] #app .home-feed-card-date::before {
+  margin-right: 0;
+  margin-inline-end: 6px;
+}
+
+#app :is(#sidebar-col, #image-engine-panel) .engine-stat-info:has(.engine-origin) {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+
+[dir="rtl"] #app :is(.glance-ai-sources-label, .tmdb-accordion-meta) {
+  unicode-bidi: plaintext;
+}
+
+body.nojs #app .wiki-footer-link {
+  position: relative;
+}
+
+body.nojs #app .wiki-footer-link::before,
+body.nojs #app .wiki-footer-link::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+}
+
+body.nojs #app .wiki-footer-link::before {
+  inset-block: 0;
+  width: 1em;
+  background: var(--bg);
+}
+
+body.nojs #app .wiki-footer-link::after {
+  top: calc(50% - 0.375em);
+  width: 0.75em;
+  height: 0.75em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html[dir="rtl"] body.nojs #app .wiki-footer-link::after {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] #app .glance-ai-stack-icon + .glance-ai-stack-icon {
+  margin-left: 0;
+  margin-right: -6px;
+}
+
+[dir="rtl"] #app :is(.glance-snippet, .glance-ai-body p, .glance-ai-body li, .glance-ai-reply, .tmdb-tagline, .imdb-plot, .tmdb-season-overview, .wiki-desc, .wiki-extract, .home-feed-card-title, .dyn-row-meta) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir="rtl"] #app .glance-ai-cite {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+body.nojs #app #sidebar-col .wiki-body {
+  margin-top: var(--s3);
+}
+
+body.nojs #app #sidebar-col .wiki-footer-link {
+  color: var(--ink-3);
+}
+
+#app #sidebar-col .engine-retry-link {
+  min-width: 3.25rem;
+  justify-content: center;
+  text-align: center;
+}
+
+#app #sidebar-col .engine-stat-row:not(:has(.engine-retry-link)) {
+  padding-inline-end: 4rem;
+}
+
+@media (min-width: 768px) {
+  #app #results-page #results-layout > #sidebar-col.is-sticky {
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+#app #sidebar-col .wiki-card {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+#app #sidebar-col .sidebar-panel {
+  container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+  #app #sidebar-col .engine-stat-row .engine-stat-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
+  }
+
+  #app #sidebar-col .wiki-card .wiki-overview {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+  }
+}

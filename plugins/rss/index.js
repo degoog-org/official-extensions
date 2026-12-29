@@ -393,6 +393,10 @@ const slot = {
     if (ctx.signFaviconUrl) _signFaviconUrl = ctx.signFaviconUrl;
   },
 
+  homeCards() {
+    return feedUrls.length > 0;
+  },
+
   configure(settings) {
     const urlsVal = settings.urls;
     let parsed = [];

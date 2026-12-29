@@ -1,0 +1,123 @@
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  #app .image-info {
+    transition: none;
+  }
+}
+
+#app :is(#main-home #home-logo .logo, #results-header .results-logo) {
+  view-transition-name: spread-logo;
+  width: fit-content;
+}
+
+#app :is(#search-bar-home, #results-search-bar) {
+  view-transition-name: spread-field;
+  position: relative;
+  z-index: 30;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root) {
+  animation: spread-leave 0.09s linear both;
+}
+
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+::view-transition-old(spread-logo),
+::view-transition-old(spread-field) {
+  display: none;
+}
+
+::view-transition-new(spread-logo),
+::view-transition-new(spread-field) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes spread-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+#app #media-preview-panel {
+  transition: none;
+}
+
+.spread-ghost {
+  position: fixed;
+  z-index: 200;
+  margin: 0;
+  border-radius: var(--r);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+::view-transition-group(spread-logo) {
+  z-index: 2;
+}
+
+::view-transition-group(spread-field) {
+  z-index: 1;
+}
+
+:root:has(#main-home)::view-transition-new(root) {
+  animation: spread-arrive 0.09s 0.19s linear both;
+}
+
+:root:has(#results-page)::view-transition-new(root) {
+  animation: spread-arrive 0.1s 0.18s linear both;
+}
+
+:root:has(#main-home)::view-transition-old(root) {
+  display: none;
+}
+
+@keyframes spread-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+:root:has(#results-page)::view-transition-group(spread-logo),
+:root:has(#main-home)::view-transition-group(spread-field) {
+  animation-duration: 0.18s;
+}
+
+#app .apps-pocket-launcher {
+  view-transition-name: spread-apps;
+}
+
+#app :is(#nav-settings-results, .settings-gear, #nav-settings-top) {
+  view-transition-name: spread-gear;
+}
+
+::view-transition-old(spread-apps),
+::view-transition-old(spread-gear) {
+  display: none;
+}
+
+::view-transition-new(spread-apps),
+::view-transition-new(spread-gear) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(spread-apps):only-child,
+::view-transition-old(spread-gear):only-child {
+  display: block;
+  animation: none;
+}

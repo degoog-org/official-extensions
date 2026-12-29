@@ -1,0 +1,223 @@
+:is(.spine, #home-search) .degoog-search-image-chip {
+  flex: none;
+  margin: 0;
+}
+
+:is(.spine, #home-search) .degoog-search-image-chip-crop,
+:is(.spine, #home-search) .degoog-search-image-chip-img {
+  border-radius: min(var(--chip-r), 0.625rem);
+}
+
+:is(.spine, #home-search) .degoog-search-image-chip-img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+:is(.spine, #home-search) .degoog-search-image-chip-remove {
+  inset: -0.5rem auto auto;
+  inset-inline-end: -0.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--col-ink);
+  color: var(--col);
+  font-size: 0.75rem;
+}
+
+:is(.spine, #home-search) .degoog-search-image-chip-remove:is(:hover, :focus-visible) {
+  background: var(--col-ink);
+  outline: 2px solid var(--col);
+  outline-offset: -4px;
+}
+
+:is(.spine, #home-search) .degoog-search-image-attached input::placeholder {
+  color: var(--col-hint);
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 1;
+}
+
+:is(.spine, #home-search) .degoog-search-image-attached input[data-hint-hidden]::placeholder {
+  color: transparent;
+}
+
+:is(.spine #results-search-bar, #home-search #search-bar-home).degoog-search-image-attached :is(#results-search-input, #search-input):placeholder-shown {
+  font-size: 1rem;
+}
+
+:root:root :is(.spine, #home-search) .degoog-search-bar .degoog-search-image-toast {
+  margin: 0;
+  border-radius: var(--chip-r);
+  background: var(--col-ink);
+  color: var(--col);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+:root:root :is(.spine, #home-search) .degoog-search-bar .degoog-search-image-toast[data-place="in"] {
+  box-sizing: border-box;
+  padding: 0;
+  background: none;
+  color: var(--col-note);
+  box-shadow: none;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+  white-space: nowrap;
+}
+
+:root:root :is(.spine, #home-search) .degoog-search-bar:has(.degoog-search-image-toast[data-place="in"]) :is(#results-search-input, #search-input),
+:root:root :is(.spine, #home-search) .degoog-search-bar:has(.degoog-search-image-toast[data-place="in"]) :is(#results-search-input, #search-input)::placeholder {
+  color: transparent;
+  caret-color: transparent;
+}
+
+:root:root :is(.spine, #home-search) .degoog-search-bar .degoog-search-image-toast[data-place="below"] {
+  top: calc(100% + var(--space-2));
+  inset-inline: var(--space-3) auto;
+  max-width: calc(100% - 2 * var(--space-3));
+}
+
+body.degoog-search-image-dragging :is(#results-search-bar, #search-bar-home) {
+  box-shadow: none;
+}
+
+.degoog-search-image-crop .degoog-search-image-crop-actions .degoog-btn {
+  min-height: var(--pill);
+  border-radius: var(--chip-r);
+}
+
+.spine #results-search-bar.degoog-search-image-attached {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.spine #results-search-bar .degoog-search-image-chip {
+  margin-block-start: calc(var(--space-3) - 0.15625rem);
+  margin-inline-start: var(--space-3);
+}
+
+.spine #results-search-bar.degoog-search-image-attached #results-search-input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  padding-inline-start: 0.625rem;
+}
+
+.spine #results-search-bar.degoog-search-image-attached .spine-bar-row {
+  flex: 0 0 100%;
+}
+
+#home-search #search-bar-home .degoog-search-image-chip {
+  margin-inline-start: var(--space-4);
+}
+
+#home-search #search-bar-home.degoog-search-image-attached #search-input {
+  padding-inline-start: calc(0.625rem - var(--space-1));
+}
+
+@media (max-width: 767px) {
+  #home-search #search-bar-home .degoog-search-image-chip {
+    margin-inline-start: 0.85rem;
+  }
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  .degoog-search-image-crop .degoog-search-image-crop-actions .degoog-btn {
+    min-height: var(--control);
+  }
+
+  .spine #results-search-bar .degoog-search-image-dropzone {
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--spine-h, 4rem) + var(--keyboard-height, 0px) + var(--space-2));
+    inset-inline: 0;
+    border-radius: var(--field-r);
+    transform-origin: bottom center;
+  }
+
+  .spine #results-search-bar .degoog-search-image-toast[data-place="above"] {
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--spine-h, 4rem) + var(--keyboard-height, 0px) + var(--space-2));
+    inset-inline: 0.75rem auto;
+    max-width: calc(100% - 1.5rem);
+    background: var(--col-hover);
+    color: var(--col-ink);
+  }
+
+  :is(.spine #results-search-bar, #home-search #search-bar-home) .degoog-search-image-chip-img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .spine #results-search-bar.degoog-search-image-attached {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .spine #results-search-bar .degoog-search-image-chip {
+    margin-block-start: 0;
+    margin-inline-start: 0.75rem;
+  }
+
+  .spine #results-search-bar.degoog-search-image-attached .spine-bar-row {
+    flex: none;
+  }
+
+  :is(.spine, #home-search) .degoog-search-image-chip-remove {
+    top: -0.25rem;
+    inset-inline-end: -0.25rem;
+  }
+
+  :is(.spine, #home-search) .degoog-search-image-chip-remove::after {
+    content: "";
+    position: absolute;
+    inset-block: -1.625rem 0.125rem;
+    inset-inline: -0.875rem -0.625rem;
+  }
+}
+
+.degoog-search-image-crop .degoog-search-image-crop-actions .degoog-btn:not(.degoog-btn--primary) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 29rem) {
+  .degoog-search-image-crop .degoog-search-image-crop-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .degoog-search-image-crop .degoog-search-image-crop-actions .degoog-btn {
+    justify-content: center;
+    margin: 0;
+  }
+
+  .degoog-search-image-crop .degoog-search-image-crop-actions .degoog-search-image-crop-reset {
+    grid-column: 1 / -1;
+  }
+}
+
+.degoog-search-image-crop,
+.degoog-search-image-crop .degoog-search-image-crop-panel {
+  max-height: calc(100dvh - max(2rem, 32px));
+}
+
+@media (max-height: 499px) {
+  .degoog-search-image-crop .degoog-search-image-crop-panel {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .degoog-search-image-crop .degoog-search-image-crop-frame {
+    padding: var(--space-2);
+  }
+}
+
+@media (max-height: 360px) {
+  .degoog-search-image-crop .degoog-search-image-crop-hint {
+    display: none;
+  }
+}

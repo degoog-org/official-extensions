@@ -1,0 +1,15 @@
+<div class="image-thumb-wrap">
+  <img
+    class="image-thumb"
+    src="{{ thumbnail_url }}"
+    data-fallback="{{ fallback_url }}"
+    alt="{{ title }}"
+    loading="lazy"
+    onerror="this.dataset.triedFallback||this.dataset.fallback===''?this.closest('.image-card').dataset.broken='':(this.dataset.triedFallback='1',this.src=this.dataset.fallback)"
+  />
+</div>
+<div class="image-info">
+  <span class="image-title" dir="auto">{{ title }}</span>
+  <span class="image-source">{{ hostname }}</span>
+  <span class="so-bar" aria-hidden="true">{{#each sources}}<i data-engine="{{ . }}"></i>{{/each sources}}</span>
+</div>

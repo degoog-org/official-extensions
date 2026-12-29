@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "بحث",
+    "clear": "مسح البحث",
+    "refine": "أضف كلمات"
+  },
+  "engines": {
+    "label": "المحركات التي أجابت",
+    "hide": "استبعاد {engine}",
+    "show": "احتساب {engine} من جديد",
+    "without": "{shown} من {total} بدون {engines}",
+    "silent": "لم يُجب {engine}",
+    "retry": "إعادة المحاولة",
+    "share": "{count} من {total} محركات",
+    "answered": "أجاب {count} من {total} محركات",
+    "found": "المحركات التي وجدت هذا",
+    "heard": "أجاب {count} محركات"
+  },
+  "noscript": {
+    "text": "تحتاج هذه الصفحة إلى JavaScript."
+  }
+}

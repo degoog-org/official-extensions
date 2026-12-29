@@ -1,0 +1,168 @@
+#slot-above-results,
+#slot-below-results { margin: 0; }
+
+:is(#slot-above-results, #slot-below-results) .results-slot-panel {
+  margin: 0 0 1rem;
+  background: var(--bg-light);
+  border-radius: var(--r);
+}
+
+.results-slot-panel-title { padding: 1rem 1.25rem 0; font-size: 0.9375rem; font-weight: 640; }
+:is(#slot-above-results, #slot-below-results) .results-slot-panel-body { padding: 1.25rem; font-size: 0.9375rem; }
+
+.imdb-result { max-width: none; padding: 0; }
+.imdb-section-heading { margin: 1rem 0 0.375rem; }
+.imdb-hero { display: contents; }
+
+:is(.imdb-result:not(:has(.tmdb-tabs)), .tmdb-tab-panel:not([hidden])):has(.imdb-poster) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
+}
+
+:is(.imdb-result, .tmdb-tab-panel):has(.imdb-poster) > :not(.imdb-hero) { grid-column: 1 / -1; min-width: 0; }
+.imdb-poster { width: 6rem; height: 9rem; border-radius: var(--r-pic); background: var(--bg-hover); }
+.imdb-hero-text { display: flex; flex-direction: column; }
+.imdb-title-link { order: -1; }
+.imdb-title-link { justify-self: start; width: fit-content; max-width: 100%; }
+:is(.imdb-title, .imdb-filmography-title) { margin: 0; font-size: 1.625rem; font-weight: 800; line-height: 1.1; text-wrap: balance; }
+.imdb-meta { margin: 0.375rem 0 0; font-size: max(0.8125rem, 12px); line-height: 1.45; text-transform: none; letter-spacing: 0; }
+.tmdb-original-title { order: -1; margin: 0.25rem 0 0; }
+.tmdb-tagline { margin: 0.5rem 0 0; font-size: 1.0625rem; font-style: normal; line-height: 1.4; color: var(--text-primary); }
+.tmdb-crew { margin-block-start: 0.375rem; font-size: 0.875rem; }
+.imdb-result a.tmdb-collection { margin-block-start: 0.25rem; font-size: 0.875rem; color: var(--accent); }
+.imdb-plot { margin: 0.875rem 0 0; font-size: 1rem; line-height: 1.5; }
+.imdb-section-heading { font-size: 0.9375rem; font-weight: 640; text-transform: none; letter-spacing: 0; color: var(--text-primary); }
+
+.tmdb-accordion { margin: 0.75rem 0 0; border-radius: 0; overflow: visible; }
+.tmdb-accordion .tmdb-accordion { margin: 0; border-radius: 0; }
+.tmdb-accordion-summary { position: relative; margin: -0.375rem -0.375rem 0; padding: 0.625rem 0.375rem 0.25rem; font-size: 0.9375rem; font-weight: 640; }
+.tmdb-accordion .tmdb-accordion .tmdb-accordion-summary { margin-block-start: 0; padding-block: 0.4375rem; }
+.tmdb-season-link { position: relative; }
+.tmdb-season-link::after { content: ""; position: absolute; inset: -0.625rem -0.5rem; }
+.tmdb-accordion-summary:focus-visible { outline-offset: -1px; }
+.tmdb-accordion-summary::before { order: 3; margin-inline-end: 0.125rem; }
+.tmdb-accordion-meta { margin: 0; margin-inline-start: auto; font-size: max(0.8125rem, 12px); }
+.tmdb-accordion-body { padding: 0.25rem 0 0; }
+.tmdb-accordion-body:has(> .imdb-cast-scroll) { max-height: none; overflow: visible; }
+.tmdb-season-poster { border-radius: var(--r-small); }
+
+.tmdb-tab-bar { gap: 1.25rem; padding: 0.375rem 0.375rem 0.5rem; margin: -0.375rem -0.375rem 0.5rem; }
+.tmdb-tab-btn { padding: 0.25rem 0 0.5rem; font-size: 0.9375rem; font-weight: 640; border-bottom: 0.25rem solid transparent; }
+.tmdb-tab-btn--active { border-bottom-color: var(--accent); }
+
+.imdb-cast-scroll,
+.imdb-filmography-scroll {
+  --fit: 3;
+  --space: 0.75rem;
+  margin-block-end: -0.5rem;
+  padding: 0 0 0.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-secondary) transparent;
+}
+
+:is(.imdb-cast-scroll, .imdb-filmography-scroll):has(.imdb-cast-card, .imdb-movie-card),
+.weather-hourly-scroll {
+  --fade: to right;
+  -webkit-mask-image: linear-gradient(var(--fade), transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+  mask-image: linear-gradient(var(--fade), transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+  animation: strip-edges linear both;
+  animation-timeline: scroll(self inline);
+}
+
+:is(.imdb-cast-scroll, .imdb-filmography-scroll, .weather-hourly-scroll):dir(rtl) { --fade: to left; }
+
+:is(.imdb-cast-strip, .imdb-filmography-strip):has(> :nth-child(4)) { --peek: 0.35; }
+
+:is(.imdb-cast-strip, .imdb-filmography-strip) {
+  display: grid;
+  grid-auto-flow: column;
+  --shown: calc(var(--fit) + var(--peek, 0));
+  --gaps: calc(var(--fit) - 1 + min(1, var(--peek, 0) * 9));
+  grid-auto-columns: calc((100% - var(--gaps) * var(--space)) / var(--shown));
+  gap: var(--space);
+  width: 100%;
+  padding: 0;
+}
+
+.imdb-cast-card,
+.imdb-movie-card {
+  width: auto;
+  align-items: stretch;
+  border-radius: 0;
+  background: none;
+  text-align: start;
+  scroll-snap-align: start;
+}
+
+.imdb-movie-card:hover { transform: none; }
+.imdb-cast-photo-wrap { border-radius: var(--r-pic); overflow: hidden; background: var(--bg-hover); }
+.imdb-cast-photo { object-position: 50% 20%; }
+.imdb-cast-initial { background: none; font-size: 1.75rem; font-weight: 640; }
+.imdb-cast-card .imdb-cast-name { padding: 0.375rem 0 0; font-size: 0.875rem; font-weight: 640; line-height: 1.3; white-space: normal; }
+.imdb-cast-character { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; padding: 0; font-size: max(0.8125rem, 12px); line-height: 1.35; white-space: normal; overflow: hidden; }
+.imdb-movie-poster { border-radius: var(--r-pic); background: var(--bg-hover); }
+.imdb-movie-title { overflow-wrap: anywhere; font-size: 0.875rem; font-weight: 640; text-align: start; }
+.imdb-movie-year { font-size: max(0.8125rem, 12px); }
+
+.gh-slot-wrap { gap: 1rem; }
+.gh-slot-heading { font-size: max(0.8125rem, 12px); font-weight: 440; text-transform: none; letter-spacing: 0; }
+.gh-slot-grid { flex-wrap: wrap; padding: 0; overflow: visible; }
+.gh-slot-card { flex: 1 1 17rem; min-width: 0; max-width: none; border-radius: var(--r-pic); background: var(--bg); }
+.gh-slot-card:hover { background: var(--bg-hover); }
+.gh-slot-avatar { border-radius: var(--r-small); }
+.gh-slot-avatar--user { border-radius: 50%; }
+.gh-slot-repo-name { overflow: visible; white-space: normal; }
+:is(.gh-slot-repo-name, .gh-slot-user-name, .gh-slot-user-login, .gh-slot-desc) { overflow-wrap: anywhere; }
+.gh-slot-desc { font-size: 0.875rem; }
+:is(.gh-slot-repo-lang, .gh-slot-user-login, .gh-slot-user-stats) { font-size: max(0.8125rem, 12px); }
+
+.sidebar-panel.sidebar-panel,
+:is(#slot-above-sidebar, #slot-below-sidebar) .results-slot-panel {
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+#results-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.sidebar-accordion-toggle { padding: 0; font-size: 0.9375rem; font-weight: 640; }
+.sidebar-accordion-body { padding: 0; }
+
+@media (min-width: 768px) {
+  .sidebar-accordion-toggle.degoog-accordion-toggle--sidebar { display: flex; cursor: default; pointer-events: none; }
+  .sidebar-accordion-toggle .accordion-chevron { display: none; }
+  .sidebar-accordion-body { padding: 0.375rem 0 0; }
+}
+
+.related-search-link { padding: 0.25rem 0; border: 0; font-size: 1.0625rem; }
+.related-search-link:hover { text-underline-offset: 0.1875rem; }
+
+.engine-stat-row { align-items: baseline; margin: 0; padding: 0.25rem 0; gap: 0.75rem; }
+.engine-stat-info { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.75rem; }
+.engine-stat-label { display: block; flex: 1 1 4.5rem; min-width: 0; margin: 0; overflow-wrap: anywhere; white-space: normal; font-size: 0.9375rem; line-height: 1.5; }
+.engine-stat-label:has(.engine-origin) { position: relative; padding-inline-start: 1.5rem; }
+.engine-stat-label .engine-origin { position: absolute; inset-inline-start: 0; inset-block-start: 0.1875rem; margin: 0; }
+.engine-stat-meta { flex: none; margin-inline-start: auto; font-size: 0.875rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.engine-retry-link,
+.engine-stat-row:not(:has(.engine-retry-link))::after { flex: none; font-size: 0.875rem; line-height: 1.5; }
+.engine-stat-row:not(:has(.engine-retry-link))::after { content: var(--retry, "retry"); visibility: hidden; }
+
+@container results (min-width: 34rem) {
+  .imdb-cast-scroll,
+  .imdb-filmography-scroll { --fit: 6; }
+  :is(.imdb-cast-strip, .imdb-filmography-strip):not(:has(> :nth-child(7))) { --peek: 0; }
+
+  :is(.imdb-result, .tmdb-tab-panel):has(.imdb-poster) { grid-template-rows: auto 1fr; }
+  .imdb-poster { grid-row: 1 / 3; width: 8.5rem; height: 12.75rem; }
+  :is(.imdb-result, .tmdb-tab-panel):has(.imdb-poster) > .imdb-plot { grid-column: 2; }
+  :is(.imdb-title, .imdb-filmography-title) { font-size: 2.25rem; letter-spacing: -0.02em; }
+}
+
+@container results (min-width: 46rem) {
+  .imdb-cast-scroll { --fit: 8; }
+  .imdb-cast-strip:not(:has(> :nth-child(9))) { --peek: 0; }
+  .imdb-filmography-scroll { --fit: 6; --space: 1rem; }
+}
+

@@ -1,0 +1,22 @@
+{
+  "search": {
+    "placeholder": "Sök",
+    "clear": "Rensa sökningen",
+    "refine": "Lägg till ord"
+  },
+  "engines": {
+    "label": "Sökmotorer som svarade",
+    "hide": "Uteslut {engine}",
+    "show": "Räkna {engine} igen",
+    "without": "{shown} av {total} utan {engines}",
+    "silent": "{engine} svarade inte",
+    "retry": "Försök igen",
+    "share": "{count} av {total} sökmotorer",
+    "answered": "{count} av {total} sökmotorer svarade",
+    "found": "Sökmotorer som hittade detta",
+    "heard": "{count} sökmotorer svarade"
+  },
+  "noscript": {
+    "text": "Den här sidan behöver JavaScript."
+  }
+}
