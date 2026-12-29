@@ -280,7 +280,7 @@
     font-size: 1.125rem;
   }
 
-  #app #results-header .apps-pocket-wrapper {
+  #app #results-header :is(.apps-pocket-wrapper, .theme-picker-wrapper) {
     position: static;
     margin: 0;
   }
@@ -490,7 +490,7 @@ body.nojs #app #results-tabs + #tools-panel .tools-field:has(select)::after {
     margin-inline-start: auto;
   }
 
-  #app #results-header .apps-pocket-wrapper {
+  #app #results-header :is(.apps-pocket-wrapper, .theme-picker-wrapper) {
     margin-inline-start: auto;
   }
 

@@ -1,0 +1,18 @@
+{
+  "theme-picker-command": {
+    "name": "Theme picker",
+    "description": "Adds a palette icon next to the settings icon. It opens a window with a preview of every installed theme, and clicking one switches this browser to it.",
+    "command": {
+      "title": "Themes",
+      "open": "Choose a theme"
+    },
+    "script": {
+      "title": "Themes",
+      "hint": "Changes the theme in this browser only.",
+      "close": "Close",
+      "default": "Default",
+      "active": "In use",
+      "failed": "Could not load the themes."
+    }
+  }
+}
