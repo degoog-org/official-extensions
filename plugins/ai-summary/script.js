@@ -820,15 +820,15 @@
   glanceEl.addEventListener("error", dropBrokenIcon, true);
   popEl.addEventListener("error", dropBrokenIcon, true);
 
-  glanceEl.addEventListener("mouseover", (e) => {
-    if (pinnedCite) return;
+  glanceEl.addEventListener("pointerover", (e) => {
+    if (pinnedCite || e.pointerType === "touch") return;
     const cite = e.target.closest(".glance-ai-cite");
     if (cite) openPop(cite, false);
     else if (!popEl.contains(e.target)) closePop();
   });
 
-  glanceEl.addEventListener("mouseout", (e) => {
-    if (pinnedCite) return;
+  glanceEl.addEventListener("pointerout", (e) => {
+    if (pinnedCite || e.pointerType === "touch") return;
     const cite = e.target.closest(".glance-ai-cite");
     if (!cite || cite.contains(e.relatedTarget)) return;
     closePop();
