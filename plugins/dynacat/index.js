@@ -227,6 +227,10 @@ export default {
     if (ctx.fetch) _fetch = ctx.fetch;
   },
 
+  homeCards() {
+    return Boolean(_baseUrl && _showOnHome);
+  },
+
   configure(settings) {
     _baseUrl = String(settings.baseUrl || "").trim();
     _token = String(settings.apiToken || "");

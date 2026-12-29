@@ -305,6 +305,10 @@ const slot = {
     if (ctx.signFaviconUrl) _signFaviconUrl = ctx.signFaviconUrl;
   },
 
+  homeCards() {
+    return Boolean(_instanceUrl && _username && _apiPassword);
+  },
+
   configure(settings) {
     _instanceUrl = (settings.instanceUrl || "").replace(/\/$/, "");
     _username = settings.username || "";
