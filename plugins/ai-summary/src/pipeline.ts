@@ -6,6 +6,7 @@ import {
   sessionTag,
 } from "../providers/index.ts";
 import { listTools, mcpEnabled } from "./mcp.ts";
+import { withSecondTry } from "./second-try.ts";
 import { newSourceBook, runToolLoop } from "./tools.ts";
 
 const LOG_NS = "ai-summary:pipeline";
@@ -133,17 +134,18 @@ export const runStream = ({
           language,
           signal: abort.signal,
         };
+        const ask = withSecondTry(adapter.stream);
         const iter = toolsOn
           ? runToolLoop({
               streamRound: (history, offered, toolChoice) =>
-                adapter.stream(config, history, { ...opts, tools: offered, toolChoice }),
+                ask(config, history, { ...opts, tools: offered, toolChoice }),
               messages: withTools(messages),
               tools,
               mcp: settings.mcp,
               book: newSourceBook(sources),
               signal: abort.signal,
             })
-          : adapter.stream(config, messages, opts);
+          : ask(config, messages, opts);
         const wrapped = (async function* () {
           for await (const ch of iter) {
             if (watchdog && (ch.kind === ChunkKind.Text || ch.kind === ChunkKind.ToolStatus)) {
