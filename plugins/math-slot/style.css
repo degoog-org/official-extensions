@@ -1,3 +1,13 @@
+/**
+ * @fccview here - this file is deprecated, please don't maintain it.
+ * Sorry for the mess, but I really wanted to make the extension system neater
+ * whilst making sure nothing broke for anyone using the old one
+ * so this is only here for old degoog versions and old themes.
+ *
+ * The one you want is index.css
+ *
+ * Next step: in a few releases, move this file into deprecated/
+ */
 .math-widget {
   font-family: system-ui, -apple-system, sans-serif;
   background: var(--bg-light);
