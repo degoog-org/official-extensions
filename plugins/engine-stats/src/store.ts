@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from "fs/promises";
-import { join } from "path";
+import { dirname } from "path";
+import { dataFile } from "./data-file.ts";
 
 export const STATS_VERSION = 1;
 export const BUCKET_MS = 60 * 60 * 1000;
@@ -7,8 +8,7 @@ export const FLUSH_DELAY_MS = 15_000;
 export const LATENCY_EDGES_MS = [100, 250, 500, 1000, 2000, 4000, 8000, 16000];
 export const OVERFLOW_SLOT = LATENCY_EDGES_MS.length;
 
-const DATA_DIR = join(process.cwd(), "data");
-const STATS_PATH = join(DATA_DIR, "engine-stats.json");
+const STATS_PATH = dataFile("engine-stats.json");
 
 let _state = { version: STATS_VERSION, engines: {} };
 let _retentionHours = 48;
@@ -66,7 +66,7 @@ const entryFor = (name) => {
 const saveStats = async () => {
   _dirty = false;
   try {
-    await mkdir(DATA_DIR, { recursive: true });
+    await mkdir(dirname(STATS_PATH), { recursive: true });
     await writeFile(STATS_PATH, JSON.stringify(_state), "utf-8");
   } catch (err) {
     log("failed to persist stats", err);

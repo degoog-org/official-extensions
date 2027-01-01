@@ -1,6 +1,7 @@
 import { resolveProviderBaseUrl } from "./base-url.ts";
 import { reasoningEffortField } from "./fields.ts";
 import { withExtras } from "./headers.ts";
+import { reason, troubleIn } from "../../providers/send.ts";
 import { readSse } from "./sse.ts";
 import { parseToolArgs } from "./tool-args.ts";
 import {
@@ -183,8 +184,11 @@ const requestWithFallback = async (config, messages, opts) => {
       if (res.ok) workingVariant.set(key, i);
       return res;
     }
-    const text = await res.text().catch(() => "");
-    console.warn(LOG_NS, `400 with ${describe(variants[i])}, trying the next request shape`, text.slice(0, 200));
+    console.warn(
+      LOG_NS,
+      `400 with ${describe(variants[i])}, trying the next request shape`,
+      await troubleIn(res),
+    );
   }
   return res;
 };
@@ -194,13 +198,12 @@ export const streamGemini = async function* (config, messages, opts) {
   try {
     res = await requestWithFallback(config, messages, opts);
   } catch (err) {
-    console.warn(LOG_NS, "request failed", err);
+    console.warn(LOG_NS, "request failed", reason(err));
     yield { kind: ChunkKind.Error, message: "AI request failed" };
     return;
   }
   if (!res.ok || !res.body) {
-    const text = await res.text().catch(() => "");
-    console.warn(LOG_NS, `bad response ${res.status}`, text.slice(0, 200));
+    console.warn(LOG_NS, "bad response", await troubleIn(res));
     yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
     return;
   }

@@ -1,5 +1,6 @@
 import { resolveProviderBaseUrl } from "./base-url.ts";
 import { withExtras } from "./headers.ts";
+import { reason, troubleIn } from "../../providers/send.ts";
 import { readSse } from "./sse.ts";
 import { parseToolArgs } from "./tool-args.ts";
 import {
@@ -119,13 +120,12 @@ export const streamAnthropic = async function* (config, messages, opts) {
   try {
     res = await callAnthropic(config, messages, opts);
   } catch (err) {
-    console.warn(LOG_NS, "request failed", err);
+    console.warn(LOG_NS, "request failed", reason(err));
     yield { kind: ChunkKind.Error, message: "AI request failed" };
     return;
   }
   if (!res.ok || !res.body) {
-    const text = await res.text().catch(() => "");
-    console.warn(LOG_NS, `bad response ${res.status}`, text.slice(0, 200));
+    console.warn(LOG_NS, "bad response", await troubleIn(res));
     yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
     return;
   }

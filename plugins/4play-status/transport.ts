@@ -2,7 +2,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const CONTROL_MS = 60 * 1000;
 const ACK_WAIT_MS = 10_000;
 const ACK_POLL_MS = 250;
-const TEST_ADDRESS = "https://example.com";
+const TEST_ADDRESS = "https://www.iana.org/help/example-domains";
 
 const _sharedCache = (ctx, name, ttl) =>
   ctx.useCache(`transport:${name}`, ttl, { shared: true });

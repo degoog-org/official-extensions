@@ -46,9 +46,9 @@
     "clearAll": "Clear all"
   },
   "notes": {
-    "testing": "Fetching https://example.com through the transport...",
-    "reached": "example.com reached via {transport}.",
-    "notReached": "example.com failed via {transport}: {message}",
+    "testing": "Fetching https://www.iana.org/help/example-domains through the transport...",
+    "reached": "iana.org reached via {transport}.",
+    "notReached": "iana.org failed via {transport}: {message}",
     "testBroke": "Test request failed: {reason}",
     "done": "Done.",
     "unsure": "4play didn't confirm.",
@@ -150,7 +150,7 @@
     },
     "ping": {
       "summary": "Wake the 4play transport",
-      "description": "Fetches https://example.com through the transport so it wakes up and publishes its status. Takes no body."
+      "description": "Fetches https://www.iana.org/help/example-domains through the transport so it wakes up and publishes its status. Takes no body."
     },
     "clear": {
       "summary": "Clear 4play sessions or captchas",

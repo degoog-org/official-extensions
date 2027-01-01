@@ -1,12 +1,13 @@
 import { readFile, writeFile, mkdir } from "fs/promises";
-import { join } from "path";
+import { dirname } from "path";
+import { dataFile } from "../data-file.ts";
 
 const CLOCK_ICON =
   "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>";
 const TRASH_ICON =
   "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M3 6h18v2l-2 14H5L3 8V6z'/><path d='M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2'/><path d='M10 11v6'/><path d='M14 11v6'/></svg>";
 
-const HISTORY_PATH = join(process.cwd(), "data", "history.json");
+const HISTORY_PATH = dataFile("history.json");
 const PER_PAGE = 20;
 let maxEntries = 1000;
 let apiBase = "";
@@ -21,10 +22,6 @@ const _shallNotPass = () =>
     headers: { "Content-Type": "application/json" },
   });
 
-const _getDataDir = () => {
-  return join(process.cwd(), "data");
-}
-
 const _loadHistory = async () => {
   try {
     const raw = await readFile(HISTORY_PATH, "utf-8");
@@ -37,8 +34,7 @@ const _loadHistory = async () => {
 }
 
 const _saveHistory = async (entries) => {
-  const dir = _getDataDir();
-  await mkdir(dir, { recursive: true });
+  await mkdir(dirname(HISTORY_PATH), { recursive: true });
   await writeFile(HISTORY_PATH, JSON.stringify(entries, null, 2), "utf-8");
 }
 

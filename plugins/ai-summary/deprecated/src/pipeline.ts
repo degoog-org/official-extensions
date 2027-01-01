@@ -4,6 +4,7 @@ import {
   pickAdapter,
   sessionTag,
 } from "../providers/index.ts";
+import { reason } from "../../providers/send.ts";
 import { listTools, mcpEnabled } from "./mcp.ts";
 import { newSourceBook, runToolLoop } from "./tools.ts";
 
@@ -60,7 +61,11 @@ const _toolsFor = async (settings, signal) => {
   try {
     return await listTools(settings.mcp, signal);
   } catch (err) {
-    console.warn(LOG_NS, "MCP tools unavailable, answering without them", err?.message ?? err);
+    console.warn(
+      LOG_NS,
+      "MCP tools unavailable, answering without them",
+      reason(err),
+    );
     return [];
   }
 };
@@ -152,13 +157,13 @@ export const runStream = ({
           try {
             await cache.set(cacheKey, out.text);
           } catch (err) {
-            console.warn(LOG_NS, "cache set failed", err);
+            console.warn(LOG_NS, "cache set failed", reason(err));
           }
         }
         writeSse(controller, "done", { finishReason: out.finishReason ?? "stop", tools: toolsOn });
       } catch (err) {
         if (cancelled) return;
-        console.warn(LOG_NS, "stream failed", err);
+        console.warn(LOG_NS, "stream failed", reason(err));
         try { writeSse(controller, "error", { message: "Stream failed" }); } catch {}
       } finally {
         if (watchdog) clearTimeout(watchdog);

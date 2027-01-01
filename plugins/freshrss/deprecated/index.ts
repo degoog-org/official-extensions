@@ -1,3 +1,5 @@
+import { readAddress } from "../reader.ts";
+
 const GREADER_BASE = "/api/greader.php";
 
 const ENDPOINT = Object.freeze({
@@ -84,7 +86,7 @@ const _thumbnail = (item) => {
   }
   const html = item.summary?.content || item.content?.content || "";
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (match?.[1]?.startsWith("http")) return match[1];
+  if (match?.[1]?.startsWith("http")) return readAddress(match[1]);
   return null;
 };
 

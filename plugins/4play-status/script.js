@@ -494,7 +494,10 @@
 
     const testTransport = async () => {
       testBtn.disabled = true;
-      setTestResult("Fetching https://example.com through the transport...", "");
+      setTestResult(
+        "Fetching https://www.iana.org/help/example-domains through the transport...",
+        "",
+      );
       try {
         const res = await fetch(`${apiBase}/ping`, { method: "POST" });
         if (res.status === 401) {
@@ -505,10 +508,10 @@
         if (!res.ok) throw new Error(data?.error || `status ${res.status}`);
         const via = data?.transport ? ` via ${data.transport}` : "";
         if (data?.ok) {
-          setTestResult(`example.com reached${via}.`, "success");
+          setTestResult(`iana.org reached${via}.`, "success");
         } else {
           setTestResult(
-            `example.com failed${via}: ${data?.message || "no reason given"}`,
+            `iana.org failed${via}: ${data?.message || "no reason given"}`,
             "danger",
           );
         }

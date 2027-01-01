@@ -15,7 +15,6 @@ import {
 } from "../files.ts";
 
 const LOG_NS = "image-search";
-const MAX_RAW_CHARS = 2000;
 const AUTO = "auto";
 const TRANSFORMERS_PKG = "@huggingface/transformers";
 const ORT_PKG = "onnxruntime-web";
@@ -373,16 +372,15 @@ const _prompt = (text) =>
     .filter(Boolean)
     .join(" ");
 
-const _suspect = ({ query, raw, details }) => {
-  const warning = {
-    message: "The vision model's answer doesn't look like a search query",
+const _suspect = ({ raw, details: { provider, finish, thinking } }) => {
+  const facts = {
     model: _settings.model,
-    query,
-    raw: raw.slice(0, MAX_RAW_CHARS),
-    ...details,
+    provider,
+    finish,
+    thinking,
+    characters: raw.length,
   };
-  console.warn(LOG_NS, "suspicious vision model answer", JSON.stringify(warning));
-  return warning;
+  console.warn(LOG_NS, "suspicious vision model answer", JSON.stringify(facts));
 };
 
 const _fail = (t, code, fallback) =>

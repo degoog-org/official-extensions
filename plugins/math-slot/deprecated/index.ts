@@ -182,7 +182,7 @@ export const routes = [
       try {
         return _json(await _evaluate(expr, fetch));
       } catch (err) {
-        console.error("[math-slot] eval route failed", err);
+        console.error("[math-slot] eval route failed", err?.code ?? err?.name);
         return _json({ ok: false, error: "eval-failed" }, 502);
       }
     },

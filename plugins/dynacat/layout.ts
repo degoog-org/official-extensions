@@ -1,13 +1,13 @@
 import { readFile, writeFile, mkdir } from "fs/promises";
-import { join } from "path";
+import { dirname } from "path";
+import { dataFile } from "./data-file.ts";
 
-const DIR = join(process.cwd(), "data");
-const FILE = join(DIR, "dynacat-dashboard.json");
+const FILE = dataFile("dynacat-dashboard.json");
 
 const empty = () => ({ selected: "", pages: {} });
 
 const save = async (all) => {
-  await mkdir(DIR, { recursive: true });
+  await mkdir(dirname(FILE), { recursive: true });
   await writeFile(FILE, JSON.stringify(all, null, 2), "utf-8");
 };
 

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
-import { dirname, join } from "path";
+import { dirname } from "path";
+import { dataFile } from "./data-file.ts";
 
 export interface HistoryEntry {
   id: string;
@@ -7,7 +8,7 @@ export interface HistoryEntry {
   timestamp?: string;
 }
 
-const HISTORY_PATH = join(process.cwd(), "data", "history.json");
+const HISTORY_PATH = dataFile("history.json");
 
 let _turn: Promise<unknown> = Promise.resolve();
 

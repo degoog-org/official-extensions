@@ -1,4 +1,4 @@
-const TEST_URL = "https://example.com";
+const TEST_URL = "https://www.iana.org/help/example-domains";
 const STATUS_TTL_MS = 24 * 60 * 60 * 1000;
 const CONTROL_TTL_MS = 60 * 1000;
 const DISCOVERY_NAMESPACE = "transport:4play:discovery";
@@ -446,7 +446,8 @@ export default {
       rateLimit: true,
       doc: {
         summary: "Wake the 4play transport",
-        description: "Fetches https://example.com through the transport so it wakes up and publishes its status. Takes no body.",
+        description:
+          "Fetches https://www.iana.org/help/example-domains through the transport so it wakes up and publishes its status. Takes no body.",
         response: "json",
         responseSchema: OUTCOME_SCHEMA,
       },

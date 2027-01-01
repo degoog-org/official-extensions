@@ -1,5 +1,6 @@
 import { resolveProviderBaseUrl } from "./base-url.ts";
 import { withExtras } from "./headers.ts";
+import { reason, troubleIn } from "../../providers/send.ts";
 import { readSse } from "./sse.ts";
 import { ChatRole, ChunkKind, TokenParam, ToolChoice } from "./types.ts";
 
@@ -136,13 +137,12 @@ export const createOpenAIChatAdapter = ({
     try {
       res = await call(config, messages, opts);
     } catch (err) {
-      console.warn(logNs, "request failed", err);
+      console.warn(logNs, "request failed", reason(err));
       yield { kind: ChunkKind.Error, message: "AI request failed" };
       return;
     }
     if (!res.ok || !res.body) {
-      const errBody = await res.text().catch(() => "");
-      console.warn(logNs, `bad response ${res.status}`, errBody.slice(0, 200));
+      console.warn(logNs, "bad response", await troubleIn(res, config.model));
       yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
       return;
     }

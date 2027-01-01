@@ -50,6 +50,8 @@ const _resolveCache = (ctx) => {
   return null;
 };
 
+const _reason = (err) => err?.code ?? err?.name ?? "Error";
+
 const _esc = (s) =>
   String(s)
     .replace(/&/g, "&amp;")
@@ -199,7 +201,8 @@ export const interceptor = {
 
     promise.then(
       ({ suggested }) => _remember(q, { query: q, suggested }),
-      (err) => console.warn("[spell-check] late correction failed", err),
+      (err) =>
+        console.warn("[spell-check] late correction failed", _reason(err)),
     );
     return { query };
   },
@@ -231,7 +234,7 @@ const _runIntercept = async (q, context) => {
     if (_cache) await _cache.set(cacheKey, result);
     return result;
   } catch (err) {
-    console.warn("[spell-check] Yandex Speller request failed", err);
+    console.warn("[spell-check] Yandex Speller request failed", _reason(err));
     return unchanged;
   }
 };
@@ -299,7 +302,7 @@ export const routes = [
           setTimeout(() => _skipOnce.delete(body.q), 30_000);
         }
       } catch (err) {
-        console.warn("[spell-check] skip route parse failed", err);
+        console.warn("[spell-check] skip route parse failed", _reason(err));
       }
       return new Response(null, { status: 204 });
     },
