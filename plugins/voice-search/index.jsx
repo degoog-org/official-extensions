@@ -53,9 +53,9 @@ const _config = async (_request, { settings }) => {
   return Response.json(config, { headers: { "Cache-Control": "no-store" } });
 };
 
-const _askForModels = async ({ modelHost }, signal) => {
+const _askForModels = async ({ modelHost }, fetch, signal) => {
   try {
-    return await findModels(modelHost, _core.fetch, signal);
+    return await findModels(modelHost, fetch, signal);
   } catch (err) {
     console.warn(`[voice-search] the list of models could not be read: ${err.code ?? err.message}`);
     return [];
@@ -79,12 +79,12 @@ export default extension({
   configure: (settings) => {
     if (_core) prepareSpeech(settings, _core.fetch);
   },
-  getFieldOptions: async (key, values, signal) => {
+  getFieldOptions: async (key, values, signal, { fetch, t }) => {
     if (key !== "model") return { options: [] };
-    const options = await _askForModels(values, signal);
+    const options = await _askForModels(values, fetch, signal);
     return {
       options,
-      notice: options.length ? _core.t("notices.foundModels", { count: options.length }) : _core.t("notices.noModels"),
+      notice: options.length ? t("notices.foundModels", { count: options.length }) : t("notices.noModels"),
     };
   },
   searchButtons: [{ id: "mic", icon: "mic.svg" }],

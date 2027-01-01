@@ -1,5 +1,4 @@
 import { canListen, openMicrophone } from "./microphone.client.js";
-import { openPanel, showToast } from "./panel.client.js";
 import { phraseFinder } from "./phrases.client.js";
 import { openRecognizer } from "./recognizer.client.js";
 import { joined, leadingBangs, withoutTrigger } from "./wording.client.js";
@@ -14,8 +13,7 @@ function _search(input) {
   else document.getElementById("results-search-btn")?.click();
 }
 
-const _listen = ({ input, button, config, recognizer, say, tell, onStop }) => {
-  const bar = input.closest(".degoog-search-bar");
+const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onStop }) => {
   const typed = input.value;
   const bangs = leadingBangs(typed);
   const language = (config.language || document.documentElement.lang || navigator.language).split("-")[0].toLowerCase();
@@ -38,7 +36,7 @@ const _listen = ({ input, button, config, recognizer, say, tell, onStop }) => {
   };
 
   const show = () => {
-    panel.show(said, guess, status());
+    panel.say({ said, guess, status: status() });
     input.value = joined(bangs, said, guess);
     input.scrollLeft = input.scrollWidth;
   };
@@ -115,10 +113,8 @@ const _listen = ({ input, button, config, recognizer, say, tell, onStop }) => {
   };
 
   const phrases = phraseFinder(config, { onSpeech: waitForSilence, onGrowing: preview, onEnd: understand });
-  const panel = openPanel({
-    bar,
-    extension: button.dataset.ext,
-    words: { hint: say("hint"), stop: say("stop"), trigger: config.triggerWord },
+  const panel = openPanel(input.closest(".degoog-search-bar"), {
+    triggerWord: config.triggerWord,
     colors: config.colors,
     loudness: () => level,
     onStop: () => stop(),
@@ -153,7 +149,7 @@ const _listen = ({ input, button, config, recognizer, say, tell, onStop }) => {
 
 export const dictation = (ctx) => {
   const recognizer = openRecognizer(ctx);
-  const say = (key, vars) => ctx.t(`voice-search-command.script.${key}`, vars);
+  const say = (key, vars) => ctx.t(`script.${key}`, vars);
   let asked = null;
   let running = null;
   let isStarting = false;
@@ -165,7 +161,8 @@ export const dictation = (ctx) => {
     }));
 
   const start = async ({ input, button }) => {
-    const tell = (problem) => showToast(button.dataset.ext, say(problem));
+    const panels = import("./panel.client.jsx");
+    const tell = async (problem) => (await panels).showToast(ctx, problem);
     if (!canListen()) {
       tell("insecure");
       return;
@@ -174,6 +171,7 @@ export const dictation = (ctx) => {
     let problem = "unavailable";
     try {
       const config = await settings();
+      const { openPanel } = await panels;
       problem = "workerFailed";
       const session = _listen({
         input,
@@ -182,6 +180,7 @@ export const dictation = (ctx) => {
         recognizer,
         say,
         tell,
+        openPanel: (bar, props) => openPanel(ctx, bar, props),
         onStop: () => {
           running = null;
         },
