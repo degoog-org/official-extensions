@@ -1,0 +1,61 @@
+#app #main-home > [data-ext$="rss"] {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: var(--r);
+
+  &:has(.degoog-card) {
+    background: var(--tint);
+  }
+
+  .degoog-strip {
+    border-radius: inherit;
+  }
+
+  .degoog-strip > div {
+    grid-auto-flow: column;
+    grid-auto-columns: 17.5rem;
+    gap: var(--s4);
+    inline-size: max-content;
+    padding: var(--s4);
+
+    @media (max-width: 767px) {
+      grid-auto-columns: min(17.5rem, calc(82vw - 2 * var(--edge)));
+    }
+  }
+
+  .degoog-card {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .degoog-card-picture {
+    margin: 0 0 0.6rem;
+    border-radius: var(--r);
+    background: var(--tint-2);
+  }
+
+  .degoog-card-above {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .degoog-panel--slot-title {
+    padding-inline: 0.25rem;
+    font-size: 1.0625rem;
+    font-stretch: 88%;
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .degoog-card:hover .degoog-card-link {
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+  }
+}

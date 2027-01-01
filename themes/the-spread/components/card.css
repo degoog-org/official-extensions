@@ -1,0 +1,6 @@
+#app #results-main [data-ext] {
+  :where(.degoog-card) > .degoog-panel--slot-title {
+    padding: 0;
+    color: inherit;
+  }
+}

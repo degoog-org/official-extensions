@@ -265,7 +265,7 @@
       "path": "themes/the-spread",
       "name": "The Spread",
       "description": "EXPERIMENTAL - Large type and numbered results, with the first one set bigger, like a newspaper spread",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     }
   ],

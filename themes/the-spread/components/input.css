@@ -1,0 +1,13 @@
+#app [data-ext] .settings-num {
+  border-radius: var(--r);
+
+  .settings-num-input.degoog-input {
+    border-radius: 0;
+    background: none;
+  }
+}
+
+#app [data-ext] .degoog-input:not(.settings-num-input):focus-visible {
+  outline: 0.125rem solid var(--ink);
+  outline-offset: 0;
+}

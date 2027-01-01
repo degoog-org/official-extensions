@@ -82,9 +82,25 @@ html[dir="rtl"] #app #pagination .pagination-nav i {
   padding-top: 1.5rem;
 }
 
-#app #results-page:has(> #results-tabs.spread-bare) #results-list > .command-result:is(.help-container, .command-uuid, .command-speedtest, .password-result, .es-command, [class="command-result"]),
-#app #results-page:has(> #results-tabs.spread-bare) #results-list .colors-toolbar,
-#app #results-page:has(> #results-tabs.spread-bare) #results-list .ip-row:first-child {
+#app
+  #results-page:has(> #results-tabs.spread-bare)
+  #results-list
+  > .command-result:is(
+    .help-container,
+    .command-uuid,
+    .command-speedtest,
+    .password-result,
+    .es-command,
+    [class="command-result"]:not([data-ext$="define"], [data-ext$="weather"])
+  ),
+#app
+  #results-page:has(> #results-tabs.spread-bare)
+  #results-list
+  .colors-toolbar,
+#app
+  #results-page:has(> #results-tabs.spread-bare)
+  #results-list
+  .ip-row:first-child {
   padding-top: 0;
 }
 

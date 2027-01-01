@@ -1,0 +1,87 @@
+#app #results-main [data-ext$="ai-summary"] {
+  padding-block: var(--s3);
+
+  .ai-head {
+    justify-content: space-between;
+  }
+
+  .ai-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mark);
+  }
+
+  .ai-sites {
+    min-height: var(--control);
+    padding: 0 var(--s3);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .ai-answer--clipped {
+    height: 3.5rem;
+    mask-image: none;
+  }
+
+  .ai-text {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .ai-text p {
+    line-height: 1.75rem;
+  }
+
+  .ai-cite {
+    padding-inline: 0;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  :is(.ai-more, .ai-less) {
+    justify-self: start;
+    width: auto;
+    min-height: var(--control);
+    padding: 0 var(--s4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .ai-site {
+    border-radius: var(--r);
+    background: var(--tint-2);
+  }
+
+  .ai-site:hover {
+    background: var(--field);
+  }
+
+  .ai-site h3 {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--mark);
+  }
+
+  .ai-question {
+    border-radius: var(--r) 0 var(--r) var(--r);
+  }
+
+  .ai-field {
+    border-radius: var(--r);
+    background: var(--field);
+  }
+
+  .ai-input--rainbow {
+    border-radius: calc(var(--r) + 0.125rem);
+  }
+
+  .ai-cited {
+    border-radius: var(--r);
+    background: var(--pop);
+  }
+
+  .ai-cited .ai-site {
+    background: none;
+  }
+}

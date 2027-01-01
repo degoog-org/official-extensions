@@ -1,0 +1,22 @@
+#app .degoog-popover {
+  padding: 1.125rem;
+  border-radius: var(--r);
+  background: var(--pop);
+
+  h3 {
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    margin-block-start: var(--s4);
+  }
+}
+
+@media (max-width: 767px) {
+  #app .degoog-popover {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    margin-inline: var(--s2);
+  }
+}

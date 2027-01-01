@@ -1,0 +1,8 @@
+#app #results-main [data-ext$="math-slot"] .math-calc-key.btn--primary {
+  &,
+  &:hover {
+    background: var(--mark);
+    color: var(--on-mark);
+    font-weight: 700;
+  }
+}

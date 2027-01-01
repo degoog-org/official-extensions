@@ -1,0 +1,4 @@
+#app #results-main :is(#at-a-glance, #slot-above-results):has([data-ext]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -1,0 +1,17 @@
+#app #results-main [data-ext$="define"] {
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--mark);
+  }
+
+  h3 small {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  .meaning {
+    margin-block-start: var(--s3);
+  }
+}
