@@ -41,29 +41,6 @@
   color: var(--text-secondary);
 }
 
-.es-tabs {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.es-tab {
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-
-.es-tab:hover {
-  background: var(--bg-hover);
-}
-
-.es-tab--on {
-  background: var(--primary);
-  color: var(--white);
-}
-
-
 .es-command .degoog-stat-value {
   order: -1;
   font-size: 1.4rem;

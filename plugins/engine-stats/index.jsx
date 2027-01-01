@@ -56,6 +56,7 @@ export default extension({
 
   command: {
     trigger: "engine-stats",
+    wide: true,
     aliases: ["enginestats", "estats"],
     naturalLanguagePhrases: ["engine stats", "engine statistics", "engine health"],
     description: "Shows per-engine response times, failure rates and result counts.",

@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Icon, Stat } from "degoog";
+import { Badge, Card, Grid, Icon, Stat, Tabs } from "degoog";
 
 const HEALTHY_FAIL_PCT = 5;
 const SHAKY_FAIL_PCT = 25;
@@ -39,7 +39,7 @@ const _healthOf = (row) => {
 
 const _sum = (rows, key) => rows.reduce((sum, row) => sum + row[key], 0);
 
-export const Heading = ({ windows, active, basePath }) => (
+export const Heading = ({ windows, active, basePath }, { t }) => (
   <div class="es-header">
     <div class="es-heading">
       <span class="es-logo">
@@ -50,16 +50,15 @@ export const Heading = ({ windows, active, basePath }) => (
         <span class="es-subtitle">last {active}</span>
       </div>
     </div>
-    <div class="es-tabs">
-      {windows.map((each) => (
-        <a
-          class={each === active ? "es-tab es-tab--on" : "es-tab"}
-          href={`${basePath}/search?q=${encodeURIComponent(`!engine-stats ${each}`)}`}
-        >
-          {each}
-        </a>
-      ))}
-    </div>
+    <Tabs
+      label={t("period")}
+      value={active}
+      tabs={windows.map((each) => ({
+        value: each,
+        label: each,
+        href: `${basePath}/search?q=${encodeURIComponent(`!engine-stats ${each}`)}`,
+      }))}
+    />
   </div>
 );
 
