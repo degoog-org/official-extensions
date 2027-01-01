@@ -1,4 +1,4 @@
-import { extension } from "degoog";
+import { extension, Notice } from "degoog";
 import Board from "./board.client.jsx";
 import { Widgets } from "./widgets.client.jsx";
 import { createClient, flattenWidgets } from "./api.ts";
@@ -302,7 +302,7 @@ export default extension({
       const { t } = ctx;
       if (!_isOpenTo(ctx)) return { title: TITLE, html: "" };
       const slug = await _activePage(ctx);
-      if (!ctx.settings.baseUrl.trim() || !slug) return { title: TITLE, html: <p>{t("command.notConfigured")}</p> };
+      if (!ctx.settings.baseUrl.trim() || !slug) return { title: TITLE, html: <Notice>{t("command.notConfigured")}</Notice> };
       try {
         const { cards, pageName } = await _build(ctx, slug);
         const query = args.trim().toLowerCase();
@@ -312,14 +312,10 @@ export default extension({
         );
         return {
           title: `${TITLE} - ${pageName}`,
-          html: shown.length ? (
-            <Widgets cards={shown} />
-          ) : (
-            <p>{query ? t("command.noMatchFor", { query }) : t("command.noMatch")}</p>
-          ),
+          html: <Widgets cards={shown} empty={query ? t("command.noMatchFor", { query }) : t("command.noMatch")} />,
         };
       } catch (err) {
-        return { title: TITLE, html: <p>{t("command.unreachable", { reason: _explain(err, t) })}</p> };
+        return { title: TITLE, html: <Notice variant="error">{t("command.unreachable", { reason: _explain(err, t) })}</Notice> };
       }
     },
   },

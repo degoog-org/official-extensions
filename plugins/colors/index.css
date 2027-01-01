@@ -2,16 +2,17 @@
   overflow: hidden;
 }
 
+.colors-style-wrap {
+  width: auto;
+  min-width: 8rem;
+}
+
 .colors-toolbar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-bottom: 1rem;
-}
-
-.colors-style-wrap {
-  min-width: 8rem;
 }
 
 .colors-boxes {
@@ -73,8 +74,4 @@
 
 .colors-command .box .colors-hex:hover {
   background: rgba(0, 0, 0, 0.12);
-}
-
-.colors-command .box .colors-hex.colors-hex--copied {
-  opacity: 0.85;
 }

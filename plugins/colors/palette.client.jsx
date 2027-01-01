@@ -1,7 +1,6 @@
-import { Badge, Icon } from "degoog";
-import { BOXES, STYLE_NAMES, copyText, seededBoxes, shuffled } from "./swatches.client.js";
+import { Badge, Button, Icon, Select } from "degoog";
+import { BOXES, STYLE_NAMES, seededBoxes, shuffled } from "./swatches.client.js";
 
-const COPIED_MS = 1200;
 const USUAL_STYLE = "vibrant";
 const TYPING_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
 
@@ -22,27 +21,16 @@ export default function Palette(_props, { state, t }) {
     state.boxes = boxes.map((box, i) => (i === index ? { ...box, locked: !box.locked } : box));
   };
 
-  const copy = async (event, index) => {
-    const { hex } = boxes[index];
-    if (!hex || !(await copyText(event.target, hex))) return;
-    state.copied = index;
-    setTimeout(() => {
-      state.copied = null;
-    }, COPIED_MS);
-  };
-
   return (
     <div class="colors-command">
       <div class="colors-toolbar">
-        <label class="degoog-select-wrap colors-style-wrap">
-          <select class="colors-style degoog-input" aria-label={t("colors-command.style")} onChange={pick}>
-            {STYLE_NAMES.map((name) => (
-              <option value={name} selected={name === style}>
-                {t(`colors-command.${name}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Select class="colors-style" wrapClass="colors-style-wrap" aria-label={t("colors-command.style")} onChange={pick}>
+          {STYLE_NAMES.map((name) => (
+            <option value={name} selected={name === style}>
+              {t(`colors-command.${name}`)}
+            </option>
+          ))}
+        </Select>
         <Badge>{t("colors-command.hint")}</Badge>
       </div>
       <div class="colors-boxes" role="group" aria-label={t("colors-command.palette")}>
@@ -55,15 +43,15 @@ export default function Palette(_props, { state, t }) {
             <span class="colors-lock" aria-hidden="true">
               <Icon name="lock" />
             </span>
-            <button
-              type="button"
-              class={state.copied === index ? "colors-hex colors-hex--copied" : "colors-hex"}
+            <Button
+              variant="link"
+              class="colors-hex"
+              copy={box.hex}
               style={box.text && `color: ${box.text}`}
-              aria-label={t(state.copied === index ? "colors-command.copied" : "colors-command.copy")}
-              onClick={(event) => copy(event, index)}
+              aria-label={t("colors-command.copy")}
             >
               {box.hex}
-            </button>
+            </Button>
           </div>
         ))}
       </div>

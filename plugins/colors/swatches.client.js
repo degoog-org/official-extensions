@@ -54,19 +54,3 @@ export const shuffled = (boxes, style, keepSeeds = false) => {
     return _fromHsl((hue + OFFSETS[i]) % 360, _between(sMin, sMax), _between(lMin, lMax));
   });
 };
-
-export const copyText = async (element, text) => {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(element);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    document.execCommand("copy");
-    selection.removeAllRanges();
-    return false;
-  }
-};

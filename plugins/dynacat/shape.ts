@@ -58,7 +58,7 @@ export type Body =
   | {
       kind: "generic";
       tiles: { label: string; value: string }[];
-      groups: { label: string; text?: string; rows?: string[][] }[];
+      groups: { label: string; text?: string; columns?: string[]; rows?: string[][] }[];
     };
 
 export interface Source {
@@ -265,12 +265,12 @@ const _table = (label: string, rows: any[]) => {
     .filter((key) => isScalar(rows[0][key]))
     .slice(0, 3);
   if (columns.length === 0) return null;
-  return { label, rows: rows.slice(0, 8).map((row) => columns.map((column) => _cell(row[column]))) };
+  return { label, columns, rows: rows.slice(0, 8).map((row) => columns.map((column) => _cell(row[column]))) };
 };
 
 const generic: Shaper = (data) => {
   const tiles: { label: string; value: string }[] = [];
-  const groups: { label: string; text?: string; rows?: string[][] }[] = [];
+  const groups: { label: string; text?: string; columns?: string[]; rows?: string[][] }[] = [];
   const walk = (value: unknown, path: string, depth: number): void => {
     if (depth > 2 || value == null) return;
     if (isScalar(value)) {

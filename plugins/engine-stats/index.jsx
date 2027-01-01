@@ -1,5 +1,5 @@
 import { extension } from "degoog";
-import { Heading, Summary, Table } from "./report.jsx";
+import { Heading, Runs, Summary } from "./report.jsx";
 import { BUCKET_MS, loadStats, recordRun, setRetention, snapshot } from "./src/store.ts";
 
 const WINDOWS = ["1h", "6h", "24h", "48h"];
@@ -76,7 +76,7 @@ export default extension({
           <div class="es-command">
             <Heading windows={WINDOWS} active={active} basePath={basePath} />
             <Summary rows={rows} />
-            <Table rows={rows} />
+            <Runs rows={rows} />
             <p class="es-foot">
               Percentiles are bucketed approximations. Cache replays are counted separately and never affect timings.
             </p>

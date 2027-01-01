@@ -1,4 +1,4 @@
-import { Button, Card } from "degoog";
+import { Button, Card, Checkbox, Notice, Select } from "degoog";
 import { Widgets } from "./widgets.client.jsx";
 
 const PHONE = "(max-width: 767px)";
@@ -58,13 +58,12 @@ const Picker = ({ draft, isBusy }, ctx) => {
       <ul class="dynacat-list">
         {draft.map((card, index) => (
           <li key={card.key} class={card.visible ? "dynacat-pick" : "dynacat-pick dynacat-pick--off"}>
-            <label>
-              <input type="checkbox" checked={card.visible} onChange={(event) => _change(state, card.key, { visible: event.target.checked })} />
-              <span class="dynacat-lines">
-                <span class="dynacat-cut">{card.title}</span>
-                <small>{card.body.kind === "error" ? `${card.type} · ${t("board.error")}` : card.type}</small>
-              </span>
-            </label>
+            <Checkbox
+              checked={card.visible}
+              label={card.title}
+              hint={card.body.kind === "error" ? `${card.type} · ${t("board.error")}` : card.type}
+              onChange={(event) => _change(state, card.key, { visible: event.target.checked })}
+            />
             <span class="dynacat-tools">
               <Button title={t("board.width")} onClick={() => _change(state, card.key, { span: card.span === 2 ? 1 : 2 })}>{card.span === 2 ? "2x" : "1x"}</Button>
               <Button title={t("board.up")} disabled={index === 0} onClick={() => _move(state, index, index - 1)}>↑</Button>
@@ -82,15 +81,13 @@ const Picker = ({ draft, isBusy }, ctx) => {
 };
 
 const Dashboard = ({ data, draft, isBusy, canEdit }, { t }) => {
-  if (data.error) return <p class="dynacat-error">{data.error}</p>;
-  if (!data.page) return <p class="dynacat-empty">{t(canEdit ? "board.pickPage" : "board.signInPage")}</p>;
+  if (data.error) return <Notice variant="error">{data.error}</Notice>;
+  if (!data.page) return <Notice>{t(canEdit ? "board.pickPage" : "board.signInPage")}</Notice>;
   const visible = data.cards.filter((card) => card.visible);
   return (
     <>
       {draft ? <Picker draft={draft} isBusy={isBusy} /> : null}
-      {visible.length
-        ? <Widgets cards={visible} />
-        : <p class="dynacat-empty">{t(canEdit ? "board.nothingEditor" : "board.nothingVisitor")}</p>}
+      <Widgets cards={visible} empty={t(canEdit ? "board.nothingEditor" : "board.nothingVisitor")} />
     </>
   );
 };
@@ -107,12 +104,12 @@ export default function Board({ canEdit }, ctx) {
           {canEdit && data.pages.length ? (
             <label class="dynacat-tools">
               <small>{t("board.page")}</small>
-              <select class="dynacat-select" disabled={isBusy} onChange={(event) => event.target.value && _choose(ctx, event.target.value)}>
+              <Select wrapClass="dynacat-select" disabled={isBusy} onChange={(event) => event.target.value && _choose(ctx, event.target.value)}>
                 {data.page ? null : <option value="">{t("board.choosePage")}</option>}
                 {data.pages.map((page) => (
                   <option value={page.slug} selected={page.slug === data.page}>{`${page.name} (${page.widgets})`}</option>
                 ))}
-              </select>
+              </Select>
             </label>
           ) : <small class="dynacat-cut">{data.pageName || data.page}</small>}
         </div>

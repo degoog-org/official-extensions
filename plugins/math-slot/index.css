@@ -20,15 +20,10 @@
 
 .math-calc-expr {
   width: 100%;
-  background: var(--bg-light);
-  color: var(--text-primary);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 1.4rem;
   font-weight: 600;
   padding: 0.6rem 0.75rem;
-  border: 0;
-  border-radius: 12px;
-  outline: none;
 }
 
 .math-calc-result {
@@ -52,32 +47,10 @@
 
 .math-calc-key {
   flex: 1;
-  appearance: none;
-  border: 0;
-  border-radius: 12px;
-  background: var(--bg-light);
-  color: var(--text-primary);
-  font-family: inherit;
   font-size: 1.05rem;
   padding: 0.7rem 0;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.math-calc-key:hover {
-  background: var(--bg-hover);
 }
 
 .math-calc-fn {
   color: var(--text-secondary);
-}
-
-.math-calc-eq {
-  background: var(--brand-blue);
-  color: #fff;
-}
-
-.math-calc-eq:hover {
-  background: var(--brand-blue);
-  opacity: 0.92;
 }

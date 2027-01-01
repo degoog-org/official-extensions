@@ -46,43 +46,17 @@
   font-size: 1.4rem;
 }
 
-.es-table-wrap {
-  overflow-x: auto;
+.es-command > .degoog-table {
+  margin: 0;
 }
 
-.es-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.es-table th {
-  text-align: left;
-  padding: 0.5rem 0.6rem;
-  font-weight: 600;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--text-secondary);
+.es-command .degoog-table td {
   white-space: nowrap;
-}
-
-.es-table td {
-  padding: 0.55rem 0.6rem;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.es-row:hover td {
-  background: var(--bg-hover);
-}
-
-.es-num {
   font-variant-numeric: tabular-nums;
 }
 
 .es-engine {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
@@ -111,12 +85,12 @@
   background: var(--danger);
 }
 
-.es-row--down .es-fail,
+.es-fail--down,
 .es-error {
   color: var(--danger);
 }
 
-.es-row--shaky .es-fail {
+.es-fail--shaky {
   color: var(--warning, #d98324);
 }
 
@@ -130,7 +104,6 @@
   color: var(--text-secondary);
 }
 
-.es-empty,
 .es-foot {
   margin: 1em 0;
   color: var(--text-secondary);

@@ -39,13 +39,8 @@
 }
 
 .dynacat-select {
+  width: auto;
   max-width: 14rem;
-  padding: 0.3rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--degoog-radius);
-  background: var(--btn-bg);
-  color: var(--text-primary);
-  font: inherit;
 }
 
 .dynacat-grid {
@@ -96,10 +91,6 @@
   white-space: nowrap;
 }
 
-.dynacat-empty {
-  color: var(--text-secondary);
-}
-
 .dynacat-tone-ok {
   color: var(--success);
 }
@@ -108,7 +99,6 @@
   color: var(--warning);
 }
 
-.dynacat-error,
 .dynacat-tone-bad {
   color: var(--danger);
 }
@@ -189,10 +179,6 @@ a.dynacat-title:hover {
 
 .dynacat-thumb {
   flex: none;
-  width: 3.25rem;
-  height: 2.25rem;
-  object-fit: cover;
-  border-radius: var(--degoog-radius);
 }
 
 .dynacat-spark {
@@ -338,6 +324,10 @@ a.dynacat-title:hover {
   margin-block-start: var(--degoog-gap);
 }
 
+.dynacat-group .degoog-table :is(th, td) {
+  padding-inline: 0.5rem;
+}
+
 .dynacat-picker {
   margin-block-end: var(--degoog-gap);
 }
@@ -359,9 +349,6 @@ a.dynacat-title:hover {
 }
 
 .dynacat-pick > label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   min-width: 0;
-  cursor: pointer;
+  margin: 0;
 }

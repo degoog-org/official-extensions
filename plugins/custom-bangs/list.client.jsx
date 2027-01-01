@@ -1,4 +1,4 @@
-import { Card, Icon, List } from "degoog";
+import { Card, Input, List } from "degoog";
 
 const Bang = ({ shortcut, name, example, phrases }, { t }) => (
   <>
@@ -17,10 +17,7 @@ export default ({ bangs }, { state, t }) => {
   };
   return (
     <>
-      <div class="help-search-wrap degoog-search-bar degoog-search-bar--square-advanced">
-        <Icon name="fa-solid fa-magnifying-glass search-icon" />
-        <input type="text" class="search-input" placeholder={t("search")} aria-label={t("search")} onInput={look} />
-      </div>
+      <Input type="search" placeholder={t("search")} aria-label={t("search")} onInput={look} />
       <p>{before}<code>{t("bang")}</code>{after}</p>
       <Card>
         <List items={bangs.filter(_has(state.typed ?? "")).map((bang) => <Bang {...bang} />)} />

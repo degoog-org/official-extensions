@@ -1,3 +1,4 @@
+import { Button, Input } from "degoog";
 import { askFor } from "./sums.client.js";
 
 const DEBOUNCE_MS = 200;
@@ -10,7 +11,7 @@ const KEY_ROWS = [
   ["sqrt(", "%", ",", "="],
 ];
 const KEY_LABELS = { "/": "÷", "*": "×", "-": "−", "sqrt(": "√", back: "⌫" };
-const KEY_CLASSES = { "=": " math-calc-eq", C: " math-calc-fn", back: " math-calc-fn" };
+const FUNCTION_KEYS = ["C", "back"];
 
 const _timers = new WeakMap();
 
@@ -67,7 +68,7 @@ export default function Calculator({ expr, result }, { state, el, api }) {
   return (
     <div class="math-calc">
       <div class="math-calc-screen">
-        <input
+        <Input
           class="math-calc-expr"
           type="text"
           value={expr}
@@ -82,9 +83,13 @@ export default function Calculator({ expr, result }, { state, el, api }) {
         {KEY_ROWS.map((row) => (
           <div class="math-calc-row">
             {row.map((key) => (
-              <button type="button" class={`math-calc-key${KEY_CLASSES[key] ?? ""}`} onClick={() => press(key)}>
+              <Button
+                variant={key === "=" ? "primary" : "secondary"}
+                class={FUNCTION_KEYS.includes(key) ? "math-calc-key math-calc-fn" : "math-calc-key"}
+                onClick={() => press(key)}
+              >
                 {KEY_LABELS[key] ?? key}
-              </button>
+              </Button>
             ))}
           </div>
         ))}

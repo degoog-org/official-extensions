@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Icon, Stat, Tabs } from "degoog";
+import { Badge, Card, Grid, Icon, Stat, Table, Tabs } from "degoog";
 
 const HEALTHY_FAIL_PCT = 5;
 const SHAKY_FAIL_PCT = 25;
@@ -87,62 +87,45 @@ const LastError = ({ error }) => {
   );
 };
 
-const Row = ({ row }) => {
+const _cellsOf = (row) => {
   const health = _healthOf(row);
-  return (
-    <tr class={`es-row es-row--${health}`}>
-      <td class="es-engine">
-        <span class={`es-dot es-dot--${health}`} />
-        <span class="es-name">{row.name}</span>
-        <span class="es-chips">
-          {Object.entries(row.status)
-            .filter(([status]) => status !== "ok")
-            .sort((a, b) => b[1] - a[1])
-            .map(([status, count]) => (
-              <Badge>
-                {status} {count}
-              </Badge>
-            ))}
-        </span>
-      </td>
-      <td>
-        {row.fresh}
-        <span class="es-muted"> / {row.total}</span>
-      </td>
-      <td class="es-num es-fail">{_percent(row.failRate)}</td>
-      <td class="es-num">{_ms(row.avgTime)}</td>
-      <td class="es-num">{_percentile(row.p50, row.fresh)}</td>
-      <td class="es-num">{_percentile(row.p90, row.fresh)}</td>
-      <td class="es-num">{_percentile(row.p95, row.fresh)}</td>
-      <td class="es-num">{_ms(row.maxTime)}</td>
-      <td class="es-num">{row.avgResults == null ? "-" : row.avgResults.toFixed(1)}</td>
-      <td class="es-num">{_percent(row.zeroRate)}</td>
-      <td class="es-num es-muted">{_percent(row.cacheRate)}</td>
-      <td>
-        <LastError error={row.lastError} />
-      </td>
-    </tr>
-  );
+  return [
+    <span class="es-engine">
+      <span class={`es-dot es-dot--${health}`} />
+      <span class="es-name">{row.name}</span>
+      <span class="es-chips">
+        {Object.entries(row.status)
+          .filter(([status]) => status !== "ok")
+          .sort((a, b) => b[1] - a[1])
+          .map(([status, count]) => (
+            <Badge>
+              {status} {count}
+            </Badge>
+          ))}
+      </span>
+    </span>,
+    <>
+      {row.fresh}
+      <span class="es-muted"> / {row.total}</span>
+    </>,
+    <span class={`es-fail--${health}`}>{_percent(row.failRate)}</span>,
+    _ms(row.avgTime),
+    _percentile(row.p50, row.fresh),
+    _percentile(row.p90, row.fresh),
+    _percentile(row.p95, row.fresh),
+    _ms(row.maxTime),
+    row.avgResults == null ? "-" : row.avgResults.toFixed(1),
+    _percent(row.zeroRate),
+    <span class="es-muted">{_percent(row.cacheRate)}</span>,
+    <LastError error={row.lastError} />,
+  ];
 };
 
-export const Table = ({ rows }) => {
-  if (rows.length === 0) return <p class="es-empty">No engine runs recorded in this window yet.</p>;
-  return (
-    <div class="es-table-wrap">
-      <table class="es-table">
-        <thead>
-          <tr>
-            {COLUMNS.map(([label, hint]) => (
-              <th title={hint}>{label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <Row row={row} />
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
+export const Runs = ({ rows }) => (
+  <Table
+    label="Engine stats"
+    columns={COLUMNS.map(([label, title]) => ({ label, title }))}
+    rows={rows.map(_cellsOf)}
+    empty="No engine runs recorded in this window yet."
+  />
+);

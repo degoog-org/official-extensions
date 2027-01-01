@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Stat } from "degoog";
+import { Badge, Card, Grid, Image, List, Notice, Stat, Table } from "degoog";
 
 const _say = (words, { t, ago }) => {
   if (typeof words === "string") return words;
@@ -8,7 +8,7 @@ const _say = (words, { t, ago }) => {
 
 const Pill = ({ tone, children }) => <Badge class={`dynacat-pill dynacat-tone-${tone}`}>{children}</Badge>;
 
-const Empty = ({ note }, { t }) => <p class="dynacat-empty">{t(note)}</p>;
+const Empty = ({ note }, { t }) => <List items={[]} empty={t(note)} />;
 
 const Meter = ({ meter }, ctx) => (
   <div class="dynacat-meter">
@@ -69,7 +69,7 @@ const Weather = ({ body }, { t }) => {
 const Row = ({ row, isStacked }, ctx) => (
   <li class={isStacked ? "dynacat-row dynacat-row--stacked" : "dynacat-row"}>
     {row.dot ? <span class={`dynacat-dot dynacat-tone-${row.dot}`} /> : null}
-    {row.image ? <img class="dynacat-thumb" src={row.image} alt="" loading="lazy" onerror="this.remove()" /> : null}
+    {row.image ? <Image class="dynacat-thumb" src={row.image} width={52} height={36} /> : null}
     <div class="dynacat-lines">
       {row.href
         ? <a class="dynacat-title" href={row.href} target="_blank" rel="noopener noreferrer">{row.title}</a>
@@ -110,16 +110,7 @@ const Generic = ({ body }) => (
     {body.groups.map((group) => (
       <div class="dynacat-group">
         <small>{group.label}</small>
-        {group.rows ? (
-          <ul class="dynacat-list">
-            {group.rows.map(([first, ...rest]) => (
-              <li class="dynacat-row">
-                <span class="dynacat-title">{first}</span>
-                {rest.map((cell) => <small class="dynacat-side">{cell}</small>)}
-              </li>
-            ))}
-          </ul>
-        ) : <p>{group.text}</p>}
+        {group.rows ? <Table label={group.label} columns={group.columns} rows={group.rows} /> : <p>{group.text}</p>}
       </div>
     ))}
   </>
@@ -128,7 +119,7 @@ const Generic = ({ body }) => (
 const Body = ({ body }, ctx) => {
   switch (body.kind) {
     case "error":
-      return <p class="dynacat-error">{_say(body.text, ctx)}</p>;
+      return <Notice variant="error">{_say(body.text, ctx)}</Notice>;
     case "servers":
       return body.servers.map((server) => <Server server={server} />);
     case "weather":
@@ -152,8 +143,8 @@ const Widget = ({ card }) => (
   </Card>
 );
 
-export const Widgets = ({ cards }) => (
-  <Grid columns={4} min="15.5rem" class="dynacat-grid">
+export const Widgets = ({ cards, empty }) => (
+  <Grid columns={4} min="15.5rem" class="dynacat-grid" empty={empty}>
     {cards.map((card) => <Widget key={card.key} card={card} />)}
   </Grid>
 );
