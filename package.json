@@ -245,7 +245,7 @@
       "path": "themes/dynacat",
       "name": "Dynacat",
       "description": "Dynacat's dashboard colors on degoog. Violet-tinted neutrals, one purple accent, monospace type, flat 5px corners.",
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "path": "themes/second-opinion",
