@@ -10,7 +10,11 @@
   font-weight: 400;
   line-height: 1.5;
 
-  &:has(+ .degoog-badge)::after { content: ","; }
+  &:has(+ .degoog-badge)::after {
+    content: ",";
+  }
 
-  + .degoog-badge { margin-inline-start: 0.25rem; }
+  + .degoog-badge {
+    margin-inline-start: 0.25rem;
+  }
 }

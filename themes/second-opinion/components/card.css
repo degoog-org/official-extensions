@@ -1,1 +1,3 @@
-[data-ext] .degoog-card .degoog-card { border-radius: var(--r-pic); }
+[data-ext] .degoog-card .degoog-card {
+  border-radius: var(--r-pic);
+}

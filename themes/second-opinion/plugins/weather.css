@@ -1,5 +1,9 @@
 [data-ext$="weather"] {
-  > h3 { margin: 0; font-size: 0.9375rem; font-weight: 640; }
+  > h3 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 640;
+  }
 
   .sky {
     gap: 1.5rem;
@@ -8,7 +12,9 @@
     font-size: 1.0625rem;
     font-weight: 540;
 
-    > i { font-size: 3rem; }
+    > i {
+      font-size: 3rem;
+    }
 
     strong {
       display: block;
@@ -19,16 +25,33 @@
       letter-spacing: -0.02em;
     }
 
-    small { font-size: max(0.8125rem, 12px); }
+    small {
+      font-size: max(0.8125rem, 12px);
+    }
   }
 
-  .degoog-stat-value { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .degoog-stat-value {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
 
-  .week { overflow: visible; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .week {
+    overflow: visible;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
 
-  .degoog-list { margin-inline: -0.75rem; }
+  .degoog-list {
+    margin-inline: -0.75rem;
+  }
 
-  .degoog-accordion { margin: 0; border-radius: var(--r-in); background: none; }
+  .degoog-accordion {
+    margin: 0;
+    border-radius: var(--r-in);
+    background: none;
+  }
 
   .degoog-accordion-toggle {
     padding: 0.375rem 0.75rem;
@@ -37,17 +60,32 @@
     font-weight: 400;
   }
 
-  .degoog-accordion:is(:hover, [open]) { background: var(--bg-light); }
+  .degoog-accordion:is(:hover, [open]) {
+    background: var(--bg-light);
+  }
 
-  .weekday { grid-template-columns: 1fr 0.8fr 1.6fr 1fr; font-variant-numeric: tabular-nums; }
+  .weekday {
+    grid-template-columns: 1fr 0.8fr 1.6fr 1fr;
+    font-variant-numeric: tabular-nums;
+  }
 
-  .weekday > i { justify-self: start; font-size: 1.25rem; }
+  .weekday > i {
+    justify-self: start;
+    font-size: 1.25rem;
+  }
 
-  .degoog-accordion > .degoog-accordion-body { padding: 0.5rem 0.75rem 1rem; }
+  .degoog-accordion > .degoog-accordion-body {
+    padding: 0.5rem 0.75rem 1rem;
+  }
 
-  .hour { place-items: start; padding-inline-end: 0.5rem; }
+  .hour {
+    place-items: start;
+    padding-inline-end: 0.5rem;
+  }
 
-  .hour > i { font-size: 1.25rem; }
+  .hour > i {
+    font-size: 1.25rem;
+  }
 
   @container results (min-width: 40rem) {
     &:has(> .sky) {
@@ -56,15 +94,29 @@
       column-gap: 1.5rem;
       align-items: center;
 
-      > * { grid-column: 1 / -1; min-width: 0; }
+      > * {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
 
-      > .sky { grid-column: 1; }
+      > .sky {
+        grid-column: 1;
+      }
 
-      > .degoog-columns { grid-column: 2; grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 0; }
+      > .degoog-columns {
+        grid-column: 2;
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        margin: 0;
+      }
 
-      .degoog-stat-value { white-space: nowrap; }
+      .degoog-stat-value {
+        white-space: nowrap;
+      }
 
-      .degoog-stat > i { margin-inline-end: 0.375rem; }
+      .degoog-stat > i {
+        margin-inline-end: 0.375rem;
+      }
     }
   }
 }

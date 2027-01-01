@@ -1,5 +1,7 @@
 #main-home > [data-ext$="rss"] {
-  .degoog-strip > div { gap: 1rem; }
+  .degoog-strip > div {
+    gap: 1rem;
+  }
 
   .degoog-card {
     display: flex;
@@ -11,11 +13,25 @@
     box-shadow: none;
   }
 
-  .degoog-card-picture { margin: 0 0 0.75rem; border-radius: var(--r-pic); }
+  .degoog-card-picture {
+    margin: 0 0 0.75rem;
+    border-radius: var(--r-pic);
+  }
 
-  .degoog-card-above { order: 1; margin: 0.25rem 0 0; font-size: max(0.8125rem, 12px); }
+  .degoog-card-above {
+    order: 1;
+    margin: 0.25rem 0 0;
+    font-size: max(0.8125rem, 12px);
+  }
 
-  .degoog-panel--slot-title { font-size: 1.0625rem; font-weight: 620; line-height: 1.3; }
+  .degoog-panel--slot-title {
+    font-size: 1.0625rem;
+    font-weight: 620;
+    line-height: 1.3;
+  }
 
-  .degoog-card:hover .degoog-card-link { text-decoration: underline; text-underline-offset: 0.1875rem; }
+  .degoog-card:hover .degoog-card-link {
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+  }
 }

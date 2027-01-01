@@ -1,7 +1,12 @@
 [data-ext$="apps-pocket"] {
-  h3 { font-size: 0.9375rem; font-weight: 640; }
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 640;
+  }
 
-  .icon { border-radius: var(--r-in); }
+  .icon {
+    border-radius: var(--r-in);
+  }
 
   .label {
     display: -webkit-box;

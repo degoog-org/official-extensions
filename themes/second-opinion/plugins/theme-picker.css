@@ -1,7 +1,16 @@
 [data-ext$="theme-picker"] {
-  .degoog-card-picture { background: var(--bg-hover); color: var(--text-secondary); }
+  .degoog-card-picture {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+  }
 
-  .degoog-panel--slot-title { font-size: 1rem; font-weight: 640; }
+  .degoog-panel--slot-title {
+    font-size: 1rem;
+    font-weight: 640;
+  }
 
-  .about { font-size: 0.875rem; color: var(--text-secondary); }
+  .about {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
 }

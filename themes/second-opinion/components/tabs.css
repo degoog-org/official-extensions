@@ -1,4 +1,6 @@
-[data-ext] .degoog-tabs { gap: 1.25rem; }
+[data-ext] .degoog-tabs {
+  gap: 1.25rem;
+}
 
 [data-ext] .degoog-tab {
   padding: 0.25rem 0 0.5rem;
@@ -6,5 +8,7 @@
   font-size: 0.9375rem;
   font-weight: 640;
 
-  &.active { border-bottom-color: var(--accent); }
+  &.active {
+    border-bottom-color: var(--accent);
+  }
 }

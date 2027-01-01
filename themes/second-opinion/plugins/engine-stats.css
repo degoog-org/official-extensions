@@ -1,7 +1,11 @@
 [data-ext$="engine-stats"] {
-  .es-command { padding-block-start: 0; }
+  .es-command {
+    padding-block-start: 0;
+  }
 
-  .degoog-tabs { gap: 0.25rem; }
+  .degoog-tabs {
+    gap: 0.25rem;
+  }
 
   .degoog-tab {
     display: inline-flex;
@@ -13,10 +17,17 @@
     font-size: 0.875rem;
     font-weight: 560;
 
-    &.active { background: var(--accent); color: var(--on-accent); }
+    &.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
   }
 
-  .degoog-table tbody > tr { background: none; }
+  .degoog-table tbody > tr {
+    background: none;
+  }
 
-  .degoog-table :is(th, td):first-child { padding-inline-start: 0; }
+  .degoog-table :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
 }
