@@ -1,0 +1,19 @@
+.picker {
+  width: min(60rem, calc(100vw - 2rem));
+}
+
+.themes {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
+.initial {
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.about {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

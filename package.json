@@ -149,7 +149,7 @@
       "path": "plugins/theme-picker",
       "name": "Theme picker",
       "description": "Palette icon next to the settings icon. It opens previews of every installed theme, and clicking one switches this browser to it.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "type": "command",
       "minDegoogVersion": "1.4.0"
     },
