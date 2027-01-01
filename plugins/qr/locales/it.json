@@ -1,6 +1,12 @@
 {
   "qr-command": {
     "name": "Codice QR",
-    "description": "Genera un codice QR per un URL."
+    "description": "Genera un codice QR per un URL.",
+    "usage": {
+      "label": "Uso:",
+      "example": "Esempio:",
+      "or": "oppure"
+    },
+    "alt": "Codice QR"
   }
 }

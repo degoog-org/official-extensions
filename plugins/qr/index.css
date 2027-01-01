@@ -1,0 +1,12 @@
+.qr-result .qr-label {
+  word-break: break-all;
+  font-size: 0.9rem;
+  line-height: normal;
+  color: var(--text-secondary);
+  margin-block: 1em 0.75rem;
+}
+
+.qr-result .qr-image {
+  display: block;
+  border-radius: 8px;
+}

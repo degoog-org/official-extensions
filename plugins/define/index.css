@@ -1,0 +1,36 @@
+.define-result {
+  line-height: normal;
+}
+
+.define-result .define-word {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: normal;
+  margin: 0 0 0.25rem 0;
+}
+
+.define-phonetic {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.define-meaning {
+  margin-bottom: 1rem;
+}
+
+.define-pos {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.define-list {
+  margin: 0.25rem 0 0 1rem;
+  padding-left: 0.5rem;
+}
+
+.define-example {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
