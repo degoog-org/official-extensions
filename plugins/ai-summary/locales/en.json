@@ -30,6 +30,13 @@
     "source-read": "Read",
     "source-found": "Found by search",
     "source-cited": "Cited",
+    "notices": {
+      "detected": "Detected {provider} at {origin}.",
+      "detectedDefault": "Detected {provider} on the default {origin}, since no base URL is set.",
+      "unknown": "Could not identify {origin}. Pick a provider yourself, OpenAI compatible is the safe bet.",
+      "models": "{count} models served over the {provider} API.",
+      "noModels": "No models came back from the {provider} API. Check the base URL and key, or type the model id yourself."
+    },
     "api": {
       "language": "Two-letter language code the answer should be written in.",
       "animations": {
