@@ -1,0 +1,80 @@
+.colors-command {
+  overflow: hidden;
+}
+
+.colors-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+}
+
+.colors-style-wrap {
+  min-width: 8rem;
+}
+
+.colors-boxes {
+  display: flex;
+  width: 100%;
+  min-height: 14rem;
+  max-height: 20rem;
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  border: 1px solid var(--border-light, rgba(128, 128, 128, 0.25));
+}
+
+.colors-command .box {
+  width: 20%;
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.colors-command .box:hover {
+  filter: brightness(1.05);
+}
+
+.colors-command .colors-lock {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.75rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.colors-command .box.locked .colors-lock {
+  display: flex;
+}
+
+.colors-command .box .colors-hex {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translate(-50%, 0);
+  position: absolute;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  z-index: 2;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.colors-command .box .colors-hex:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.colors-command .box .colors-hex.colors-hex--copied {
+  opacity: 0.85;
+}

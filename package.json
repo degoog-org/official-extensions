@@ -102,7 +102,7 @@
       "path": "plugins/colors",
       "name": "Colors",
       "description": "Generate a five-color palette. Space to shuffle, click to lock.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "type": "command"
     },
     {
