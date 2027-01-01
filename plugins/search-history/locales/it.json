@@ -12,6 +12,8 @@
         "label": "Richiedi l'accesso",
         "description": "Solo chi ha effettuato l'accesso alle Impostazioni può leggere, aggiungere o eliminare la cronologia. Le ricerche degli altri non vengono registrate."
       }
-    }
+    },
+    "empty": "Ancora nessuna ricerca.",
+    "delete": "Elimina"
   }
 }

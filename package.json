@@ -63,7 +63,7 @@
       "path": "plugins/search-history",
       "name": "Search history",
       "description": "Stores search history in data/history.json with timestamps; !history shows a paginated, deletable list.",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "type": "command",
       "minDegoogVersion": "1.3.0"
     },
