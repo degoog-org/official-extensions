@@ -87,7 +87,7 @@
       "name": "Jellyfin",
       "minDegoogVersion": "1.1.0",
       "description": "Search your Jellyfin media library.",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "type": "command"
     },
     {
