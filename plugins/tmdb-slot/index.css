@@ -188,6 +188,11 @@
   overflow: hidden;
 }
 
+.tm-person .degoog-panel--slot-title a,
+.tm-film .degoog-panel--slot-title a {
+  text-align: inherit;
+}
+
 .tm-character {
   font-size: 0.65rem;
   color: var(--text-secondary);
@@ -239,14 +244,6 @@
   font-weight: 500;
   color: var(--primary);
   text-decoration: none;
-}
-
-.tm-tab-bar {
-  display: flex;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .tm-film small {

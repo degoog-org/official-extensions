@@ -1,4 +1,4 @@
-import { Accordion, Card, Grid } from "degoog";
+import { Accordion, Card, Grid, Tabs } from "degoog";
 
 const SITE = "https://www.themoviedb.org";
 const IMAGES = "https://image.tmdb.org/t/p";
@@ -331,19 +331,6 @@ export const Titles = ({ found, shown, locale, say }) => {
   const panel = (each) => <TitlePanel found={each} shown={shown} locale={locale} say={say} />;
   if (found.length === 1) return panel(found[0]);
   return (
-    <div class="tm-tabs">
-      <div class="tm-tab-bar">
-        {found.map((each, i) => (
-          <button type="button" class={i ? "degoog-tab" : "degoog-tab active"} data-tm-tab={i}>
-            {_tabLabel(each, say)}
-          </button>
-        ))}
-      </div>
-      {found.map((each, i) => (
-        <div data-tm-panel={i} hidden={i > 0}>
-          {panel(each)}
-        </div>
-      ))}
-    </div>
+    <Tabs label={say("matches")} tabs={found.map((each) => ({ label: _tabLabel(each, say), content: panel(each) }))} />
   );
 };
