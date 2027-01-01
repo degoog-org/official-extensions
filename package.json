@@ -258,7 +258,7 @@
       "path": "themes/spine",
       "name": "Spine",
       "description": "EXPERIMENTAL - Search, tabs, filters and sidebar sit in one coloured column that scrolls separately from results",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     },
     {

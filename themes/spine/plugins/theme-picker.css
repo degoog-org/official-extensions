@@ -1,0 +1,19 @@
+[data-ext$="theme-picker"] {
+  .degoog-card {
+    border-radius: var(--r);
+  }
+
+  .degoog-card-picture {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+  }
+
+  .degoog-panel--slot-title {
+    font-size: 1rem;
+  }
+
+  .about {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+}

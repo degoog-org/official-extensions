@@ -1,0 +1,24 @@
+[data-ext] .degoog-tabs {
+  gap: var(--space-2);
+}
+
+[data-ext] .degoog-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--chip-r);
+  font-size: 0.875rem;
+
+  &.active {
+    background: var(--primary);
+    color: var(--ink-on-primary);
+    font-weight: 650;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-link);
+    outline-offset: 2px;
+  }
+}

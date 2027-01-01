@@ -1,0 +1,52 @@
+[data-ext$="4play-status"] {
+  .card {
+    padding-block: 0;
+  }
+
+  .mark {
+    padding: 0;
+    background: none;
+    font-size: 1.25rem;
+  }
+
+  .line > h3 {
+    font-size: 0.9375rem;
+  }
+
+  .degoog-btn {
+    min-height: var(--pill);
+    padding-block: 0;
+  }
+
+  .degoog-btn:not(.degoog-icon-btn, [hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: var(--chip-r);
+  }
+
+  header .degoog-btn--danger {
+    background: var(--bg);
+    color: var(--danger);
+  }
+
+  header .degoog-icon-btn {
+    width: var(--pill);
+    height: var(--pill);
+  }
+
+  .row {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  @media (max-width: 479px) {
+    .degoog-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .degoog-stat-value {
+      font-size: 1.25rem;
+    }
+  }
+}
