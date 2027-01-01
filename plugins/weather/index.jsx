@@ -23,7 +23,7 @@ const _weekday = (date, locale) =>
   new Date(`${date}T12:00`).toLocaleDateString(locale, { weekday: "short" });
 
 const Sky = ({ code }, { t }) => (
-  <Icon name={_icon(code)} label={t(`weather-command.codes.${code}`)} />
+  <Icon name={_icon(code)} label={t(`codes.${code}`)} />
 );
 
 const Hour = ({ hour }, { t }) => (
@@ -32,7 +32,7 @@ const Hour = ({ hour }, { t }) => (
     <Sky code={hour.weather_code} />
     <strong>{_degrees(hour.temperature_2m)}</strong>
     {hour.precipitation > 0 && (
-      <small><bdi>{hour.precipitation.toFixed(1)} {t("weather-command.script.mmSuffix")}</bdi></small>
+      <small><bdi>{hour.precipitation.toFixed(1)} {t("script.mmSuffix")}</bdi></small>
     )}
   </div>
 );
@@ -45,12 +45,12 @@ const Day = ({ day }, { t, locale }) => (
         <Sky code={day.weather_code} />
         <span>{_degrees(day.temperature_2m_max)} / {_degrees(day.temperature_2m_min)}</span>
         <span>
-          <Icon name="droplet" label={t("weather-command.now.rain")} /> {day.precipitation_probability_max ?? "-"}%
+          <Icon name="droplet" label={t("now.rain")} /> {day.precipitation_probability_max ?? "-"}%
         </span>
       </span>
     }
   >
-    <Grid scroll label={t("weather-command.script.hourlyAria")}>
+    <Grid scroll label={t("script.hourlyAria")}>
       {day.hours.map((hour) => <Hour hour={hour} />)}
     </Grid>
   </Accordion>
@@ -58,31 +58,30 @@ const Day = ({ day }, { t, locale }) => (
 
 const Forecast = ({ forecast: { place, now, units, days } }, { t }) => {
   const [today] = days;
-  const say = (key) => t(`weather-command.${key}`);
   return (
     <>
       <h3>{place}</h3>
       <div class="sky">
         <Sky code={now.weather_code} />
         <div>
-          <strong>{Math.round(now.temperature_2m)}{units.temperature_2m}</strong> {say(`codes.${now.weather_code}`)}
+          <strong>{Math.round(now.temperature_2m)}{units.temperature_2m}</strong> {t(`codes.${now.weather_code}`)}
           <br />
           <small>
-            {say("template.feelsPrefix")} {_degrees(now.apparent_temperature)} · {say("template.highLabel")} {_degrees(today.temperature_2m_max)} / {say("template.lowLabel")} {_degrees(today.temperature_2m_min)}
+            {t("template.feelsPrefix")} {_degrees(now.apparent_temperature)} · {t("template.highLabel")} {_degrees(today.temperature_2m_max)} / {t("template.lowLabel")} {_degrees(today.temperature_2m_min)}
           </small>
         </div>
       </div>
       <Grid columns={4}>
-        <Stat icon="droplet" label={say("now.humidity")} value={`${now.relative_humidity_2m}%`} />
-        <Stat icon="wind" label={say("now.wind")} value={`${Math.round(now.wind_speed_10m)} ${units.wind_speed_10m} ${_wind(now.wind_direction_10m)}`} />
-        <Stat icon="gauge" label={say("now.pressure")} value={`${Math.round(now.surface_pressure)} ${units.surface_pressure}`} />
-        <Stat icon="cloud" label={say("now.clouds")} value={`${now.cloud_cover}%`} />
-        <Stat icon="eye" label={say("now.visibility")} value={_distance(now.visibility)} />
-        <Stat icon="sun" label={say("now.uv")} value={today.uv_index_max?.toFixed(1)} />
-        <Stat icon="cloud-sun" label={say("now.sunrise")} value={_time(today.sunrise)} />
-        <Stat icon="moon" label={say("now.sunset")} value={_time(today.sunset)} />
+        <Stat icon="droplet" label={t("now.humidity")} value={`${now.relative_humidity_2m}%`} />
+        <Stat icon="wind" label={t("now.wind")} value={`${Math.round(now.wind_speed_10m)} ${units.wind_speed_10m} ${_wind(now.wind_direction_10m)}`} />
+        <Stat icon="gauge" label={t("now.pressure")} value={`${Math.round(now.surface_pressure)} ${units.surface_pressure}`} />
+        <Stat icon="cloud" label={t("now.clouds")} value={`${now.cloud_cover}%`} />
+        <Stat icon="eye" label={t("now.visibility")} value={_distance(now.visibility)} />
+        <Stat icon="sun" label={t("now.uv")} value={today.uv_index_max?.toFixed(1)} />
+        <Stat icon="cloud-sun" label={t("now.sunrise")} value={_time(today.sunrise)} />
+        <Stat icon="moon" label={t("now.sunset")} value={_time(today.sunset)} />
       </Grid>
-      <h4>{say("template.weekTitle")} <small>{say("template.weekHint")}</small></h4>
+      <h4>{t("template.weekTitle")} <small>{t("template.weekHint")}</small></h4>
       <Card class="week">
         <List items={days.map((day) => <Day day={day} />)} />
       </Card>
@@ -92,8 +91,8 @@ const Forecast = ({ forecast: { place, now, units, days } }, { t }) => {
 
 const Usage = (_props, { t }) => (
   <>
-    <p>{raw(t("weather-command.usage.needCityLine1"))}</p>
-    <p>{t("weather-command.usage.needCityLine2")}</p>
+    <p>{raw(t("usage.needCityLine1"))}</p>
+    <p>{t("usage.needCityLine2")}</p>
   </>
 );
 
@@ -125,14 +124,14 @@ export default extension({
       if (!city) return <Usage />;
       try {
         const forecast = await getForecast(city, ctx);
-        if (!forecast) return <p>{ctx.t("weather-command.usage.notFoundBefore")} <strong>{city}</strong></p>;
+        if (!forecast) return <p>{ctx.t("usage.notFoundBefore")} <strong>{city}</strong></p>;
         return { title: `Weather - ${forecast.place}`, html: <Forecast forecast={forecast} /> };
       } catch (err) {
         console.warn("weather: no forecast", err);
         return (
           <>
-            <p>{ctx.t("weather-command.usage.fetchErrorBefore")} <strong>{city}</strong>.</p>
-            <p>{ctx.t("weather-command.usage.errorDetails")} <code>{err.message}</code></p>
+            <p>{ctx.t("usage.fetchErrorBefore")} <strong>{city}</strong>.</p>
+            <p>{ctx.t("usage.errorDetails")} <code>{err.message}</code></p>
           </>
         );
       }

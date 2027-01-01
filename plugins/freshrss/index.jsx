@@ -40,12 +40,12 @@ const Article = ({ item }, { locale }) => (
 const ITEM_SCHEMA = {
   type: "object",
   properties: {
-    id: { type: "string", description: "freshrss-slot.api.item.id" },
+    id: { type: "string", description: "api.item.id" },
     title: { type: "string" },
     url: { type: "string" },
     snippet: { type: "string" },
-    source: { type: "string", description: "freshrss-slot.api.item.source" },
-    thumbnail: { type: "string", description: "freshrss-slot.api.item.thumbnail" },
+    source: { type: "string", description: "api.item.source" },
+    thumbnail: { type: "string", description: "api.item.thumbnail" },
     favicon: { type: "string" },
     pubDate: { type: "string", format: "date-time", nullable: true },
   },
@@ -148,13 +148,13 @@ export default extension({
       path: "/feed",
       rateLimit: false,
       doc: {
-        summary: "freshrss-slot.api.feed.summary",
-        description: "freshrss-slot.api.feed.description",
+        summary: "api.feed.summary",
+        description: "api.feed.description",
         query: {
           type: "object",
           properties: {
-            page: { type: "integer", minimum: 1, default: 1, description: "freshrss-slot.api.feed.page" },
-            perPage: { type: "integer", minimum: 1, maximum: MAX_PAGE_SIZE, default: PAGE_SIZE, description: "freshrss-slot.api.feed.perPage" },
+            page: { type: "integer", minimum: 1, default: 1, description: "api.feed.page" },
+            perPage: { type: "integer", minimum: 1, maximum: MAX_PAGE_SIZE, default: PAGE_SIZE, description: "api.feed.perPage" },
           },
           required: [],
         },
@@ -185,11 +185,11 @@ export default extension({
       path: "/mark-read",
       rateLimit: false,
       doc: {
-        summary: "freshrss-slot.api.markRead.summary",
-        description: "freshrss-slot.api.markRead.description",
+        summary: "api.markRead.summary",
+        description: "api.markRead.description",
         body: {
           type: "object",
-          properties: { id: { type: "string", description: "freshrss-slot.api.item.id" } },
+          properties: { id: { type: "string", description: "api.item.id" } },
           required: ["id"],
         },
         bodyType: "json",
