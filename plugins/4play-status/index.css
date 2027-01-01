@@ -114,13 +114,6 @@ section > .line:first-child {
   max-width: 34rem;
 }
 
-.note {
-  padding: 0.75rem 1rem;
-  border-radius: var(--degoog-radius);
-  background: var(--bg-light);
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 480px) {
   .row {
     flex-wrap: wrap;

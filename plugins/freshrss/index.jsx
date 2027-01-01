@@ -1,4 +1,4 @@
-import { Badge, Result, extension } from "degoog";
+import { Badge, Notice, Result, extension } from "degoog";
 import Feed from "./feed.client.jsx";
 import { getArticles, markRead } from "./reader.ts";
 
@@ -121,12 +121,12 @@ export default extension({
           title: query ? `FreshRSS - "${query}"` : `FreshRSS - ${t("latest")}`,
           html: items.length
             ? _onPage(items, page).map((item) => <Article item={item} />)
-            : <p>{query ? t("noneFor", { query }) : t("none")}</p>,
+            : <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>,
           totalPages: Math.ceil(items.length / PAGE_SIZE) || 1,
         };
       } catch (err) {
         console.warn("freshrss: no articles", err);
-        return <p>{t("failed")}</p>;
+        return <Notice variant="error">{t("failed")}</Notice>;
       }
     },
   },

@@ -1,4 +1,4 @@
-import { Button, Icon } from "degoog";
+import { Button, Icon, Loading, Notice } from "degoog";
 import { clear, follow, load, test } from "./live.client.js";
 import { Captchas, Proxies, Sessions } from "./lists.client.jsx";
 import { duration, Empty, Header, Locked } from "./parts.client.jsx";
@@ -18,9 +18,9 @@ const Actions = ({ data, firefox }, ctx) => {
         <Icon name="rotate" />
       </Button>
       {firefox ? (
-        <a class="degoog-btn degoog-btn--primary" href={firefox} target="_blank" rel="noopener noreferrer">
+        <Button variant="primary" href={firefox} target="_blank" rel="noopener noreferrer">
           <Icon name="fa-brands fa-firefox-browser" /> {t("actions.firefox")}
-        </a>
+        </Button>
       ) : null}
       {data?.transport ? (
         <Button disabled={state.isBusy} onClick={() => test(ctx)}><Icon name="vial" /> {t("actions.test")}</Button>
@@ -33,7 +33,7 @@ const Actions = ({ data, firefox }, ctx) => {
 };
 
 const Body = ({ data, firefox }, { state, t }) => {
-  if (!data) return <Empty icon="satellite-dish">{t("loading")}</Empty>;
+  if (!data) return <Loading label={t("loading")} />;
   const { status, transport, proxies, hint } = data;
   if (!status) return <Empty icon={transport ? "moon" : "satellite-dish"}>{hint}</Empty>;
   const tabs = Array.isArray(status.captchaTabs) ? status.captchaTabs : [];
@@ -60,7 +60,11 @@ export default function Status({ lock }, { state, t }) {
   return (
     <div class="card">
       <Header about={_about(data, t)}><Actions data={data} firefox={firefox} /></Header>
-      {note ? <p class={`note ${note.tone ?? ""}`} role="status">{note.text}</p> : null}
+      {note ? (
+        <div role="status">
+          <Notice variant={note.tone === "danger" ? "error" : note.tone ?? "info"}>{note.text}</Notice>
+        </div>
+      ) : null}
       <Body data={data} firefox={firefox} />
     </div>
   );

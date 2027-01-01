@@ -1,4 +1,4 @@
-import { extension } from "degoog";
+import { Notice, extension } from "degoog";
 import { PER_PAGE, episodeQuery, exactFirst, findEpisodes, findItems, toResult, withSeasons } from "./library.ts";
 
 const AUTH_METHODS = ["auto", "modern", "legacy"];
@@ -25,10 +25,10 @@ const Usage = (_props, { t }) => (
 );
 
 const NoResults = ({ term }, { t }) => (
-  <p>{t("messages.noResults")} <strong>{term}</strong>.</p>
+  <Notice>{t("messages.noResults")} <strong>{term}</strong>.</Notice>
 );
 
-const Failed = (_props, { t }) => <p>{t("messages.failed")}</p>;
+const Failed = (_props, { t }) => <Notice variant="error">{t("messages.failed")}</Notice>;
 
 const _found = (items, term, count, ctx) => {
   const { url, thumbHeight = 400, previewHeight = 1600 } = ctx.settings;

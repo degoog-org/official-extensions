@@ -1,4 +1,4 @@
-import { Accordion, Card, Grid, Icon, List, Stat, extension, raw } from "degoog";
+import { Accordion, Card, Grid, Icon, List, Notice, Stat, extension, raw } from "degoog";
 import { getForecast } from "./forecast.ts";
 
 const WINDS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
@@ -124,15 +124,15 @@ export default extension({
       if (!city) return <Usage />;
       try {
         const forecast = await getForecast(city, ctx);
-        if (!forecast) return <p>{ctx.t("usage.notFoundBefore")} <strong>{city}</strong></p>;
+        if (!forecast) return <Notice>{ctx.t("usage.notFoundBefore")} <strong>{city}</strong></Notice>;
         return { title: `Weather - ${forecast.place}`, html: <Forecast forecast={forecast} /> };
       } catch (err) {
         console.warn("weather: no forecast", err);
         return (
-          <>
-            <p>{ctx.t("usage.fetchErrorBefore")} <strong>{city}</strong>.</p>
-            <p>{ctx.t("usage.errorDetails")} <code>{err.message}</code></p>
-          </>
+          <Notice variant="error">
+            {ctx.t("usage.fetchErrorBefore")} <strong>{city}</strong>.<br />
+            {ctx.t("usage.errorDetails")} <code>{err.message}</code>
+          </Notice>
         );
       }
     },

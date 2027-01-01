@@ -1,4 +1,4 @@
-import { Badge, Result, extension } from "degoog";
+import { Badge, Notice, Result, extension } from "degoog";
 import { keepCover, thumbRoute } from "./thumbs.ts";
 
 const PER_PAGE = 25;
@@ -87,9 +87,9 @@ const NotConfigured = (_props, { t, apiBase }) => (
 
 const Usage = (_props, { t }) => <p>{t("messages.usage")} <code>!romm &lt;search term&gt;</code></p>;
 
-const NoResults = ({ term }, { t }) => <p>{t("messages.noResults", { term })}</p>;
+const NoResults = ({ term }, { t }) => <Notice>{t("messages.noResults", { term })}</Notice>;
 
-const Failed = (_props, { t }) => <p>{t("messages.failed")}</p>;
+const Failed = (_props, { t }) => <Notice variant="error">{t("messages.failed")}</Notice>;
 
 const Rom = ({ rom, image, server }, { t }) => {
   const platform = _platform(rom) || "ROM";

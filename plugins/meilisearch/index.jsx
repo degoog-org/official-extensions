@@ -1,4 +1,4 @@
-import { Badge, Result, extension } from "degoog";
+import { Badge, Notice, Result, extension } from "degoog";
 
 const PER_PAGE = 20;
 const CROP_LENGTH = 200;
@@ -54,9 +54,9 @@ const Usage = ({ indexes }, { t }) => (
   </>
 );
 
-const NoResults = ({ term }, { t }) => <p>{t("messages.noResults", { term })}</p>;
+const NoResults = ({ term }, { t }) => <Notice>{t("messages.noResults", { term })}</Notice>;
 
-const Failed = (_props, { t }) => <p>{t("messages.failed")}</p>;
+const Failed = (_props, { t }) => <Notice variant="error">{t("messages.failed")}</Notice>;
 
 const Hit = ({ hit, index, config }) => {
   const labels = [index.replace(/_content$/, ""), hit.type, hit.source].map((label) => String(label || "").trim());

@@ -1,4 +1,4 @@
-import { extension, raw } from "degoog";
+import { Notice, extension, raw } from "degoog";
 
 const API_BASE = "https://api.dictionaryapi.dev/api/v2/entries/en";
 const MAX_MEANINGS = 5;
@@ -7,7 +7,7 @@ const MAX_DEFINITIONS = 3;
 const _extractWord = (typed) => typed.replace(/\s+means?$/i, "").trim() || typed.split(/\s+/)[0];
 
 const NotFound = ({ word }, { t }) => (
-  <p>{t("notFoundBefore")} <strong>{word}</strong>.</p>
+  <Notice>{t("notFoundBefore")} <strong>{word}</strong>.</Notice>
 );
 
 const Meaning = ({ meaning }) => (
@@ -55,7 +55,7 @@ export default extension({
         const found = entry.word || word;
         return { title: `${t("name")}: ${found}`, html: <Definition entry={entry} word={found} /> };
       } catch (err) {
-        return <p>{t("fetchError")} {String(err.message)}</p>;
+        return <Notice variant="error">{t("fetchError")} {String(err.message)}</Notice>;
       }
     },
   },

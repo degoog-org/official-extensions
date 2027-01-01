@@ -90,9 +90,9 @@ export const Captchas = ({ tabs, firefox }, ctx) => {
         return (
           <Row key={id} tone="danger" name={name} about={t("captcha.about", { id, name: containerLabel || container || "default" })} state={t("captcha.waiting")}>
             {firefox ? (
-              <a class="degoog-btn degoog-btn--primary" href={firefox} target="_blank" rel="noopener noreferrer" title={t("captcha.solveHint", { id })}>
+              <Button variant="primary" href={firefox} target="_blank" rel="noopener noreferrer" title={t("captcha.solveHint", { id })}>
                 <Icon name="fa-brands fa-firefox-browser" /> {t("captcha.solve")}
-              </a>
+              </Button>
             ) : null}
             <Button title={t("captcha.dismissHint", { name })} disabled={state.isBusy} onClick={() => dismiss(id)}>{t("captcha.dismiss")}</Button>
           </Row>

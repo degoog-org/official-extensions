@@ -1,4 +1,4 @@
-import { extension } from "degoog";
+import { Notice, extension } from "degoog";
 
 const TZ_MAP = {
   tokyo: "Asia/Tokyo",
@@ -88,7 +88,7 @@ const Usage = (_props, { t }) => (
 );
 
 const Problem = ({ error, place }, { t }) => (
-  <p>{t(`errors.${error}`)} <strong>{place}</strong></p>
+  <Notice variant={error === "lookupFailed" ? "error" : "info"}>{t(`errors.${error}`)} <strong>{place}</strong></Notice>
 );
 
 const _clock = (now, zone, locale) => {

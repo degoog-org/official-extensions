@@ -1,4 +1,4 @@
-import { Badge, Result, extension } from "degoog";
+import { Badge, Notice, Result, extension } from "degoog";
 import Feed from "./feed.client.jsx";
 import { DEFAULT_FEEDS, feedsOf, readAll, readFeed } from "./feeds.ts";
 
@@ -83,7 +83,7 @@ export default extension({
         title: `${t("title")} - ${query ? `"${query}"` : t("latest")}`,
         html: items.length
           ? _onPage(items, page).map((item) => <Article item={item} />)
-          : <p>{query ? t("noneFor", { query }) : t("none")}</p>,
+          : <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>,
         totalPages: Math.ceil(items.length / PAGE_SIZE) || 1,
       };
     },
