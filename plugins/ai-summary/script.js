@@ -6,7 +6,7 @@
  *
  * The one you want is index.jsx
  *
- * Next step: in a few releases, move this file into deprecated/
+ * We plan on removing the old extension system in March 2027, this file goes with it.
  */
 (function () {
   const glanceEl = document.getElementById("at-a-glance");

@@ -6,7 +6,7 @@
  *
  * The one you want is index.jsx
  *
- * Next step: in a few releases, move this file into deprecated/
+ * We plan on removing the old extension system in March 2027, this file goes with it.
  */
 const TARGET_RATE = 16000;
 const CHUNK = 800;

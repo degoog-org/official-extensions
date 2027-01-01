@@ -6,7 +6,7 @@
  *
  * The one you want is index.css
  *
- * Next step: in a few releases, move this file into deprecated/
+ * We plan on removing the old extension system in March 2027, this file goes with it.
  */
 .imdb-result {
   padding: 0;
