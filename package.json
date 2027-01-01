@@ -117,7 +117,7 @@
       "path": "plugins/rss",
       "name": "Home RSS Feeds",
       "description": "Shows RSS feed items above search results.",
-      "version": "1.8.3",
+      "version": "1.9.0",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },
@@ -125,7 +125,7 @@
       "path": "plugins/freshrss",
       "name": "FreshRSS",
       "description": "Shows feeds from your FreshRSS instance, same layout as the home RSS plugin, through the FreshRSS API.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },

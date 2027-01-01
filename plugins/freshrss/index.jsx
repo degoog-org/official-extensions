@@ -1,7 +1,6 @@
-import { Badge, extension } from "degoog";
-import { ago } from "./ago.client.js";
+import { Badge, Result, extension } from "degoog";
 import Feed from "./feed.client.jsx";
-import { getArticles, markRead, shortAddress } from "./reader.ts";
+import { getArticles, markRead } from "./reader.ts";
 
 const PAGE_SIZE = 20;
 const MAX_PAGE_SIZE = 100;
@@ -14,27 +13,16 @@ const _wholeNumber = (text, usual, max = Infinity) =>
   Math.min(max, Math.max(1, Number.parseInt(text, 10) || usual));
 const _shallNotPass = () => Response.json({ error: "You shall not pass!" }, { status: 401 });
 
-const Article = ({ item }, { locale }) => (
-  <div class="result-item">
-    <div class="result-item-inner">
-      <div class="result-body">
-        <div class="result-url-row">
-          {item.favicon && <img class="result-favicon" src={item.favicon} alt="" width="26" height="26" />}
-          <cite class="result-cite">{shortAddress(item.url)}</cite>
-        </div>
-        <a class="result-title" href={item.url} target="_blank" rel="noopener">{item.title}</a>
-        <p class="result-snippet">{item.snippet.slice(0, SNIPPET_LENGTH)}</p>
-        <div class="result-engines">
-          <Badge>{item.source}</Badge> <small>{ago(item.pubDate, locale)}</small>
-        </div>
-      </div>
-      {item.thumbnail && (
-        <div class="result-thumbnail-wrap">
-          <img class="result-thumbnail-img" src={item.thumbnail} alt="" loading="lazy" />
-        </div>
-      )}
-    </div>
-  </div>
+const Article = ({ item }, { ago }) => (
+  <Result
+    title={item.title}
+    url={item.url}
+    snippet={item.snippet.slice(0, SNIPPET_LENGTH)}
+    image={item.thumbnail}
+    favicon={item.favicon}
+  >
+    <Badge>{item.source}</Badge> <small>{ago(item.pubDate)}</small>
+  </Result>
 );
 
 const ITEM_SCHEMA = {
@@ -113,7 +101,7 @@ export default extension({
     execute: (_query, ctx) => {
       if (!_isSetUp(ctx) || !_isOpenTo(ctx)) return null;
       const { showOnDesktop, unreadOnly } = ctx.settings;
-      return <Feed onDesktop={showOnDesktop} unreadOnly={unreadOnly} locale={ctx.locale} />;
+      return <Feed onDesktop={showOnDesktop} unreadOnly={unreadOnly} />;
     },
   },
   command: {

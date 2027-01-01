@@ -1,5 +1,4 @@
 import { Button, Card, Icon } from "degoog";
-import { ago } from "./ago.client.js";
 
 const WIDE = "(min-width: 768px)";
 const COUNT = 100;
@@ -16,24 +15,21 @@ const _mixed = (items) => {
   return turns.sort((a, b) => a.turn - b.turn).map(({ item }) => item);
 };
 
-const Picture = ({ item: { thumbnail, favicon } }) => (
-  <div class="cover">
-    {(thumbnail || favicon) && (
-      <img class={thumbnail ? "photo" : "site-icon"} src={thumbnail || favicon} alt="" loading="lazy" onError={_hide} />
-    )}
-  </div>
-);
+const SiteIcon = ({ src }) => <img class="site-icon" src={src} alt="" loading="lazy" onError={_hide} />;
 
-const Article = ({ item, locale, canMark }, { state, post, t }) => {
+const Article = ({ item, canMark }, { state, post, t, ago }) => {
   const read = async () => {
     await post("mark-read", { id: item.id });
     state.items = state.items.filter(({ id }) => id !== item.id);
   };
   return (
-    <Card class="article">
-      <Picture item={item} />
-      <small>{[item.source, ago(item.pubDate, locale)].filter(Boolean).join(" · ")}</small>
-      <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
+    <Card
+      class="article"
+      image={item.thumbnail || (item.favicon && <SiteIcon src={item.favicon} />)}
+      href={item.url}
+      title={item.title}
+    >
+      <small>{[item.source, ago(item.pubDate)].filter(Boolean).join(" · ")}</small>
       {canMark && (
         <Button class="read" title={t("markRead")} aria-label={t("markRead")} onClick={read}>
           <Icon name="check" />
@@ -44,19 +40,18 @@ const Article = ({ item, locale, canMark }, { state, post, t }) => {
 };
 
 const Waiting = () => (
-  <Card class="article waiting" aria-hidden="true">
-    <div class="cover" />
+  <Card class="article waiting" image={null} aria-hidden="true">
     <small />
     <span />
   </Card>
 );
 
-export default function Feed({ onDesktop, unreadOnly, locale }, { state }) {
+export default function Feed({ onDesktop, unreadOnly }, { state }) {
   if (state.items?.length === 0) return null;
   return (
     <div class={onDesktop ? "feed" : "feed only-phone"}>
       {state.items
-        ? state.items.map((item) => <Article key={item.id} item={item} locale={locale} canMark={unreadOnly} />)
+        ? state.items.map((item) => <Article key={item.id} item={item} canMark={unreadOnly} />)
         : Array.from({ length: WAITING }, () => <Waiting />)}
     </div>
   );

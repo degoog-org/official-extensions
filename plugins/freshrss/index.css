@@ -4,53 +4,18 @@
 }
 
 .article {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0 0 1rem;
-  overflow: hidden;
+  padding-block-end: 0.25rem;
 }
 
-.article > * {
-  margin: 0;
-}
-
-.article > :not(.cover, .read) {
-  margin-inline: 1rem;
-}
-
-.article a {
-  color: var(--text-primary);
+.article > h3 {
+  order: 1;
   font-weight: 500;
-  line-height: 1.3;
-  text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
-.article a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.cover {
-  position: relative;
-  display: grid;
-  place-content: center;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-block-end: 0.5rem;
-  overflow: hidden;
-  background: var(--bg-hover);
-}
-
-.photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.article > small {
+  margin-block-end: 0.25rem;
 }
 
 .site-icon {
@@ -66,10 +31,10 @@
   background: var(--bg);
 }
 
-.waiting > :not(.cover) {
+.waiting > :is(small, span) {
   height: 1rem;
   border-radius: var(--degoog-radius);
-  background: var(--bg-hover);
+  background: var(--degoog-tint);
 }
 
 .waiting > small {

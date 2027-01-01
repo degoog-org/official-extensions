@@ -17,5 +17,9 @@
         "description": "Akışlarınızı ana sayfada ve bang ile yalnızca Ayarlar'da oturum açmış kişiler görür."
       }
     }
-  }
+  },
+  "title": "RSS Akışları",
+  "latest": "En yeniler",
+  "none": "RSS sonucu bulunamadı.",
+  "noneFor": "{query} için RSS sonucu bulunamadı."
 }

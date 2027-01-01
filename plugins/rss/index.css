@@ -1,0 +1,60 @@
+.feed {
+  display: grid;
+  gap: 1rem;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 0.25rem;
+}
+
+.article > h3 {
+  order: 1;
+  font-weight: 500;
+}
+
+.article > small {
+  margin-block-end: 0.25rem;
+}
+
+.site-icon {
+  width: 3rem;
+  opacity: 0.6;
+}
+
+.waiting > :is(small, span) {
+  height: 1rem;
+  border-radius: var(--degoog-radius);
+  background: var(--degoog-tint);
+}
+
+.waiting > small {
+  width: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waiting {
+    animation: rss-waiting 0.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rss-waiting {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 768px) {
+  .feed {
+    grid-auto-flow: column;
+    grid-auto-columns: 17.5rem;
+    padding-inline: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .only-phone {
+    display: none;
+  }
+}
