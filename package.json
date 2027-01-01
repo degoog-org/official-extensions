@@ -141,7 +141,7 @@
       "path": "plugins/apps-pocket",
       "name": "Apps pocket",
       "description": "App grid next to the settings icon. You manage the list in plugin settings.",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "type": "command",
       "minDegoogVersion": "1.3.0"
     },

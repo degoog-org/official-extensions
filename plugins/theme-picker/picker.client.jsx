@@ -57,7 +57,7 @@ export default function Picker({ label }, { el, state, t }) {
         {state.themes && (
           <>
             <p>{t("script.hint")}</p>
-            <Grid columns={3} class="themes">
+            <Grid columns={3} min="15rem">
               {state.themes.map((theme) => <Theme theme={theme} onClick={() => use(theme)} />)}
             </Grid>
           </>

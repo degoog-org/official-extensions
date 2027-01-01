@@ -2,6 +2,9 @@
   "apps-pocket-command": {
     "name": "Uygulama cebi",
     "description": "Ayarlar simgesinin yanına Google tarzı bir uygulama ızgarası ekler. Her uygulamanın bir etiketi, simge URL'si ve bağlantısı vardır.",
+    "apps": "Uygulamalar",
+    "usage": "Uygulamalarını Ayarlar -> Eklentiler -> Uygulama cebi bölümünden ayarla.",
+    "empty": "Henüz uygulama yok. Ayarlar -> Eklentiler -> Uygulama cebi bölümünden ekle.",
     "settings": {
       "appsJson": {
         "label": "Uygulamalar (JSON)",
