@@ -1,6 +1,7 @@
 import { originOf } from "./detect.ts";
 import { resolveProviderBaseUrl } from "./base-url.ts";
 import { withExtras } from "./headers.ts";
+import { reason } from "../../providers/send.ts";
 import {
   ANTHROPIC_DEFAULT_BASE,
   ANTHROPIC_VERSION,
@@ -42,7 +43,10 @@ const askJson = async (url, headers, config) => {
       headers: withExtras({ Accept: "application/json", ...headers }, config),
       signal: abort.signal,
     });
-    if (!res.ok) throw new Error(`status ${res.status}`);
+    if (!res.ok)
+      throw Object.assign(new Error("no list"), {
+        code: `status ${res.status}`,
+      });
     return await res.json();
   } finally {
     clearTimeout(timer);
@@ -115,7 +119,7 @@ const perplexityModels = async (config) => {
 
 const fromPerplexity = async (providerId, config) => {
   const models = await perplexityModels(config).catch((err) => {
-    console.warn(LOG_NS, `listing failed for ${providerId}`, err?.message || err);
+    console.warn(LOG_NS, `listing failed for ${providerId}`, reason(err));
     return [];
   });
   const presets = PERPLEXITY_PRESETS.map((id) => ({ value: id, label: `Preset: ${id}` }));
@@ -135,7 +139,7 @@ export const listModels = async (providerId, config) => {
   try {
     return await lister(providerId, config);
   } catch (err) {
-    console.warn(LOG_NS, `listing failed for ${providerId}`, err?.message || err);
+    console.warn(LOG_NS, `listing failed for ${providerId}`, reason(err));
     return [];
   }
 };

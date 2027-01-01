@@ -1,6 +1,7 @@
 import { resolveProviderBaseUrl } from "./base-url.ts";
 import { reasoningEffortField } from "./fields.ts";
 import { withExtras } from "./headers.ts";
+import { reason, troubleIn } from "../../providers/send.ts";
 import { readSse } from "./sse.ts";
 import {
   ChatRole,
@@ -88,13 +89,12 @@ export const streamPerplexity = async function* (config, messages, opts) {
   try {
     res = await callPerplexity(config, messages, opts);
   } catch (err) {
-    console.warn(LOG_NS, "request failed", err);
+    console.warn(LOG_NS, "request failed", reason(err));
     yield { kind: ChunkKind.Error, message: "AI request failed" };
     return;
   }
   if (!res.ok || !res.body) {
-    const text = await res.text().catch(() => "");
-    console.warn(LOG_NS, `bad response ${res.status}`, text.slice(0, 200));
+    console.warn(LOG_NS, "bad response", await troubleIn(res));
     yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
     return;
   }
@@ -123,7 +123,7 @@ export const streamPerplexity = async function* (config, messages, opts) {
       break;
     } else if (type === FAILED || type === ERROR) {
       const message = errorMessage(payload);
-      console.warn(LOG_NS, "stream failed", message.slice(0, 200));
+      console.warn(LOG_NS, "stream failed");
       yield { kind: ChunkKind.Error, message: message ? `Perplexity: ${message}` : "Perplexity request failed" };
       return;
     }

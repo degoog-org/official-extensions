@@ -1,4 +1,5 @@
 import { readSse } from "../providers/sse.ts";
+import { reason } from "../../providers/send.ts";
 
 const LOG_NS = "ai-summary:mcp";
 const PROTOCOL_VERSION = "2025-06-18";
@@ -179,7 +180,7 @@ export const callTool = async (config, name, args, signal) => {
       .join("\n");
     return { isError: Boolean(result?.isError), text, structured: result?.structuredContent ?? null };
   } catch (err) {
-    if (!signal?.aborted) console.warn(LOG_NS, `${name} failed`, err?.message ?? err);
+    if (!signal?.aborted) console.warn(LOG_NS, `${name} failed`, reason(err));
     return { isError: true, text: `Tool ${name} failed`, structured: null };
   }
 };
