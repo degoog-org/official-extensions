@@ -7,6 +7,8 @@ const STATUS_ERRORS = {
   429: "Dynacat rate limit reached",
 };
 
+const _refusal = (message, status) => Object.assign(new Error(message), { status });
+
 const trimUrl = (url) => String(url || "").trim().replace(/\/+$/, "");
 
 export const createClient = ({ baseUrl, token, username, password, fetchFn }) => {
@@ -32,8 +34,8 @@ export const createClient = ({ baseUrl, token, username, password, fetchFn }) =>
         headers: headers(),
         signal: abort.signal,
       });
-      if (STATUS_ERRORS[res.status]) throw new Error(STATUS_ERRORS[res.status]);
-      if (!res.ok) throw new Error(`Dynacat responded with ${res.status}`);
+      if (STATUS_ERRORS[res.status]) throw _refusal(STATUS_ERRORS[res.status], res.status);
+      if (!res.ok) throw _refusal(`Dynacat responded with ${res.status}`, res.status);
       return await res.json();
     } finally {
       clearTimeout(timer);

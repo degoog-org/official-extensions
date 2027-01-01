@@ -1,3 +1,18 @@
+import {
+  WEATHER_BAR_MIN_PCT,
+  cardSize,
+  clampPct,
+  containerTone,
+  duration,
+  hostOf,
+  isScalar,
+  num,
+  safeHref,
+  toneFor,
+} from "../facts.ts";
+
+export { EXCLUDED_TYPES, cardSize } from "../facts.ts";
+
 const WEATHER_CODES = {
   0: "Clear sky",
   1: "Mainly clear",
@@ -29,46 +44,12 @@ const WEATHER_CODES = {
   99: "Thunderstorm",
 };
 
-// The Dynacat API serializes no reusable data for these types: the payload is
-// empty, config-derived, an opaque blob, or transient client state.
-export const EXCLUDED_TYPES = new Set([
-  "search",
-  "bookmarks",
-  "to-do",
-  "clock",
-  "calendar",
-  "calendar-legacy",
-  "html",
-  "iframe",
-  "stopwatch",
-  "split-column",
-  "group",
-  "custom-api",
-  "dynawidgets",
-  "extension",
-  "torrenting",
-  "speedtest",
-  "playing",
-  "latest-media",
-]);
-
 export const esc = (value) =>
   String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-
-const num = (value, digits = 0) => {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "";
-  return n.toLocaleString("en-US", {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  });
-};
-
-const clampPct = (value) => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
 
 const relTime = (input) => {
   const date = input instanceof Date ? input : new Date(input);
@@ -81,30 +62,6 @@ const relTime = (input) => {
   const days = Math.floor(hours / 24);
   if (days < 30) return `${days}d ago`;
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-};
-
-const duration = (seconds) => {
-  const total = Math.max(0, Math.floor(Number(seconds) || 0));
-  const days = Math.floor(total / 86400);
-  const hours = Math.floor((total % 86400) / 3600);
-  const mins = Math.floor((total % 3600) / 60);
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${mins}m`;
-  return `${mins}m`;
-};
-
-const hostOf = (url) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return String(url || "");
-  }
-};
-
-const toneFor = (pct) => {
-  if (pct >= 90) return "bad";
-  if (pct >= 70) return "warn";
-  return "ok";
 };
 
 const meter = (label, pct, detail) => {
@@ -128,17 +85,6 @@ const pill = (text, tone) =>
 const emptyState = (text) => `<p class="dyn-empty">${esc(text)}</p>`;
 
 const listRow = (parts) => `<li class="dyn-row">${parts.join("")}</li>`;
-
-// Widget links come from whatever Dynacat aggregates, so a poisoned feed entry
-// could otherwise land a javascript: URL in the href.
-const safeHref = (url) => {
-  try {
-    const { protocol } = new URL(url, "http://dynacat.invalid");
-    return protocol === "http:" || protocol === "https:" ? url : "";
-  } catch {
-    return "";
-  }
-};
 
 const linkTitle = (url, title) => {
   const href = url ? safeHref(url) : "";
@@ -193,8 +139,6 @@ const serverStats = (data) => {
     })
     .join("");
 };
-
-const WEATHER_BAR_MIN_PCT = 18;
 
 const weather = (data) => {
   const place = data.Place || {};
@@ -275,12 +219,6 @@ const monitor = (data) => {
       })
       .join("")}</ul>`
   );
-};
-
-const containerTone = (stateIcon) => {
-  if (stateIcon === "ok") return "ok";
-  if (stateIcon === "pending") return "warn";
-  return "bad";
 };
 
 const containers = (data) => {
@@ -390,9 +328,6 @@ const watches = (data) => {
     .join("")}</ul>`;
 };
 
-const isScalar = (value) =>
-  typeof value === "string" || typeof value === "number" || typeof value === "boolean";
-
 const genericList = (key, rows) => {
   const columns = Object.keys(rows[0] || {})
     .filter((k) => isScalar(rows[0][k]))
@@ -465,18 +400,7 @@ const RENDERERS = {
   releases,
 };
 
-const SMALL_TYPES = new Set([
-  "weather",
-  "server-stats",
-  "monitor",
-  "markets",
-  "stocks",
-  "dns-stats",
-]);
-
 export const hasRenderer = (type) => Boolean(RENDERERS[type]);
-
-export const cardSize = (type) => (SMALL_TYPES.has(type) ? "small" : "large");
 
 export const renderBody = (card, ctx) => {
   if (card.error) return `<p class="dyn-error">${esc(card.error)}</p>`;

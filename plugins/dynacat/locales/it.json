@@ -1,0 +1,163 @@
+{
+  "name": "Dynacat",
+  "description": "Prende i dati dei widget da una dashboard Dynacat tramite la sua API in sola lettura e mostra quelli che ti interessano nella home di Degoog.",
+  "settings": {
+    "baseUrl": {
+      "label": "URL di Dynacat",
+      "description": "URL di base della tua istanza Dynacat. La sua configurazione deve avere `api.enabled: true`."
+    },
+    "apiToken": {
+      "label": "Token API",
+      "description": "Il valore di `api.token` nella configurazione di Dynacat."
+    },
+    "page": {
+      "label": "Pagina predefinita",
+      "description": "La pagina Dynacat da cui partire. La scelta dal menu sulla dashboard ha la precedenza."
+    },
+    "showOnHome": {
+      "label": "Mostra nella home",
+      "description": "Mostra la dashboard sotto la barra di ricerca."
+    },
+    "showOnMobile": {
+      "label": "Mostra sul telefono"
+    },
+    "refreshSeconds": {
+      "label": "Intervallo di aggiornamento (secondi)",
+      "description": "Per quanto tempo degoog tiene i dati prima di richiederli di nuovo a Dynacat."
+    },
+    "gateBehindAuth": {
+      "label": "Solo dopo l'accesso",
+      "description": "Solo chi ha effettuato l'accesso alle Impostazioni vede la dashboard, nella home e con il bang, e può cambiarne pagina e disposizione."
+    },
+    "username": {
+      "label": "Nome utente",
+      "description": "Serve solo per le pagine limitate con `allowed-users`."
+    },
+    "password": {
+      "label": "Password"
+    }
+  },
+  "options": {
+    "loadPages": "Carica le pagine",
+    "emptyHint": "Inserisci URL e token di Dynacat, poi carica le pagine.",
+    "page": "{name} ({count} widget)"
+  },
+  "notices": {
+    "setUrl": "Imposta prima l'URL di Dynacat.",
+    "noPages": "Dynacat non ha restituito pagine leggibili."
+  },
+  "errors": {
+    "401": "Dynacat ha rifiutato le credenziali",
+    "404": "Non trovato, controlla che l'API sia attiva e che la pagina esista",
+    "429": "Raggiunto il limite di richieste di Dynacat",
+    "other": "Dynacat ha risposto con {status}",
+    "noPage": "Nessuna pagina indicata"
+  },
+  "command": {
+    "notConfigured": "Dynacat non è configurato. Imposta URL e token nelle impostazioni, poi scegli una pagina dalla dashboard nella home.",
+    "noMatch": "Nessun widget corrisponde.",
+    "noMatchFor": "Nessun widget corrisponde a \"{query}\".",
+    "unreachable": "Impossibile raggiungere Dynacat: {reason}"
+  },
+  "board": {
+    "page": "Pagina",
+    "choosePage": "Scegli una pagina",
+    "refresh": "Aggiorna",
+    "customize": "Personalizza",
+    "editing": "In modifica",
+    "pickPage": "Scegli una pagina Dynacat da cui creare la tua dashboard.",
+    "signInPage": "Accedi alle Impostazioni per scegliere una pagina Dynacat.",
+    "nothingEditor": "Ancora nessun widget. Usa Personalizza per sceglierli.",
+    "nothingVisitor": "Ancora nessun widget. Accedi alle Impostazioni per sceglierli.",
+    "pickerTitle": "Scegli cosa conta",
+    "pickerHint": "Attiva, ridimensiona e riordina i widget presi da Dynacat.",
+    "width": "Larghezza della scheda",
+    "up": "Sposta su",
+    "down": "Sposta giù",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "error": "errore"
+  },
+  "widget": {
+    "unreachable": "non raggiungibile",
+    "memory": "Memoria",
+    "disk": "disco",
+    "uptime": "attivo da {time}",
+    "now": "ora",
+    "rain": "pioggia",
+    "feels": "Percepita {temperature}°",
+    "up": "{count} online",
+    "down": "{count} offline",
+    "running": "{count} in esecuzione",
+    "stopped": "{count} fermi",
+    "points": "{count} punti",
+    "comments": "{count} commenti",
+    "noServers": "Nessun server segnalato.",
+    "noMarkets": "Nessun dato di mercato.",
+    "noSites": "Nessun sito configurato.",
+    "noContainers": "Nessun container.",
+    "noPosts": "Nessun post.",
+    "noItems": "Nessun elemento nel feed.",
+    "noVideos": "Nessun video.",
+    "noReleases": "Nessuna release.",
+    "noWatches": "Nessun controllo.",
+    "nothingToShow": "Nessun dato da mostrare.",
+    "noData": "Nessun dato ricevuto.",
+    "broken": "Impossibile mostrare questo widget."
+  },
+  "weather": {
+    "0": "Cielo sereno",
+    "1": "Prevalentemente sereno",
+    "2": "Parzialmente nuvoloso",
+    "3": "Coperto",
+    "45": "Nebbia",
+    "48": "Nebbia con brina",
+    "51": "Pioviggine",
+    "53": "Pioviggine",
+    "55": "Pioviggine",
+    "56": "Pioviggine",
+    "57": "Pioviggine",
+    "61": "Pioggia",
+    "63": "Pioggia moderata",
+    "65": "Pioggia forte",
+    "66": "Pioggia gelata",
+    "67": "Pioggia gelata",
+    "71": "Neve",
+    "73": "Neve moderata",
+    "75": "Neve forte",
+    "77": "Neve granulosa",
+    "80": "Pioggia",
+    "81": "Pioggia moderata",
+    "82": "Pioggia forte",
+    "85": "Neve",
+    "86": "Neve",
+    "95": "Temporale",
+    "96": "Temporale",
+    "99": "Temporale"
+  },
+  "api": {
+    "cards": {
+      "summary": "Widget della dashboard",
+      "description": "I widget della pagina Dynacat scelta e l'elenco delle pagine. Gli errori nel raggiungere Dynacat arrivano nel campo error con stato 200.",
+      "force": "Invia 1 per saltare la cache e chiedere di nuovo a Dynacat.",
+      "page": "Slug della pagina scelta.",
+      "widgets": "Numero di widget nella pagina.",
+      "body": "Cosa mostra il widget, per tipo."
+    },
+    "page": {
+      "summary": "Scegli la pagina della dashboard",
+      "description": "Salva quale pagina Dynacat mostrano la dashboard nella home e il bang.",
+      "page": "Slug della pagina Dynacat."
+    },
+    "layout": {
+      "summary": "Salva la disposizione dei widget",
+      "description": "Sostituisce ordine, visibilità e larghezza salvati dei widget di una pagina e la rende quella scelta. I widget fuori dall'elenco tornano al loro posto, visibili e a larghezza singola.",
+      "page": "Slug della pagina Dynacat, di default quella scelta.",
+      "cards": "I widget nell'ordine in cui mostrarli."
+    },
+    "saved": {
+      "page": "Slug della pagina a cui si applica la modifica.",
+      "error": "Presente quando ok è false."
+    }
+  }
+}
