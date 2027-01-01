@@ -251,7 +251,7 @@
       "path": "themes/second-opinion",
       "name": "Second Opinion",
       "description": "EXPERIMENTAL - Shows beside each result which engines found it. The more engines aggregate, the heavier the title, and you can leave an engine out without searching again by filtering from the UI",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     },
     {

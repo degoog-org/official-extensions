@@ -1,0 +1,9 @@
+[data-ext$="define"] {
+  h3 { font-size: 1.625rem; font-weight: 800; line-height: 1.2; }
+
+  h3 small { font-size: 0.9375rem; }
+
+  .meaning em { font-size: 0.9375rem; font-style: normal; font-weight: 640; color: var(--text-primary); }
+
+  .example { font-size: 0.9375rem; }
+}
