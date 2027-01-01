@@ -23,6 +23,8 @@ const _refuse = (error, status = 400) => Response.json({ error }, { status });
 
 const _locked = () => _refuse("You shall not pass!", 401);
 
+const _mayChange = (request, ctx) => _isOpen(ctx) && request.headers.get("sec-fetch-site") !== "cross-site";
+
 const _unreadable = () => _refuse("The history file cannot be read", 500);
 
 const _maxEntries = ({ maxEntries }) => {
@@ -139,7 +141,7 @@ export default extension({
         responseSchema: ENTRY_SCHEMA,
       },
       handler: async (request, ctx) => {
-        if (!_isOpen(ctx)) return _locked();
+        if (!_mayChange(request, ctx)) return _locked();
         let body;
         try {
           body = JSON.parse((await request.text()) || "{}");
@@ -188,7 +190,7 @@ export default extension({
         destructive: true,
       },
       handler: async (request, ctx) => {
-        if (!_isOpen(ctx)) return _locked();
+        if (!_mayChange(request, ctx)) return _locked();
         const { id, return: backTo } = ctx.query;
         if (!id) return _refuse("Missing id");
         const removed = await editHistory((history) => {
