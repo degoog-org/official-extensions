@@ -36,6 +36,16 @@
       "minVotes": {
         "label": "En az oy sayısı",
         "description": "TMDB'de bundan az oyu olan film ve dizileri gizler; böylece yalnızca adı aynı olan az bilinen yapımlar çıkmaz. Sorguda \"film\" veya \"dizi\" gibi kelimeler varsa bu kontrol atlanır. Henüz çıkmamış yapımlar her zaman gösterilir. 0 hepsini gösterir."
+      },
+      "jellyfinUrl": {
+        "label": "Jellyfin URL'si",
+        "placeholder": "https://your-jellyfin-server.com",
+        "description": "İsteğe bağlı. Kitaplığınızdaki film ve dizilerde, onları Jellyfin'de açan bir düğme görünür. Burada arama yapan herkes düğmeyi ve bu adresi görebilir."
+      },
+      "jellyfinKey": {
+        "label": "Jellyfin API anahtarı",
+        "placeholder": "Jellyfin API anahtarınız",
+        "description": "Jellyfin'de Dashboard > API Keys bölümünden oluşturabilirsiniz."
       }
     },
     "template": {
@@ -53,6 +63,36 @@
       "episodes": "bölüm",
       "topBilledCast": "Başroldeki Oyuncular",
       "seriesCast": "Dizi Oyuncuları"
+    },
+    "screen": {
+      "story": "Konu",
+      "cast": "Oyuncular",
+      "episodes": "Bölümler",
+      "bestEpisodes": "En iyi bölümler",
+      "watch": "Nereden izlenir",
+      "collection": "Seri",
+      "similar": "Benzerleri",
+      "knownFor": "Bilinen yapımları",
+      "career": "Kariyer",
+      "newest": "En yeniler",
+      "life": "Hayatı",
+      "others": "Diğer eşleşmeler",
+      "originalTitle": "Orijinal ad",
+      "comesOut": "Çıkış tarihi: {date}",
+      "nextEpisode": "Sonraki bölüm: {date}",
+      "trailer": "Fragman",
+      "openJellyfin": "Jellyfin'de aç",
+      "inJellyfin": "Jellyfin'inizde var",
+      "yours": "Sizin",
+      "stream": "Yayın",
+      "free": "Ücretsiz",
+      "rent": "Kirala veya satın al",
+      "justWatch": "{region} için izleme seçenekleri, kaynak JustWatch.",
+      "ratedEpisode": "{season}, {episode}. bölüm, puanı {score}",
+      "episode": "{season}, {episode}. bölüm",
+      "readMore": "Devamını oku",
+      "back": "Geri dön: {name}",
+      "failed": "Yüklenemedi. Biraz sonra tekrar deneyin."
     }
   }
 }
