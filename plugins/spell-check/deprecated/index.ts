@@ -1,4 +1,5 @@
 const CORRECTION_TTL_MS = 15_000;
+const MAX_CORRECTIONS = 500;
 const YANDEX_SPELLER =
   "https://speller.yandex.net/services/spellservice.json/checkText";
 
@@ -105,11 +106,19 @@ const _remember = (q, { query, suggested }) => {
   const sure = query !== q;
   const corrected = sure ? query : suggested;
   if (corrected === q) return;
-  _corrections.set(q, {
+  const entry = {
     corrected,
     sure,
     expiresAt: Date.now() + CORRECTION_TTL_MS,
-  });
+  };
+  _corrections.delete(q);
+  _corrections.set(q, entry);
+  if (_corrections.size > MAX_CORRECTIONS)
+    _corrections.delete(_corrections.keys().next().value);
+  const forget = setTimeout(() => {
+    if (_corrections.get(q) === entry) _corrections.delete(q);
+  }, CORRECTION_TTL_MS);
+  forget.unref?.();
 };
 
 const _toLang = (tag) => tag.split(/[-_]/)[0].toLowerCase();
