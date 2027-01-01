@@ -2,5 +2,7 @@
   "password-command": {
     "name": "Password",
     "description": "Genera una password casuale."
-  }
+  },
+  "label": "Password generata ({length} caratteri)",
+  "hint": "Copiala e salvala in un gestore di password."
 }

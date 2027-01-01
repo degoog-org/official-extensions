@@ -2,5 +2,7 @@
   "password-command": {
     "name": "Parola",
     "description": "Rastgele bir parola oluştur."
-  }
+  },
+  "label": "Oluşturulan parola ({length} karakter)",
+  "hint": "Kopyalayıp bir parola yöneticisinde kullan."
 }
