@@ -1,10 +1,12 @@
-import { Button, Icon } from "degoog";
+import { Button, Icon, Textarea } from "degoog";
 import { ask, closeSummary, fitInput, onQuestionKey, openSummary, pokeRobot, sourcesIn, startSummary } from "./actions.client.js";
 import { WAITING } from "./stream.client.js";
 import { Answer } from "./answer.client.jsx";
 import { Cited, startCites } from "./cited.client.jsx";
 import { SitesButton, SiteStrip } from "./sites.client.jsx";
 import { Turn } from "./turn.client.jsx";
+
+const FILLING_LINES = 7;
 
 const _toggle = (list = [], index) => (list.includes(index) ? list.filter((each) => each !== index) : [...list, index]);
 
@@ -25,11 +27,11 @@ const Chat = ({ props }, ctx) => {
         />
       ))}
       <div key="input" class={props.hasRainbow ? "ai-input ai-input--rainbow" : "ai-input"}>
-        <textarea
-          class="degoog-input degoog-input--chat"
+        <Textarea
+          class="ai-field"
           placeholder={t("follow-up-placeholder")}
           aria-label={t("follow-up-placeholder")}
-          rows="1"
+          rows={1}
           onInput={({ target }) => fitInput(target)}
           onKeydown={(event) => onQuestionKey(props, ctx, event)}
         />
@@ -46,7 +48,7 @@ const Body = ({ props }, ctx) => {
   return (
     <>
       <div key="answer" class={isClipped ? "ai-answer ai-answer--clipped" : "ai-answer"}>
-        <Answer answer={summary} onRetry={() => startSummary(props, ctx, true)} />
+        <Answer answer={summary} lines={FILLING_LINES} onRetry={() => startSummary(props, ctx, true)} />
       </div>
       {isOpen && summary.status === "done" ? <Chat key="chat" props={props} /> : null}
       {hasFailed ? null : isOpen ? (

@@ -255,17 +255,9 @@
   overflow-wrap: anywhere;
 }
 
-.ai-input textarea {
+.ai-input .ai-field {
   position: relative;
-  display: block;
-  width: 100%;
-  min-height: 5rem;
   resize: none;
-}
-
-.ai-skeleton {
-  display: grid;
-  gap: 0.5rem;
 }
 
 .ai-thinking {
