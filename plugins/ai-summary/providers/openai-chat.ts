@@ -142,7 +142,7 @@ export const createOpenAIChatAdapter = ({
       return;
     }
     if (!res.ok || !res.body) {
-      console.warn(logNs, "bad response", await troubleIn(res));
+      console.warn(logNs, "bad response", await troubleIn(res, config.model));
       yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
       return;
     }

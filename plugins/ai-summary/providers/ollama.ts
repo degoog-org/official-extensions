@@ -67,7 +67,7 @@ export const streamOllama = async function* (config, messages, opts) {
     return;
   }
   if (!res.ok || !res.body) {
-    console.warn(LOG_NS, "bad response", await troubleIn(res));
+    console.warn(LOG_NS, "bad response", await troubleIn(res, config.model));
     yield { kind: ChunkKind.Error, message: `Provider returned ${res.status}` };
     return;
   }
