@@ -60,6 +60,7 @@ export default extension({
     {
       method: "get",
       path: "/qr",
+      rateLimit: false,
       doc: {
         summary: "api.qr.summary",
         description: "api.qr.description",

@@ -90,6 +90,7 @@ export default extension({
     {
       method: "get",
       path: "/apps",
+      rateLimit: false,
       doc: {
         summary: "api.apps.summary",
         description: "api.apps.description",

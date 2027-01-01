@@ -35,6 +35,7 @@ export const keepCover = async (fetch, address, init) => {
 export const thumbRoute = {
   method: "get",
   path: "/thumb",
+  rateLimit: false,
   doc: {
     summary: "api.thumb.summary",
     description: "api.thumb.description",

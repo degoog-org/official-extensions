@@ -137,6 +137,7 @@ export default extension({
     {
       method: "get",
       path: "/config",
+      rateLimit: false,
       handler: _config,
       doc: {
         summary: "api.config.summary",

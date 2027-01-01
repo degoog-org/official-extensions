@@ -241,6 +241,7 @@ export default extension({
     {
       method: "post",
       path: "/skip",
+      rateLimit: false,
       doc: {
         summary: "spell-check.api.skip.summary",
         description: "spell-check.api.skip.description",
