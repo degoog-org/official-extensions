@@ -35,6 +35,16 @@
       "minVotes": {
         "label": "Minimum votes",
         "description": "Hide movies and TV shows with fewer TMDB votes than this, so obscure titles that only share a name stay out. Words like \"movie\" or \"series\" in the query skip this check. Upcoming titles always show. 0 shows everything."
+      },
+      "jellyfinUrl": {
+        "label": "Jellyfin URL",
+        "placeholder": "https://your-jellyfin-server.com",
+        "description": "Optional. Movies and TV shows in your library get a button that opens them in Jellyfin. Everybody who searches here can see the button and this address."
+      },
+      "jellyfinKey": {
+        "label": "Jellyfin API key",
+        "placeholder": "Your Jellyfin API key",
+        "description": "Create one in Jellyfin under Dashboard > API Keys."
       }
     },
     "template": {
@@ -61,6 +71,36 @@
       "person": "person",
       "people": "people",
       "viewEpisodes": "View episodes"
+    },
+    "screen": {
+      "story": "Story",
+      "cast": "Cast",
+      "episodes": "Episodes",
+      "bestEpisodes": "Best episodes",
+      "watch": "Where to watch",
+      "collection": "Collection",
+      "similar": "More like this",
+      "knownFor": "Known for",
+      "career": "Career",
+      "newest": "Newest",
+      "life": "Life",
+      "others": "Other matches",
+      "originalTitle": "Original title",
+      "comesOut": "Comes out {date}",
+      "nextEpisode": "Next episode {date}",
+      "trailer": "Trailer",
+      "openJellyfin": "Open in Jellyfin",
+      "inJellyfin": "In your Jellyfin",
+      "yours": "Yours",
+      "stream": "Stream",
+      "free": "Free",
+      "rent": "Rent or buy",
+      "justWatch": "Availability in {region}, from JustWatch.",
+      "ratedEpisode": "{season}, episode {episode}, rated {score}",
+      "episode": "{season}, episode {episode}",
+      "readMore": "Read more",
+      "back": "Back to {name}",
+      "failed": "That didn't load. Try again in a bit."
     }
   }
 }

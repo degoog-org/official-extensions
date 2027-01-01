@@ -12,6 +12,8 @@ const CAST_PATTERN = /^(.+?)\s+cast\s*$/i;
 const NON_MEDIA_PATTERN =
   /^(how\s|what\s(is|are|does|do)\s(a|an|the)?\s?(best\s)?(way|method|difference|meaning|purpose|reason)|why\s|where\s(can|do|is)|when\s(did|does|is|was)|can\si|should\si|how\sto|define\s|weather|recipe|price\sof|buy\s|download\s|install\s|code\s|error\s|fix\s|debug\s|www\.|https?:)/i;
 
+const LATIN_ACCENTS = /(\p{Script=Latin})[\u0300-\u036f]+/gu;
+
 const TITLE_SEPARATORS = /[^\p{L}\p{N}\p{S}'#]+/u;
 
 export const looksLikeTitle = (query: string): boolean => {
@@ -78,6 +80,9 @@ export const readQuery = async (query: string) => {
 
 const _normalised = (text: string): string =>
   (text || "")
+    .normalize("NFD")
+    .replace(LATIN_ACCENTS, "$1")
+    .normalize("NFC")
     .toLowerCase()
     .replace(/[\u2018\u2019\u02BC]/g, "'")
     .trim();
@@ -115,9 +120,15 @@ export const isConfident = (
   return isAboutMedia && alike >= 0.7 && popularity >= 10;
 };
 
+const _homeOf = (lang: string | null): string | undefined =>
+  lang ? new Intl.Locale(lang).maximize().region : undefined;
+
 export const readLocale = (locale?: string) => {
   const parts = String(locale || "").match(/^([a-z]{2})(?:[-_]([a-z]{2}))?$/i);
   const lang =
     parts && parts[1].toLowerCase() !== "en" ? parts[1].toLowerCase() : null;
-  return { lang, region: parts?.[2]?.toUpperCase() || DEFAULT_REGION };
+  return {
+    lang,
+    region: parts?.[2]?.toUpperCase() || _homeOf(lang) || DEFAULT_REGION,
+  };
 };

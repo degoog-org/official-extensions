@@ -1,9 +1,13 @@
 import { isConfident, similarity } from "./matching.ts";
+import { trim } from "./trimming.ts";
 
 const API = "https://api.themoviedb.org/3";
 const MAX_TABS = 5;
 const MAX_TITLE_LOOKUPS = 3;
-const MAX_FILMS = 30;
+const MAX_APPENDED = 20;
+const MAX_SEASONS = 60;
+const SIX_HOURS = 6 * 60 * 60 * 1000;
+const PICTURES = "include_image_language=en,null";
 
 export const creditsKey = (mediaType: string): string =>
   mediaType === "tv" ? "aggregate_credits" : "credits";
@@ -22,6 +26,19 @@ export const openApi =
 
 type Api = ReturnType<typeof openApi>;
 
+export const withMemory = (api: Api, ctx: any): Api => {
+  const cache = ctx.useCache("answers", SIX_HOURS);
+  return async (path: string) => {
+    const known = await cache.get(path);
+    if (known) return known;
+    const answer = await api(path);
+    if (!answer) return null;
+    const kept = trim(answer);
+    await cache.set(path, kept);
+    return kept;
+  };
+};
+
 const _titlesOf = (result: any): string[] =>
   [
     result.title || result.name,
@@ -34,12 +51,44 @@ const _isTitle = (result: any): boolean =>
 export const search = async (api: Api, term: string): Promise<any[]> =>
   (await api(`search/multi?query=${encodeURIComponent(term)}`))?.results || [];
 
-export const findCast = async (api: Api, results: any[]) => {
-  const item = results.find(_isTitle) || results[0];
-  if (!item?.id) return null;
+export const loadTitle = async (
+  api: Api,
+  item: any,
+  {
+    translations,
+    withCollection,
+  }: { translations: string; withCollection: boolean },
+) => {
   const mediaType = item.media_type || "movie";
-  const credits = await api(`${mediaType}/${item.id}/${creditsKey(mediaType)}`);
-  return { item, mediaType, cast: credits?.cast || [] };
+  const isShow = mediaType === "tv";
+  const extras = [
+    creditsKey(mediaType),
+    isShow ? "content_ratings,season/1" : "release_dates",
+    "images,videos,watch/providers,recommendations,external_ids",
+  ].join();
+  const details = await api(
+    `${mediaType}/${item.id}?append_to_response=${extras}${translations}&${PICTURES}`,
+  );
+  const collectionId = withCollection && details?.belongs_to_collection?.id;
+  const collection = collectionId
+    ? await api(`collection/${collectionId}`).catch(() => null)
+    : null;
+  return {
+    item,
+    mediaType,
+    details,
+    collection,
+    cast: details?.[creditsKey(mediaType)]?.cast || [],
+  };
+};
+
+export const findCast = async (
+  api: Api,
+  results: any[],
+  options: { translations: string; withCollection: boolean },
+) => {
+  const item = results.find(_isTitle);
+  return item?.id ? loadTitle(api, item, options) : null;
 };
 
 export const findPerson = async (
@@ -62,6 +111,15 @@ export const findPerson = async (
   )
     return null;
 
+  const found = await loadPerson(api, person, translations);
+  return found.works.length ? found : null;
+};
+
+export const loadPerson = async (
+  api: Api,
+  person: any,
+  translations: string,
+) => {
   const info = await api(
     `person/${person.id}?append_to_response=movie_credits,tv_credits${translations}`,
   );
@@ -73,30 +131,51 @@ export const findPerson = async (
     [info?.movie_credits, info?.tv_credits].some((list) =>
       list?.crew?.some(inDepartment),
     );
-  const credits = (list: any): any[] => {
+  const credits = (list: any, mediaType: string): any[] => {
     const seen = new Set();
-    return (
-      (useCrew ? list?.crew?.filter(inDepartment) : list?.cast) || []
-    ).filter((credit: any) => !seen.has(credit.id) && seen.add(credit.id));
+    return ((useCrew ? list?.crew?.filter(inDepartment) : list?.cast) || [])
+      .filter((credit: any) => !seen.has(credit.id) && seen.add(credit.id))
+      .map((credit: any) => ({ ...credit, media_type: mediaType }));
   };
-
-  const movies = credits(info?.movie_credits)
-    .map((credit) => ({ ...credit, media_type: "movie" }))
-    .filter((credit) => credit.title && credit.release_date)
-    .sort((a, b) => (b.release_date || "").localeCompare(a.release_date || ""));
-  const shows = credits(info?.tv_credits)
-    .map((credit) => ({ ...credit, media_type: "tv" }))
-    .filter(
+  const works = [
+    ...credits(info?.movie_credits, "movie").filter(
+      (credit) => credit.title && credit.release_date,
+    ),
+    ...credits(info?.tv_credits, "tv").filter(
       (credit) => credit.name && (credit.first_air_date || credit.release_date),
-    )
-    .sort((a, b) =>
-      (b.first_air_date || b.release_date || "").localeCompare(
-        a.first_air_date || a.release_date || "",
-      ),
-    );
+    ),
+  ];
+  return { person, info, department, works };
+};
 
-  const films = [...movies, ...shows].slice(0, MAX_FILMS);
-  return films.length ? { person, info, department, films } : null;
+export const loadSeason = (api: Api, show: string, season: number) =>
+  api(`tv/${show}/season/${season}`);
+
+export const loadSeasons = async (api: Api, show: string): Promise<any[]> => {
+  const ask = (numbers: number[]) =>
+    api(
+      `tv/${show}?append_to_response=${numbers
+        .map((each) => `season/${each}`)
+        .join()}`,
+    );
+  const upTo = (from: number) =>
+    Array.from({ length: MAX_APPENDED }, (_each, i) => from + i);
+  const first = await ask(upTo(1));
+  const wanted = (first?.seasons || [])
+    .map((season: any) => season.season_number)
+    .filter((each: number) => each > MAX_APPENDED)
+    .slice(0, MAX_SEASONS - MAX_APPENDED);
+  const pages = [];
+  while (wanted.length) pages.push(wanted.splice(0, MAX_APPENDED));
+  const answers = [first, ...(await Promise.all(pages.map(ask)))];
+  return answers
+    .flatMap((answer) =>
+      Object.entries(answer || {})
+        .filter(([key]) => key.startsWith("season/"))
+        .map(([, season]: [string, any]) => season),
+    )
+    .filter((season) => season?.episodes?.length)
+    .sort((a, b) => a.season_number - b.season_number);
 };
 
 const _allTitles = async (api: Api, result: any): Promise<string[]> => {
@@ -177,28 +256,5 @@ export const findTitles = async (
   api: Api,
   results: any[],
   matching: Matching,
-  {
-    translations,
-    withCollection,
-  }: { translations: string; withCollection: boolean },
-) =>
-  Promise.all(
-    (await _match(api, results, matching)).map(async (item) => {
-      const mediaType = item.media_type || "movie";
-      const ratings = mediaType === "tv" ? "content_ratings" : "release_dates";
-      const details = await api(
-        `${mediaType}/${item.id}?append_to_response=${creditsKey(mediaType)},${ratings}${translations}`,
-      );
-      const collectionId = withCollection && details?.belongs_to_collection?.id;
-      const collection = collectionId
-        ? await api(`collection/${collectionId}`).catch(() => null)
-        : null;
-      return {
-        item,
-        mediaType,
-        details,
-        collection,
-        cast: details?.[creditsKey(mediaType)]?.cast || [],
-      };
-    }),
-  );
+  load: (item: any) => ReturnType<typeof loadTitle>,
+) => Promise.all((await _match(api, results, matching)).map(load));
