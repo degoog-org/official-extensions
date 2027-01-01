@@ -36,5 +36,11 @@
         "description": "Solo chi ha effettuato l'accesso alle Impostazioni vede il tuo feed, sulla home e tramite il bang, e può segnare gli articoli come letti."
       }
     }
-  }
+  },
+  "notSetUp": "FreshRSS non è configurato. Inserisci URL dell'istanza, nome utente e password API nelle impostazioni.",
+  "failed": "Impossibile leggere il feed di FreshRSS. Controlla le impostazioni e che l'API sia attiva.",
+  "none": "Nessun risultato da FreshRSS.",
+  "noneFor": "Nessun risultato da FreshRSS per {query}.",
+  "latest": "Ultimi articoli",
+  "markRead": "Segna come letto"
 }

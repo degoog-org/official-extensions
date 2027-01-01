@@ -46,7 +46,8 @@
         "summary": "Latest FreshRSS articles",
         "description": "One page of articles from FreshRSS, newest first. Comes back empty when the plugin is not configured or FreshRSS fails. Answers 401 when the feed is gated behind auth and the caller is not signed in.",
         "page": "Page number, 20 articles per page.",
-        "cardTemplate": "HTML template the home page uses to render each article."
+        "cardTemplate": "HTML template the home page uses to render each article.",
+        "perPage": "How many articles on a page, 100 at most."
       },
       "markRead": {
         "summary": "Mark an article as read",
@@ -57,5 +58,11 @@
         "description": "Server-sent events: init with the display settings and card template, items with the articles, then done."
       }
     }
-  }
+  },
+  "notSetUp": "FreshRSS is not configured. Set your instance URL, username, and API password in settings.",
+  "failed": "Failed to fetch FreshRSS feed. Check your settings and make sure the API is enabled.",
+  "none": "No FreshRSS results.",
+  "noneFor": "No FreshRSS results for {query}.",
+  "latest": "Latest",
+  "markRead": "Mark as read"
 }

@@ -1,0 +1,111 @@
+.feed {
+  display: grid;
+  gap: 1rem;
+}
+
+.article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0 1rem;
+  overflow: hidden;
+}
+
+.article > * {
+  margin: 0;
+}
+
+.article > :not(.cover, .read) {
+  margin-inline: 1rem;
+}
+
+.article a {
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.article a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cover {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-block-end: 0.5rem;
+  overflow: hidden;
+  background: var(--bg-hover);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo {
+  width: 3rem;
+  opacity: 0.6;
+}
+
+.read {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+}
+
+.waiting > :not(.cover) {
+  height: 1rem;
+  border-radius: var(--degoog-radius);
+  background: var(--bg-hover);
+}
+
+.waiting > small {
+  width: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waiting {
+    animation: freshrss-waiting 0.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes freshrss-waiting {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 768px) {
+  .feed {
+    grid-auto-flow: column;
+    grid-auto-columns: 17.5rem;
+    padding-inline: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .only-phone {
+    display: none;
+  }
+
+  .read {
+    opacity: 0;
+  }
+
+  .article:hover .read,
+  .read:focus-visible {
+    opacity: 1;
+  }
+}
