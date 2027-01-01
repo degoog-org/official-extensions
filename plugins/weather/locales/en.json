@@ -65,6 +65,17 @@
     "script": {
       "hourlyAria": "Hourly forecast",
       "mmSuffix": "mm"
+    },
+    "now": {
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "pressure": "Pressure",
+      "clouds": "Clouds",
+      "visibility": "Visibility",
+      "uv": "UV index",
+      "sunrise": "Sunrise",
+      "sunset": "Sunset",
+      "rain": "Chance of rain"
     }
   }
 }

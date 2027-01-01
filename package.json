@@ -27,7 +27,7 @@
       "path": "plugins/weather",
       "name": "Weather",
       "description": "Shows weather information using Open-Meteo.",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "type": "command",
       "minDegoogVersion": "1.0.0"
     },
