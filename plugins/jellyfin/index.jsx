@@ -6,8 +6,6 @@ const LEGACY_HEADER = "X-Emby-Token";
 const JELLYFIN_SITE = "https://jellyfin.org";
 
 let _server = "";
-let _core;
-
 const _authHeaders = ({ apiKey, authMethod, headerName }) => {
   const modern = { Authorization: `MediaBrowser Token="${apiKey}"` };
   const legacy = { [headerName || LEGACY_HEADER]: apiKey };
@@ -147,18 +145,15 @@ export default extension({
       description: "The results tab !jellyfin opens on.",
     },
   ],
-  init: (ctx) => {
-    _core = ctx;
-  },
   configure: (settings) => {
     _server = settings.url || "";
   },
-  getFieldOptions: async (key) => {
+  getFieldOptions: async (key, _values, _signal, { searchTypes, t }) => {
     if (key !== "searchType") return { options: [] };
-    const types = (await _core.searchTypes?.()) ?? ["web"];
+    const types = (await searchTypes?.()) ?? ["web"];
     return {
       options: types.map((type) => ({ value: type, label: type.charAt(0).toUpperCase() + type.slice(1) })),
-      notice: _core.t("notices.tabs", { count: types.length }),
+      notice: t("notices.tabs", { count: types.length }),
     };
   },
   command: {
