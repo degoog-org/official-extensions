@@ -251,6 +251,10 @@ a:hover {
   margin-top: -10vh; 
 }
 
+:root[data-home-cards] #main-home:has(> [data-ext]) {
+  margin-top: 0;
+}
+
 #home-logo {
   background: transparent;
 }

@@ -3,6 +3,7 @@
   "author": "fccview",
   "description": "A minimalist calming theme.",
   "css": "style.css",
+  "toolkit": 1,
   "html": {
     "layout": "layout.html"
   },
