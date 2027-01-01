@@ -71,7 +71,7 @@
       "path": "plugins/tmdb-slot",
       "name": "TMDb",
       "description": "Shows movie/TV show details above search results.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "type": "slot",
       "minDegoogVersion": "1.0.0"
     },

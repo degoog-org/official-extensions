@@ -50,7 +50,16 @@
       "episode": "episode",
       "episodes": "episodes",
       "topBilledCast": "Top Billed Cast",
-      "seriesCast": "Series Cast"
+      "seriesCast": "Series Cast",
+      "movie": "Movie",
+      "tvSeries": "TV Series",
+      "tv": "TV",
+      "filmography": "Filmography",
+      "seasonsHeading": "Seasons",
+      "seasonNumber": "Season",
+      "person": "person",
+      "people": "people",
+      "viewEpisodes": "View episodes"
     }
   }
 }
