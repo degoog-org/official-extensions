@@ -34,6 +34,7 @@ const _isReady = ({ url, indexes }) => !!url && indexes.length > 0;
 
 const _searchIndex = async (index, body, { url, apiKey }, fetch) => {
   const response = await fetch(`${url}/indexes/${index}/search`, {
+    proxy: false,
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -34,6 +34,7 @@ const _openSession = ({ settings }) => {
 const _request = async (ctx, path, init = {}) => {
   const response = await ctx.fetch(_base(ctx) + path, {
     ...init,
+    proxy: false,
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (response.status !== 401 && !response.ok)
