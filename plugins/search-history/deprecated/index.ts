@@ -22,6 +22,14 @@ const _shallNotPass = () =>
     headers: { "Content-Type": "application/json" },
   });
 
+const _backToHistory = () =>
+  new Response(null, {
+    status: 302,
+    headers: {
+      Location: `${basePath}/search?q=${encodeURIComponent("!history")}`,
+    },
+  });
+
 const _loadHistory = async () => {
   try {
     const raw = await readFile(HISTORY_PATH, "utf-8");
@@ -253,16 +261,14 @@ export default {
         const idx = history.findIndex((e) => String(e.id) === String(id));
         if (idx === -1) {
           if (returnBang) {
-            const base = new URL(req.url);
-            return Response.redirect(`${base.origin}${basePath}/search?q=${encodeURIComponent("!history")}`, 302);
+            return _backToHistory();
           }
           return new Response(JSON.stringify({ error: "Not found" }), { status: 404, headers: { "Content-Type": "application/json" } });
         }
         history.splice(idx, 1);
         await _saveHistory(history);
         if (returnBang) {
-          const base = new URL(req.url);
-          return Response.redirect(`${base.origin}${basePath}/search?q=${encodeURIComponent("!history")}`, 302);
+          return _backToHistory();
         }
         return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } });
       },

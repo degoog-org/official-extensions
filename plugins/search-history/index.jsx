@@ -260,10 +260,10 @@ export default extension({
         });
         if (removed === null) return _unreadable();
         if (backTo === "bang") {
-          return Response.redirect(
-            `${new URL(request.url).origin}${_searchAddress(ctx, COMMAND)}`,
-            302,
-          );
+          return new Response(null, {
+            status: 302,
+            headers: { Location: _searchAddress(ctx, COMMAND) },
+          });
         }
         return removed
           ? Response.json({ ok: true })
