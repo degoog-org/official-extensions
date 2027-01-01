@@ -1,0 +1,44 @@
+h3 {
+  font-size: 1.75rem;
+}
+
+h3 small {
+  margin-inline-start: 0.25rem;
+  font-size: 1rem;
+}
+
+.meaning {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.meaning em {
+  color: var(--degoog-quiet);
+}
+
+ol {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+ol:has(> :only-child) {
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  display: block;
+}
+
+@container ext (min-width: 30rem) {
+  .meaning {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .meaning ol {
+    grid-column: 2;
+  }
+}

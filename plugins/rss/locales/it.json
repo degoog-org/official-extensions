@@ -17,5 +17,9 @@
         "description": "Solo chi ha effettuato l'accesso alle Impostazioni vede i tuoi feed, sulla home e tramite il bang."
       }
     }
-  }
+  },
+  "title": "Feed RSS",
+  "latest": "Ultimi articoli",
+  "none": "Nessun risultato dai feed RSS.",
+  "noneFor": "Nessun risultato dai feed RSS per {query}."
 }

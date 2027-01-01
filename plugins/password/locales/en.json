@@ -2,5 +2,7 @@
   "password-command": {
     "name": "Password",
     "description": "Generate a random password."
-  }
+  },
+  "label": "Generated password ({length} chars)",
+  "hint": "Copy and use in a password manager."
 }

@@ -3,6 +3,7 @@
   "author": "fccview",
   "description": "EXPERIMENTAL - Shows beside each result which engines found it. The more engines aggregate, the heavier the title, and you can leave an engine out without searching again by filtering from the UI",
   "css": "style.css",
+  "toolkit": 1,
   "settingsSchema": [
     {
       "key": "accent",

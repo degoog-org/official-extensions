@@ -23,6 +23,18 @@
         "placeholder": "Password di accesso RomM",
         "description": "Fallback legacy se non e configurato un token API."
       }
+    },
+    "messages": {
+      "title": "Ricerca RomM",
+      "notConfiguredBefore": "RomM non è ancora configurato. Vai in",
+      "settingsLink": "Impostazioni -> Plugin",
+      "notConfiguredAfter": "e aggiungi l'URL di RomM con un token API, oppure nome utente e password per il vecchio accesso.",
+      "usage": "Uso:",
+      "noResults": "Nessun risultato per \"{term}\"",
+      "failed": "Impossibile connettersi a RomM. Controlla URL e credenziali.",
+      "results": "RomM: {term}, {count} risultati",
+      "page": ", pagina {page} di {pages}",
+      "unknown": "Sconosciuto"
     }
   }
 }

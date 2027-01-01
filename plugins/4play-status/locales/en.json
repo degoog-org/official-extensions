@@ -1,0 +1,164 @@
+{
+  "name": "4play status",
+  "description": "Live status of the 4play transport, with its connection, warmed origins, the proxy each one rides, blocked sessions and open captchas.",
+  "settings": {
+    "accessMode": {
+      "label": "Status view access",
+      "description": "admin only lets people signed in to Settings view, test and clear 4play status. open lets anyone who can run the bang use the card. locked turns the status API off for everyone."
+    },
+    "transportName": {
+      "label": "4play transport",
+      "description": "The transport this card reports on. 4play transports announce themselves on their first fetch, so the list fills up once you've searched through one. Leave it on the first entry unless you run more than one."
+    },
+    "firefoxUrl": {
+      "label": "Firefox browser link",
+      "description": "A URL that opens the Firefox running the 4play extension, such as a noVNC address like http://192.168.86.233:6080. The card then shows an 'Open Firefox' button and a link next to each captcha that needs you. It can't open a specific tab, so you pick the flagged one yourself."
+    }
+  },
+  "title": "4play status",
+  "heading": "4play transport",
+  "looking": "resolving transport",
+  "loading": "Loading transport status...",
+  "noTransport": "no 4play transport selected",
+  "adminOnly": "admin only",
+  "left": "{time} left",
+  "now": "now",
+  "updated": "Updated {time} ago",
+  "locked": {
+    "admin": "Log into the admin panel to unlock the 4play status view.",
+    "settings": "The 4play status view is locked in plugin settings."
+  },
+  "live": {
+    "connecting": "connecting",
+    "on": "live",
+    "off": "live updates unavailable, refreshing every 10s"
+  },
+  "hints": {
+    "noTransport": "No 4play transport has announced itself yet. Run one search through it, or pick it in this plugin's settings.",
+    "noStatus": "Transport found but it has not published a status yet. The app only hands transports a cache handle on their first fetch; run the test below or search through it once.",
+    "noOptions": "No 4play transport has announced itself yet. Run one search through it, then refresh this list.",
+    "noAnswer": "4play didn't answer within 10s. Is the browser extension connected?"
+  },
+  "actions": {
+    "refresh": "Refresh status",
+    "firefox": "Open Firefox",
+    "test": "Test 4play",
+    "clearAll": "Clear all"
+  },
+  "notes": {
+    "testing": "Fetching https://www.iana.org/help/example-domains through the transport...",
+    "reached": "iana.org reached via {transport}.",
+    "notReached": "iana.org failed via {transport}: {message}",
+    "testBroke": "Test request failed: {reason}",
+    "done": "Done.",
+    "unsure": "4play didn't confirm.",
+    "clearFailed": "Clear failed: {reason}"
+  },
+  "tiles": {
+    "sessions": "Sessions",
+    "sessionsHint": "{primed} primed, {blocked} blocked",
+    "containers": "Containers",
+    "containersHint": "{leased} in use, {idle} idle",
+    "captchas": "Captcha tabs",
+    "captchasHint": "solve them in the browser",
+    "noCaptchas": "no open challenges",
+    "replays": "Replays",
+    "unknown": "unknown",
+    "unknownHint": "shows up after the first search",
+    "library": "library",
+    "libraryHint": "{profile}, reuses connections per proxy",
+    "binary": "binary",
+    "binaryHint": "{profile}, new connection per request",
+    "browser": "browser only",
+    "browserHint": "no curl found, every page loads in a tab",
+    "proxies": "Proxies",
+    "proxiesHint": "{count} benched somewhere",
+    "none": "none",
+    "noProxies": "4play uses its own proxy or none",
+    "warmup": "Background warmup",
+    "every": "every {time}",
+    "off": "off",
+    "warmupHint": "{count} origin(s) tracked",
+    "noWarmup": "no origins tracked yet"
+  },
+  "session": {
+    "title": "Primed browser sessions",
+    "none": "No primed browser sessions yet. Run a search through the transport and they will show up here.",
+    "container": "container {name}",
+    "warmed": "warmed {time} ago",
+    "primed": "primed, expires in {time}",
+    "blocked": "blocked,",
+    "cold": "cold",
+    "clear": "Clear this session"
+  },
+  "captcha": {
+    "title": "Captcha tabs",
+    "tab": "Tab {id}",
+    "about": "tab {id} | container {name}",
+    "waiting": "needs attention",
+    "solve": "Solve",
+    "solveHint": "Open Firefox to solve tab {id}",
+    "dismiss": "Dismiss",
+    "dismissHint": "Drop this flag so {name} stops being gated. Use it once you have solved the captcha, or if the tab is stale.",
+    "dismissAll": "Dismiss all",
+    "dismissAllHint": "Drop every captcha flag. Use it once you've solved them, or if the tabs are stale."
+  },
+  "tagged": {
+    "open": "{count} tagged along",
+    "hint": "Origins the page pulled in on its own. 4play never fetches through these.",
+    "title": "Origins that tagged along",
+    "about": "The browser picked these up loading the page: analytics, fonts, ad and consent hosts. 4play never fetches through them, so they are listed here instead of cluttering the session list.",
+    "none": "Nothing tagged along yet."
+  },
+  "proxy": {
+    "title": "Proxies",
+    "ready": "in the lineup",
+    "benchedOne": "benched on {count} site",
+    "benchedMany": "benched on {count} sites"
+  },
+  "route": {
+    "direct": "direct",
+    "directHint": "No proxy, this session leaves from the server's own IP.",
+    "own": "own proxy",
+    "ownHint": "The proxy set in the 4play transport's own settings.",
+    "retired": "retired proxy",
+    "retiredHint": "This proxy is no longer in the proxy list, or the server restarted since the session was warmed.",
+    "proxy": "proxy",
+    "numbered": "proxy #{number}",
+    "thisSite": "this site",
+    "benched": "benched",
+    "benchedHint": "Degoog took this proxy off {site} after a captcha, block or rate limit. Other proxies serve it until then.",
+    "stale": "stale, next search starts fresh",
+    "staleHint": "This proxy got flagged on {site} after the session was warmed, so the next search starts a fresh one instead of reusing it."
+  },
+  "api": {
+    "snapshot": {
+      "transport": "Name of the 4play transport being reported on, null when none has announced itself.",
+      "status": "Status the transport last published, with its sessions, taggedAlong origins and the proxy each one rides.",
+      "candidates": "4play transports that have announced themselves.",
+      "firefoxUrl": "Link to the Firefox running the 4play extension, empty when not set.",
+      "proxies": "Proxy lineup from the app, null when unavailable.",
+      "hint": "What to do next when there is nothing to report yet."
+    },
+    "status": {
+      "summary": "Current 4play status",
+      "description": "Snapshot of the selected 4play transport. Answers 403 when the status view is locked in settings and 401 when it is admin only and the caller is not signed in."
+    },
+    "stream": {
+      "summary": "Live 4play status stream",
+      "description": "Server-sent events carrying the same snapshot as /status each time it changes, with keepalive comments every 5 seconds and a renew event after 60 seconds, when the client should reconnect."
+    },
+    "ping": {
+      "summary": "Wake the 4play transport",
+      "description": "Fetches https://www.iana.org/help/example-domains through the transport so it wakes up and publishes its status. Takes no body."
+    },
+    "clear": {
+      "summary": "Clear 4play sessions or captchas",
+      "description": "Asks the 4play browser extension to clear state and waits up to 10 seconds for it to confirm. Answers 202 with pending true when it does not answer in time.",
+      "scope": "all clears everything, session clears one session and captcha clears open captchas.",
+      "key": "Session to clear, required when scope is session.",
+      "tabId": "Only with scope captcha, the browser tab whose captcha to clear.",
+      "pending": "True when the extension did not confirm within 10 seconds."
+    }
+  }
+}

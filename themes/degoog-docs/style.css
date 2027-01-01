@@ -379,7 +379,7 @@ mark {
   background: var(--bg-light);
 }
 
-.results-slot-panel-body a {
+.results-slot-panel-body a:where(:not([data-ext] [class*="degoog-"])) {
   color: var(--text-link);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -665,4 +665,34 @@ select.ext-field-input,
 .ext-configured-badge::before,
 .ext-needs-config-badge::before {
   border-radius: 0;
+}
+
+[data-ext]
+  :is(.degoog-panel, .degoog-badge, .degoog-dropdown, .degoog-accordion) {
+  border-radius: 0;
+}
+
+[data-ext] .degoog-input:not(.settings-num-input),
+[data-ext] .settings-num,
+[data-ext] .degoog-chart--bars li::before {
+  border-radius: 0;
+}
+
+[data-ext] .degoog-result--engines > .degoog-badge {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+[data-ext] .btn--primary {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--bg);
+}
+
+[data-ext] .btn--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+[data-ext] .btn--danger {
+  color: color-mix(in srgb, var(--danger) 75%, var(--text-primary));
 }

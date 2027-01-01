@@ -1,0 +1,41 @@
+.spine-tools > .degoog-header-tools {
+  gap: inherit;
+}
+
+.degoog-header-tools .spine-tool > i {
+  font-size: inherit;
+}
+
+html .spine .degoog-header-tools > [data-ext] .spine-tool:hover {
+  background: var(--col-field);
+}
+
+:root:root .spine .degoog-header-tools > [data-ext] .spine-tool:focus-visible {
+  outline: 0.125rem solid var(--col-ink);
+  outline-offset: 0.125rem;
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  .spine .degoog-header-tools > [data-ext] .spine-tool {
+    width: var(--tap);
+    height: var(--tap);
+  }
+}
+
+@media (max-width: 479px) {
+  :root[data-spine-size="large"]
+    .spine
+    .degoog-header-tools
+    > [data-ext]
+    .spine-tool {
+    width: 2.45rem;
+  }
+
+  :root[data-spine-size="largest"]
+    .spine
+    .degoog-header-tools
+    > [data-ext]
+    .spine-tool {
+    width: 2.2rem;
+  }
+}

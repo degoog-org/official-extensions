@@ -1,0 +1,11 @@
+{
+  "custom-bangs-command": {
+    "name": "Custom Bangs",
+    "search": "Search bangs",
+    "hint": "Type {bang} (leading or trailing) to fire a bang.",
+    "bang": "!<shortcut> terms",
+    "phrases": "Phrases: {phrases}",
+    "empty": "No custom bangs yet. Add some in Settings, Plugins, Custom Bangs.",
+    "placeholder": "Use {{{s}}} or %s in the URL template where the typed query should go."
+  }
+}

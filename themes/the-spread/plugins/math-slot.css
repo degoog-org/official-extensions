@@ -1,0 +1,12 @@
+#app #results-main [data-ext$="math-slot"] .math-calc-key.btn--primary {
+  &,
+  &:hover {
+    background: var(--mark);
+    color: var(--on-mark);
+    font-weight: 700;
+  }
+}
+
+#app #results-main [data-ext$="math-slot"] .math-calc-expr:focus-visible {
+  outline-offset: 0.25rem;
+}

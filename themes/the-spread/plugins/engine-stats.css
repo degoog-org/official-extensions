@@ -1,0 +1,38 @@
+#app #results-main [data-ext$="engine-stats"] {
+  .degoog-tabs {
+    gap: var(--s1);
+  }
+
+  .degoog-tab {
+    padding-inline: var(--s3);
+    border-radius: var(--r);
+    font-size: 0.8125rem;
+
+    &.active {
+      background: var(--mark);
+      color: var(--on-mark);
+    }
+
+    &.active::after {
+      content: none;
+    }
+  }
+
+  .degoog-table tbody > tr {
+    background: none;
+  }
+
+  .es-foot {
+    margin: 0;
+  }
+}
+
+#app
+  #results-page
+  #results-layout:not(.media-mode):has([data-ext$="engine-stats"]) {
+  column-gap: 0;
+
+  > #results-main {
+    max-width: none;
+  }
+}

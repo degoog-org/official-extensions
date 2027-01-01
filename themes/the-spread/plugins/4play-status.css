@@ -1,0 +1,49 @@
+#app #results-main [data-ext$="4play-status"] {
+  .line > h3 {
+    font-size: 1rem;
+  }
+
+  .degoog-btn:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: var(--control);
+    padding-block: 0;
+  }
+
+  header .degoog-btn--danger {
+    background: var(--field);
+    color: var(--danger);
+  }
+
+  header .degoog-icon-btn {
+    width: var(--control);
+    height: var(--control);
+    border-radius: var(--r);
+    background: var(--field);
+  }
+
+  @media (max-width: 479px) {
+    header {
+      position: relative;
+    }
+
+    header .end {
+      margin-inline-start: 0;
+    }
+
+    header .degoog-icon-btn {
+      position: absolute;
+      inset: 0.25rem 0 auto auto;
+    }
+
+    .degoog-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .degoog-stat-value {
+      font-size: 1.25rem;
+    }
+  }
+}

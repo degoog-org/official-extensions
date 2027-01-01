@@ -1,0 +1,251 @@
+.tm-result {
+  max-width: 652px;
+  color: var(--text-primary);
+}
+
+.tm-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.tm-hero--compact {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+}
+
+.tm-poster {
+  flex-shrink: 0;
+  width: 100px;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+.tm-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tm-hero--compact .tm-poster {
+  width: 80px;
+  height: 120px;
+}
+
+.tm-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tm-meta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.tm-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tm-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.tm-title-link:hover .tm-title,
+.tm-collection:hover,
+.tm-season-link:hover {
+  text-decoration: underline;
+}
+
+.tm-original {
+  margin: -0.2rem 0 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.tm-tagline {
+  margin: 0 0 0.35rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.tm-crew {
+  font-size: 0.8125rem;
+}
+
+.tm-label,
+.tm-count {
+  color: var(--text-secondary);
+}
+
+.tm-result a.tm-collection {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.tm-plot {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.tm-bio {
+  display: -webkit-box;
+  line-clamp: 4;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tm-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.tm-cast > div,
+.tm-films > div {
+  grid-auto-columns: 5.5rem;
+  min-inline-size: 0;
+  gap: 0.5rem;
+}
+
+.tm-films > div {
+  grid-auto-columns: 7rem;
+  gap: 0.75rem;
+}
+
+.tm-result .degoog-card-link {
+  color: var(--text-primary);
+}
+
+.tm-result .degoog-accordion-toggle,
+.tm-result details > .degoog-accordion-body {
+  padding-inline: 0;
+}
+
+.tm-person,
+.tm-film {
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+}
+
+.tm-person .degoog-card-picture,
+.tm-film .degoog-card-picture {
+  margin: -0.5rem -0.35rem 0.4rem;
+  aspect-ratio: 1;
+}
+
+.tm-film .degoog-card-picture {
+  aspect-ratio: 2 / 3;
+}
+
+.tm-initial {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tm-person .degoog-panel--slot-title,
+.tm-film .degoog-panel--slot-title {
+  margin-block-end: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.tm-person .degoog-panel--slot-title a,
+.tm-character {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tm-film .degoog-panel--slot-title a {
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tm-person .degoog-panel--slot-title a,
+.tm-film .degoog-panel--slot-title a {
+  text-align: inherit;
+}
+
+.tm-character {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.2;
+}
+
+.tm-count {
+  margin-inline-start: auto;
+  margin-inline-end: 0.75rem;
+}
+
+.tm-seasons > .degoog-accordion-body {
+  max-height: 20rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tm-season {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.tm-season-poster {
+  flex-shrink: 0;
+  width: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.tm-season-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tm-season-overview {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tm-season-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.tm-film small {
+  font-size: 0.6875rem;
+}

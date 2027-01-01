@@ -1,0 +1,22 @@
+{
+  "custom-bangs-command": {
+    "name": "Bang personalizzati",
+    "description": "Crea le tue scorciatoie bang che ti portano su qualsiasi sito, con la tua ricerca inserita in un modello di URL se vuoi. Scrivi !<scorciatoia> termini, con il bang all'inizio o alla fine.",
+    "settings": {
+      "intro": {
+        "label": "Come funziona",
+        "description": "Ogni bang ha una scorciatoia, come gh, e un modello di URL. Usa {{{s}}} o %s nel modello dove deve andare la ricerca. Poi scrivi `!gh degoog` o `degoog !gh` nella barra di ricerca."
+      },
+      "bangs": {
+        "label": "Bang personalizzati",
+        "description": "Dominio per gli snap, regex e interruttori sono facoltativi. Quando un bang non ha una ricerca, Open base path o Open snap domain decide dove va."
+      }
+    },
+    "search": "Cerca nei bang",
+    "hint": "Scrivi {bang} (all'inizio o alla fine) per usare un bang.",
+    "bang": "!<scorciatoia> termini",
+    "phrases": "Frasi: {phrases}",
+    "empty": "Ancora nessun bang. Aggiungine in Impostazioni, Plugin, Bang personalizzati.",
+    "placeholder": "Usa {{{s}}} o %s nel modello di URL dove deve andare la ricerca."
+  }
+}

@@ -1,0 +1,111 @@
+.es-command {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0.5rem 0 2rem;
+  line-height: normal;
+}
+
+.es-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.es-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.es-logo {
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+
+.es-heading-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.es-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.es-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.es-command .degoog-stat-value {
+  order: -1;
+  font-size: 1.4rem;
+}
+
+.es-command > .degoog-table {
+  margin: 0;
+}
+
+.es-command .degoog-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.es-engine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.es-name {
+  font-weight: 500;
+}
+
+.es-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-secondary);
+}
+
+.es-dot--healthy {
+  background: var(--success);
+}
+
+.es-dot--shaky {
+  background: var(--warning, #d98324);
+}
+
+.es-dot--down {
+  background: var(--danger);
+}
+
+.es-fail--down,
+.es-error {
+  color: var(--danger);
+}
+
+.es-fail--shaky {
+  color: var(--warning, #d98324);
+}
+
+.es-chips {
+  display: inline-flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.es-muted {
+  color: var(--text-secondary);
+}
+
+.es-foot {
+  margin: 1em 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}

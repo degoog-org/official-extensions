@@ -16,7 +16,7 @@ The card updates live while it's open. If the live stream drops, it refreshes ev
 ## Controls
 
 - **Refresh** reads the latest status again.
-- **Test 4play** fetches `https://example.com` through the selected transport and shows the result on the card. It also wakes up a transport that hasn't served a fetch yet.
+- **Test 4play** fetches `https://www.iana.org/help/example-domains` through the selected transport and shows the result on the card. It also wakes up a transport that hasn't served a fetch yet.
 - **Clear all** deletes every warmed session and cookie jar and retires the pooled containers.
 - The **x** on a row clears just that session.
 - **Dismiss** drops one captcha flag, **Dismiss all** drops every one.

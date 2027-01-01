@@ -36,9 +36,15 @@ ui.each("#main-home #search-input", (field) => {
   field.placeholder ||= label("spread.search-web");
 });
 
+const findFeed = () =>
+  home.querySelector(".home-news-feed:not(:empty)") ??
+  [...home.querySelectorAll("[data-ext] .degoog-strip")].find(
+    (row) => row.offsetHeight,
+  );
+
 const addFeedJump = () => {
   const placed = home.querySelector(".spread-to-feed");
-  const feed = home.querySelector(".home-news-feed:not(:empty)");
+  const feed = findFeed();
   if (!feed) return placed?.remove();
   if (placed) return;
   const jump = document.createElement("button");
@@ -46,7 +52,9 @@ const addFeedJump = () => {
   jump.className = "spread-to-feed";
   jump.dataset.themePart = "";
   jump.textContent = label("spread.your-feeds");
-  jump.addEventListener("click", () => home.querySelector(".home-news-feed:not(:empty)")?.scrollIntoView({ behavior: "smooth" }));
+  jump.addEventListener("click", () =>
+    findFeed()?.scrollIntoView({ behavior: "smooth" }),
+  );
   document.getElementById("home-search")?.after(jump);
 };
 

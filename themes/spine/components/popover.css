@@ -1,0 +1,20 @@
+.degoog-popover {
+  border-radius: var(--r);
+}
+
+.degoog-popover h3 {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
+  .spine .degoog-popover {
+    position-area: none;
+    justify-self: stretch;
+    inset: auto var(--gap)
+      calc(var(--spine-h, 7rem) + var(--keyboard-height, 0px) + var(--gap));
+    width: auto;
+    max-width: none;
+    max-height: calc(var(--visible-height, 100dvh) * 0.5);
+    margin: 0;
+  }
+}

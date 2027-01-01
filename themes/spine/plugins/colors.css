@@ -1,0 +1,24 @@
+[data-ext$="colors"] {
+  .degoog-badge {
+    padding: 0;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    white-space: normal;
+  }
+
+  .colors-lock {
+    background: none;
+    font-size: 1rem;
+  }
+
+  .colors-lock i {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: min(var(--r), 0.5rem);
+    background: rgb(0 0 0 / 0.72);
+  }
+}

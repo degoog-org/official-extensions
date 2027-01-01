@@ -65,6 +65,17 @@
     "script": {
       "hourlyAria": "Saatlik tahmin",
       "mmSuffix": "mm"
+    },
+    "now": {
+      "humidity": "Nem",
+      "wind": "Rüzgar",
+      "pressure": "Basınç",
+      "clouds": "Bulut",
+      "visibility": "Görüş",
+      "uv": "UV indeksi",
+      "sunrise": "Gün doğumu",
+      "sunset": "Gün batımı",
+      "rain": "Yağmur ihtimali"
     }
   }
 }

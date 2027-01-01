@@ -107,7 +107,9 @@
 .spine > #image-filters-bar .sidebar-accordion-body,
 .spine > #image-filters-bar .degoog-accordion-body,
 .spine #image-filters-bar .degoog-img-filter-group > .degoog-accordion-body,
-.spine-slab .ac-dropdown {
+.spine-slab .ac-dropdown,
+#main-home > [data-ext] .degoog-card,
+[data-ext] :is(.degoog-popover, dialog.ext-modal) {
   --bg: var(--base-bg);
   --bg-light: var(--base-bg-light);
   --bg-hover: var(--base-bg-hover);
@@ -133,8 +135,17 @@
   --field-edge: light-dark(color-mix(in srgb, var(--col) 45%, #ffffff), color-mix(in srgb, var(--col) 30%, #8a9096));
 }
 
+#main-home > [data-ext] .degoog-card:not(.degoog-card .degoog-card),
+[data-ext] :is(.degoog-popover, dialog.ext-modal) {
+  --degoog-quiet: var(--text-secondary);
+  --danger: light-dark(#b3261e, #ffb4ab);
+  --warning: light-dark(#8a5a00, #f2c06b);
+  color: var(--text-primary);
+}
+
 .spine,
 .spine-slab,
+#main-home > [data-ext],
 :is(.result-actions-menu, .result-actions-toast) {
   --col-field: light-dark(color-mix(in srgb, var(--col) 82%, #ffffff), color-mix(in srgb, var(--col) 84%, #ffffff));
   --col-hover: light-dark(color-mix(in srgb, var(--col) 74%, #ffffff), color-mix(in srgb, var(--col) 76%, #ffffff));

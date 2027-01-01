@@ -1,0 +1,10 @@
+[data-ext$="math-slot"] {
+  .math-calc-key {
+    font-weight: 440;
+  }
+
+  .math-calc-key.btn--primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}

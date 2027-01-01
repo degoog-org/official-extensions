@@ -20,7 +20,7 @@ a {
   text-underline-offset: 0.18em;
 }
 
-:focus-visible {
+:focus-visible:where(:not(.degoog-input, .degoog-select)) {
   outline: 2px solid var(--text-link);
   outline-offset: 2px;
 }

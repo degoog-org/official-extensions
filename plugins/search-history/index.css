@@ -1,0 +1,33 @@
+[data-ext] {
+  padding-block: 0;
+}
+
+.search-history-result .result-favicon--clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: var(--text-cite);
+  font-size: 1.25rem;
+}
+
+.search-history-result .history-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.search-history-result .history-delete-btn:hover {
+  color: var(--danger);
+  background: var(--bg-hover);
+}

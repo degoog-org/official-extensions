@@ -2,6 +2,7 @@
   "name": "The Spread",
   "author": "fccview",
   "description": "EXPERIMENTAL - Large type and numbered results, with the first one set bigger, like a newspaper spread",
+  "toolkit": 1,
   "css": "style.css",
   "html": {
     "layout": "layout.html",

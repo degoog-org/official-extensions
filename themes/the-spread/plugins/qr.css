@@ -1,0 +1,14 @@
+#app #results-main [data-ext$="qr"] {
+  figure {
+    flex-flow: column-reverse;
+    align-items: flex-start;
+    gap: var(--s3);
+  }
+
+  figcaption {
+    flex: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+}

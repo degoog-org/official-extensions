@@ -1,4 +1,26 @@
 @import url("css/settings.css");
+@import url("components/accordion.css");
+@import url("components/card.css");
+@import url("components/header-tools.css");
+@import url("components/number.css");
+@import url("components/popover.css");
+@import url("components/result.css");
+@import url("components/tabs.css");
+@import url("plugins/4play-status.css");
+@import url("plugins/ai-summary.css");
+@import url("plugins/apps-pocket.css");
+@import url("plugins/colors.css");
+@import url("plugins/define.css");
+@import url("plugins/engine-stats.css");
+@import url("plugins/github-slot.css");
+@import url("plugins/math-slot.css");
+@import url("plugins/password.css");
+@import url("plugins/qr.css");
+@import url("plugins/rss.css");
+@import url("plugins/theme-picker.css");
+@import url("plugins/time.css");
+@import url("plugins/tmdb-slot.css");
+@import url("plugins/weather.css");
 
 
 @font-face {

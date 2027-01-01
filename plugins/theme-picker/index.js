@@ -1,15 +1,11 @@
-export default {
-  isClientExposed: false,
-  name: "Theme picker",
-  description:
-    "Adds a palette icon next to the settings icon. It opens a window with a preview of every installed theme, and clicking one switches this browser to it.",
-  trigger: "themes",
-  aliases: [],
-
-  async execute() {
-    return {
-      title: "{{ t:theme-picker-command.command.title }}",
-      html: `<div class="theme-picker-command"><button type="button" class="degoog-btn degoog-btn--secondary" data-theme-picker-open>{{ t:theme-picker-command.command.open }}</button></div>`,
-    };
-  },
-};
+/**
+ * @fccview here - this file is deprecated, please don't maintain it.
+ * Sorry for the mess, but I really wanted to make the extension system neater
+ * whilst making sure nothing broke for anyone using the old one
+ * so this is only here for old degoog versions and old themes.
+ *
+ * The one you want is index.jsx
+ *
+ * We plan on removing the old extension system in March 2027, this file goes with it.
+ */
+export { default } from "./deprecated/index.ts";

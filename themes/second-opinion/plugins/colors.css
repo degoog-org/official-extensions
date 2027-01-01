@@ -1,0 +1,18 @@
+[data-ext$="colors"] {
+  .degoog-badge {
+    padding: 0;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    white-space: normal;
+  }
+
+  @media (max-width: 499px) {
+    .colors-boxes {
+      flex-direction: column;
+      min-height: 0;
+      max-height: none;
+    }
+  }
+}

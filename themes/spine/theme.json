@@ -2,6 +2,7 @@
   "name": "Spine",
   "author": "fccview",
   "description": "EXPERIMENTAL - Search, tabs, filters and sidebar sit in one coloured column that scrolls separately from results",
+  "toolkit": 1,
   "css": "style.css",
   "html": {
     "layout": "layout.html",

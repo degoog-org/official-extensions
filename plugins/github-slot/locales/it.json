@@ -18,6 +18,11 @@
         "placeholder": "2",
         "description": "Numero massimo di schede utente (1–3)."
       }
-    }
+    },
+    "repositories": "Repository",
+    "users": "Utenti",
+    "stars": "Stelle",
+    "repos": "{count} repo",
+    "followers": "{count} follower"
   }
 }

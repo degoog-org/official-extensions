@@ -3,6 +3,7 @@
   "author": "fccview",
   "description": "Catppuccin: Mocha (blue), Latte (light blue), Rose (red/coral), Peach (orange/amber).",
   "css": "style.css",
+  "toolkit": 1,
   "settingsSchema": [
     {
       "key": "flavor",

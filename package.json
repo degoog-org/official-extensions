@@ -8,7 +8,7 @@
       "path": "plugins/4play-status",
       "name": "4play status",
       "description": "!4play shows live 4play transport status. Access can be admin-only, open, or locked.",
-      "version": "1.7.2",
+      "version": "1.8.0",
       "type": "command",
       "minDegoogVersion": "1.3.0"
     },
@@ -16,7 +16,7 @@
       "path": "plugins/ai-summary",
       "name": "AI Summary",
       "description": "Summarizes search results. Works with OpenAI-compatible APIs, OpenAI, OpenRouter, Ollama, llama.cpp, vLLM, LM Studio, Gemini, Anthropic, and Perplexity. Optional degoog MCP lets the model search and read pages with any provider except Perplexity.",
-      "version": "1.11.2",
+      "version": "1.12.0",
       "type": "slot",
       "minDegoogVersion": "1.1.0",
       "legacyIds": [
@@ -27,7 +27,7 @@
       "path": "plugins/weather",
       "name": "Weather",
       "description": "Shows weather information using Open-Meteo.",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "type": "command",
       "minDegoogVersion": "1.0.0"
     },
@@ -35,35 +35,35 @@
       "path": "plugins/define",
       "name": "Define",
       "description": "Look up word definitions using the Free Dictionary API.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "type": "command"
     },
     {
       "path": "plugins/time",
       "name": "Time",
       "description": "Show current time in a timezone or city. Places it does not know are looked up with Open-Meteo geocoding.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "type": "command"
     },
     {
       "path": "plugins/qr",
       "name": "QR Code",
       "description": "Generate a QR code for a URL.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "type": "command"
     },
     {
       "path": "plugins/password",
       "name": "Password",
       "description": "Generate a random password.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "type": "command"
     },
     {
       "path": "plugins/search-history",
       "name": "Search history",
       "description": "Stores search history in data/history.json with timestamps; !history shows a paginated, deletable list.",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "type": "command",
       "minDegoogVersion": "1.3.0"
     },
@@ -71,7 +71,7 @@
       "path": "plugins/tmdb-slot",
       "name": "TMDb",
       "description": "Shows movie/TV show details above search results.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "type": "slot",
       "minDegoogVersion": "1.0.0"
     },
@@ -79,7 +79,7 @@
       "path": "plugins/math-slot",
       "name": "Math",
       "description": "Evaluates math in the search bar and shows a calculator.",
-      "version": "1.2.3",
+      "version": "1.3.0",
       "type": "slot"
     },
     {
@@ -87,14 +87,14 @@
       "name": "Jellyfin",
       "minDegoogVersion": "1.1.0",
       "description": "Search your Jellyfin media library.",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "type": "command"
     },
     {
       "path": "plugins/romm",
       "name": "RomM",
       "description": "Search your RomM game library.",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     },
@@ -102,14 +102,14 @@
       "path": "plugins/colors",
       "name": "Colors",
       "description": "Generate a five-color palette. Space to shuffle, click to lock.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "type": "command"
     },
     {
       "path": "plugins/meilisearch",
       "name": "Meilisearch",
       "description": "Search across your Meilisearch indexes.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "type": "command",
       "minDegoogVersion": "1.0.0"
     },
@@ -117,7 +117,7 @@
       "path": "plugins/rss",
       "name": "Home RSS Feeds",
       "description": "Shows RSS feed items above search results.",
-      "version": "1.8.3",
+      "version": "1.9.0",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },
@@ -125,7 +125,7 @@
       "path": "plugins/freshrss",
       "name": "FreshRSS",
       "description": "Shows feeds from your FreshRSS instance, same layout as the home RSS plugin, through the FreshRSS API.",
-      "version": "1.3.3",
+      "version": "1.4.1",
       "type": "slot",
       "minDegoogVersion": "1.3.0"
     },
@@ -133,7 +133,7 @@
       "path": "plugins/github-slot",
       "name": "GitHub",
       "description": "When results include GitHub repos or users, a card appears above the list.",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "type": "slot",
       "minDegoogVersion": "1.0.0"
     },
@@ -141,7 +141,7 @@
       "path": "plugins/apps-pocket",
       "name": "Apps pocket",
       "description": "App grid next to the settings icon. You manage the list in plugin settings.",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "type": "command",
       "minDegoogVersion": "1.3.0"
     },
@@ -149,7 +149,7 @@
       "path": "plugins/theme-picker",
       "name": "Theme picker",
       "description": "Palette icon next to the settings icon. It opens previews of every installed theme, and clicking one switches this browser to it.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "type": "command",
       "minDegoogVersion": "1.4.0"
     },
@@ -157,7 +157,7 @@
       "path": "plugins/engine-stats",
       "name": "Engine stats",
       "description": "Records per-engine response times, failure rates and result counts, then shows them with !engine-stats.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "type": "interceptor",
       "minDegoogVersion": "1.3.0"
     },
@@ -165,7 +165,7 @@
       "path": "plugins/spell-check",
       "name": "Spell Check",
       "description": "Intercepts search queries and corrects spelling using Yandex Speller.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "type": "interceptor",
       "minDegoogVersion": "0.19.0"
     },
@@ -173,14 +173,14 @@
       "path": "plugins/ddg-bang",
       "name": "DuckDuckGo bang redirect",
       "description": "Type !! followed by any ddg bang command to trigger them directly from degoog. This WILL route through duckduckgo. Find all available commands here: https://duckduckgo.com/bangs",
-      "version": "1.2.4",
+      "version": "1.3.0",
       "type": "command"
     },
     {
       "path": "plugins/custom-bangs",
       "name": "Custom Bangs",
       "description": "Define your own bang shortcuts that redirect to any site, optionally injecting your query into a URL template. Type !<shortcut> terms, leading or trailing.",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     },
@@ -188,14 +188,14 @@
       "path": "plugins/highlight-terms",
       "name": "Highlight Terms",
       "description": "Wraps query-matching words in <strong> on result titles and snippets on every search page.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "type": "command"
     },
     {
       "path": "plugins/dynacat",
       "name": "Dynacat",
       "description": "Puts Dynacat widgets on the home page and behind !dynacat. The token stays on the server. A picker sets which widgets show, how wide they are, and in what order.",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "minDegoogVersion": "1.3.0",
       "type": "command"
     },
@@ -203,7 +203,7 @@
       "path": "plugins/image-search",
       "name": "Image search",
       "description": "Better image search. Your own vision model, such as Ollama or llama.cpp, turns the picture into a query for your normal image engines, and the browser reorders the results by how close they look to the picture. Each part can be turned off on its own.",
-      "version": "2.0.3",
+      "version": "2.1.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     },
@@ -211,7 +211,7 @@
       "path": "plugins/voice-search",
       "name": "Voice search",
       "description": "Search by speaking. Say your search and end with a trigger word. Whisper runs in the visitor's browser, so the audio never leaves their device.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     }
@@ -221,51 +221,51 @@
       "path": "themes/degoog-docs",
       "name": "Degoog Docs",
       "description": "Matches the degoog documentation site.",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "path": "themes/zen",
       "name": "Zen",
       "description": "Paper-colored theme with Bricolage Grotesque and Junicode.",
-      "version": "2.1.3"
+      "version": "2.2.0"
     },
     {
       "path": "themes/catpuccin",
       "name": "Catppuccin",
       "description": "Mocha (blue), Latte (light blue), Rose (red/coral), Peach (orange/amber).",
-      "version": "1.1.3"
+      "version": "1.2.0"
     },
     {
       "path": "themes/pokemon",
       "name": "Pokemon",
       "description": "Starter-inspired: Pikachu (yellow), Bulbasaur (green), Charmander (orange), Squirtle (blue).",
-      "version": "1.3.2"
+      "version": "1.4.0"
     },
     {
       "path": "themes/dynacat",
       "name": "Dynacat",
       "description": "Dynacat's dashboard colors on degoog. Violet-tinted neutrals, one purple accent, monospace type, flat 5px corners.",
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "path": "themes/second-opinion",
       "name": "Second Opinion",
       "description": "EXPERIMENTAL - Shows beside each result which engines found it. The more engines aggregate, the heavier the title, and you can leave an engine out without searching again by filtering from the UI",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     },
     {
       "path": "themes/spine",
       "name": "Spine",
       "description": "EXPERIMENTAL - Search, tabs, filters and sidebar sit in one coloured column that scrolls separately from results",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     },
     {
       "path": "themes/the-spread",
       "name": "The Spread",
       "description": "EXPERIMENTAL - Large type and numbered results, with the first one set bigger, like a newspaper spread",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "minDegoogVersion": "1.4.0"
     }
   ],
