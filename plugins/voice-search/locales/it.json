@@ -144,6 +144,32 @@
       "micBlocked": "L'accesso al microfono è bloccato. Consentilo nel browser per cercare con la voce.",
       "noMic": "Nessun microfono trovato.",
       "micFailed": "Impossibile aprire il microfono."
+    },
+    "api": {
+      "config": {
+        "summary": "Impostazioni della ricerca vocale per il browser",
+        "description": "Impostazioni di ascolto, modello Whisper e revisione, precisione per dispositivo e colori dell'onda usati dal browser."
+      },
+      "worker": {
+        "summary": "Script worker per il riconoscimento vocale"
+      },
+      "capture": {
+        "summary": "Script di cattura del microfono"
+      },
+      "runtime": {
+        "summary": "File del runtime vocale",
+        "description": "Un file di transformers.js o onnxruntime-web, scaricato una volta sola dall'host del runtime e servito da questa istanza. I file .wasm arrivano come application/wasm, gli altri come JavaScript.",
+        "f": "Nome del file del runtime."
+      },
+      "model": {
+        "summary": "File del modello Whisper",
+        "description": "Un file del modello Whisper configurato, scaricato una volta sola dall'host del modello e servito da questa istanza. I file JSON arrivano come JSON, gli altri come binari.",
+        "f": "Percorso del file nel repository del modello, per esempio config.json o onnx/encoder_model_quantized.onnx."
+      },
+      "ort": {
+        "summary": "File di onnxruntime-web",
+        "description": "Il file di onnxruntime-web indicato nel percorso, scaricato una volta sola dall'host del runtime e servito da questa istanza."
+      }
     }
   }
 }

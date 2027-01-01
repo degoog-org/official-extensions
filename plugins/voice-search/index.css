@@ -1,0 +1,123 @@
+button[aria-pressed="true"] {
+  color: var(--text-primary);
+  animation: voice-search-pulse 1.4s ease-in-out infinite;
+}
+
+.hint {
+  color: var(--text-secondary);
+}
+
+.voice-panel {
+  position: absolute;
+  inset: 100% -1px auto;
+  z-index: 100;
+  padding: 0.5rem calc(0.75rem + 1px) 0.75rem;
+  border-radius: 0 0 var(--degoog-search-bar-radius, 1.5rem) var(--degoog-search-bar-radius, 1.5rem);
+  background: var(--search-bar-bg);
+  color: var(--text-primary);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);
+  transform-origin: top;
+  animation: voice-search-open 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.voice-panel--closing {
+  animation: voice-search-close 0.2s ease forwards;
+  pointer-events: none;
+}
+
+.voice-wave {
+  display: block;
+  width: 100%;
+  height: 4rem;
+  margin-block-end: 0.5rem;
+}
+
+.voice-said {
+  min-height: 1.5rem;
+  font-size: 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.voice-guess {
+  color: var(--text-secondary);
+}
+
+.voice-guess--status {
+  animation: voice-search-breathe 1.6s ease-in-out infinite;
+}
+
+.voice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--degoog-gap);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.voice-footer strong {
+  color: var(--brand-blue);
+  font-weight: inherit;
+}
+
+.voice-toast {
+  position: fixed;
+  inset: auto 1rem 1.5rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.voice-toast p {
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--degoog-radius);
+  background: var(--bg-light);
+  color: var(--text-primary);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);
+}
+
+@keyframes voice-search-open {
+  from {
+    opacity: 0;
+    transform: scaleY(0.6);
+  }
+}
+
+@keyframes voice-search-close {
+  to {
+    opacity: 0;
+    transform: scaleY(0.6);
+  }
+}
+
+@keyframes voice-search-pulse {
+  0%,
+  100% {
+    background: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  50% {
+    background: color-mix(in srgb, var(--brand-blue) 22%, transparent);
+  }
+}
+
+@keyframes voice-search-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-panel,
+  .voice-panel--closing,
+  .voice-guess--status,
+  button[aria-pressed="true"] {
+    animation: none;
+  }
+
+  button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--brand-blue) 16%, transparent);
+  }
+}

@@ -211,7 +211,7 @@
       "path": "plugins/voice-search",
       "name": "Voice search",
       "description": "Search by speaking. Say your search and end with a trigger word. Whisper runs in the visitor's browser, so the audio never leaves their device.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     }
