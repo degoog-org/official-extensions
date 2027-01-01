@@ -109,6 +109,7 @@ export default extension({
   ],
   slot: {
     position: "home",
+    wide: true,
     execute: (_query, ctx) => {
       if (!_isSetUp(ctx) || !_isOpenTo(ctx)) return null;
       const { showOnDesktop, unreadOnly } = ctx.settings;

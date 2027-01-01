@@ -10,7 +10,8 @@ const _hide = ({ target }) => {
 };
 
 const _mixed = (items) => {
-  const bySource = Map.groupBy(items, ({ source }) => source);
+  const bySource = new Map();
+  for (const item of items) bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
   const turns = [...bySource.values()].flatMap((own) => own.map((item, turn) => ({ item, turn })));
   return turns.sort((a, b) => a.turn - b.turn).map(({ item }) => item);
 };
@@ -18,7 +19,7 @@ const _mixed = (items) => {
 const Picture = ({ item: { thumbnail, favicon } }) => (
   <div class="cover">
     {(thumbnail || favicon) && (
-      <img class={thumbnail ? "photo" : "logo"} src={thumbnail || favicon} alt="" loading="lazy" onError={_hide} />
+      <img class={thumbnail ? "photo" : "site-icon"} src={thumbnail || favicon} alt="" loading="lazy" onError={_hide} />
     )}
   </div>
 );
