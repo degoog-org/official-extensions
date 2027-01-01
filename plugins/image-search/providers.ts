@@ -54,8 +54,8 @@ const openAIBase = (baseUrl) => {
 
 const bearer = (apiKey) => (apiKey ? { Authorization: `Bearer ${apiKey}` } : {});
 
-const getJson = async (url, apiKey, timeoutMs) => {
-  const res = await fetch(url, {
+const getJson = async (url, apiKey, timeoutMs, send = globalThis.fetch) => {
+  const res = await send(url, {
     headers: { Accept: "application/json", ...bearer(apiKey) },
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -63,12 +63,12 @@ const getJson = async (url, apiKey, timeoutMs) => {
   return res.json();
 };
 
-export const detectProvider = async (baseUrl, apiKey) => {
+export const detectProvider = async (baseUrl, apiKey, send) => {
   const origin = originOf(baseUrl);
   if (!origin) return ProviderId.OpenAICompat;
   const hits = await Promise.all(
     PROBES.map((p) =>
-      getJson(`${origin}${p.path}`, apiKey, PROBE_TIMEOUT_MS)
+      getJson(`${origin}${p.path}`, apiKey, PROBE_TIMEOUT_MS, send)
         .then((d) => (p.ok(d) ? p.id : null))
         .catch(() => null),
     ),
@@ -76,17 +76,17 @@ export const detectProvider = async (baseUrl, apiKey) => {
   return hits.find(Boolean) ?? ProviderId.OpenAICompat;
 };
 
-export const listModels = async (provider, baseUrl, apiKey) => {
+export const listModels = async (provider, baseUrl, apiKey, send) => {
   try {
     if (provider === ProviderId.Ollama) {
-      const d = await getJson(`${originOf(baseUrl)}/api/tags`, apiKey, LIST_TIMEOUT_MS);
+      const d = await getJson(`${originOf(baseUrl)}/api/tags`, apiKey, LIST_TIMEOUT_MS, send);
       return (d?.models ?? []).map((m) => m?.name).filter((n) => typeof n === "string");
     }
     if (provider === ProviderId.LmStudio) {
-      const d = await getJson(`${originOf(baseUrl)}/api/v0/models`, apiKey, LIST_TIMEOUT_MS);
+      const d = await getJson(`${originOf(baseUrl)}/api/v0/models`, apiKey, LIST_TIMEOUT_MS, send);
       return (d?.data ?? []).map((m) => m?.id).filter((n) => typeof n === "string");
     }
-    const d = await getJson(`${openAIBase(baseUrl)}/models`, apiKey, LIST_TIMEOUT_MS);
+    const d = await getJson(`${openAIBase(baseUrl)}/models`, apiKey, LIST_TIMEOUT_MS, send);
     return (d?.data ?? []).map((m) => m?.id).filter((n) => typeof n === "string");
   } catch (err) {
     console.warn("image-search", `model listing failed for ${provider}`, err?.message ?? err);
@@ -119,7 +119,7 @@ const parseQuery = (raw, details = {}) => {
 };
 
 const askOllama = async (cfg, prompt, image) => {
-  const res = await fetch(`${originOf(cfg.baseUrl)}/api/chat`, {
+  const res = await (cfg.send ?? fetch)(`${originOf(cfg.baseUrl)}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...bearer(cfg.apiKey) },
     signal: cfg.signal ?? AbortSignal.timeout(cfg.timeoutMs),
@@ -142,7 +142,7 @@ const askOllama = async (cfg, prompt, image) => {
 };
 
 const askOpenAI = async (cfg, prompt, image) => {
-  const res = await fetch(`${openAIBase(cfg.baseUrl)}/chat/completions`, {
+  const res = await (cfg.send ?? fetch)(`${openAIBase(cfg.baseUrl)}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...bearer(cfg.apiKey) },
     signal: cfg.signal ?? AbortSignal.timeout(cfg.timeoutMs),
