@@ -45,7 +45,7 @@ const _numbersIn = (text) =>
   (text.replace(/†[^】]*/g, "").match(/\d+/g) ?? []).map(Number);
 
 export const citedIn = (text) =>
-  new Set((text.match(CITED) ?? []).flatMap(_numbersIn));
+  new Set((text.replace(CODE, "").match(CITED) ?? []).flatMap(_numbersIn));
 
 export const nameOf = ({ host, url }) => host || url;
 
