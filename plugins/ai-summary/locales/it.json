@@ -9,11 +9,51 @@
     "no-response": "Impossibile ottenere una risposta. Riprova.",
     "request-failed": "Richiesta non riuscita. Riprova.",
     "retry": "Riprova",
+    "summarize": "Riassumi questi risultati",
     "read-more": "Leggi tutto",
     "show-less": "Mostra meno",
     "writing": "Scrittura risposta…",
     "site": "{n} fonte",
     "sites": "{n} fonti",
-    "sources": "Fonti"
+    "sources": "Fonti",
+    "tool-search": "Ricerca di “{detail}”…",
+    "tool-read": "Lettura di {detail}…",
+    "tool-other": "Esecuzione di {detail}…",
+    "activity-searched": "Ricerca sul web effettuata",
+    "activity-searched-n": "{n} ricerche sul web effettuate",
+    "activity-search-empty": "Ricerca sul web senza risultati",
+    "activity-search-failed": "Ricerca sul web non riuscita",
+    "activity-read-one": "1 pagina letta",
+    "activity-read-n": "{n} pagine lette",
+    "activity-read-failed": "Impossibile leggere la pagina",
+    "activity-none": "Nessuna nuova ricerca",
+    "source-read": "Letta",
+    "source-found": "Trovata con la ricerca",
+    "source-cited": "Citata",
+    "notices": {
+      "detected": "Rilevato {provider} su {origin}.",
+      "detectedDefault": "Nessun URL di base impostato. Sull'indirizzo predefinito {origin} è stato rilevato {provider}.",
+      "unknown": "Impossibile riconoscere {origin}. Scegli tu un provider, compatibile OpenAI è la scelta più sicura.",
+      "models": "Modelli disponibili tramite l'API {provider}: {count}.",
+      "noModels": "L'API {provider} non ha restituito nessun modello. Controlla l'URL di base e la chiave, oppure scrivi tu l'id del modello."
+    },
+    "api": {
+      "language": "Codice lingua di due lettere in cui scrivere la risposta.",
+      "animations": {
+        "summary": "Script delle animazioni del pannello"
+      },
+      "stream": {
+        "summary": "Riassunto in streaming dei risultati di ricerca",
+        "description": "Server-sent events con gli eventi delta, thinking, discard, error e done. Un riassunto in cache arriva come un solo delta seguito da done. Risponde 400 se nel plugin non è impostato un modello e 403 in modalità solo domande quando la ricerca non finisce con un punto interrogativo, a meno che sia attiva la conferma prima di riassumere.",
+        "query": "Il testo della ricerca.",
+        "results": "I risultati di ricerca da riassumere."
+      },
+      "chat": {
+        "summary": "Risposta in streaming a una domanda successiva",
+        "description": "Continua la conversazione come server-sent events con gli eventi delta, thinking, discard, tool, tool_result, sources, error e done. Con il degoog MCP attivo il modello può cercare e leggere pagine. Risponde 400 se nel plugin non è impostato un modello.",
+        "messages": "La conversazione fino a questo punto. Serve almeno un messaggio dell'utente.",
+        "sources": "Le fonti già citate, così la numerazione delle nuove continua da lì."
+      }
+    }
   }
 }
