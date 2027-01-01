@@ -133,7 +133,7 @@
       "path": "plugins/github-slot",
       "name": "GitHub",
       "description": "When results include GitHub repos or users, a card appears above the list.",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "type": "slot",
       "minDegoogVersion": "1.0.0"
     },

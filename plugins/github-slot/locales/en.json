@@ -18,6 +18,11 @@
         "placeholder": "2",
         "description": "Maximum number of user cards to display (1–3)."
       }
-    }
+    },
+    "repositories": "Repositories",
+    "users": "Users",
+    "stars": "Stars",
+    "repos": "{count} repos",
+    "followers": "{count} followers"
   }
 }
