@@ -6,3 +6,7 @@
     font-weight: 700;
   }
 }
+
+#app #results-main [data-ext$="math-slot"] .math-calc-expr:focus-visible {
+  outline-offset: 0.25rem;
+}

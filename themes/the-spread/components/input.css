@@ -6,8 +6,3 @@
     background: none;
   }
 }
-
-#app [data-ext] .degoog-input:not(.settings-num-input):focus-visible {
-  outline: 0.125rem solid var(--ink);
-  outline-offset: 0;
-}

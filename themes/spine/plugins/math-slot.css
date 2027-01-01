@@ -6,3 +6,7 @@
     font-weight: 700;
   }
 }
+
+#results-page [data-ext$="math-slot"] .math-calc .math-calc-expr:focus-visible {
+  box-shadow: inset 0 0 0 0.0625rem var(--field-edge);
+}
