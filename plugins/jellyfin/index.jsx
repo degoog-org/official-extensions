@@ -67,7 +67,7 @@ const _found = (items, term, count, ctx) => {
 const _search = async (term, ctx) => {
   const { url } = ctx.settings;
   const headers = _authHeaders(ctx.settings);
-  const ask = (path) => ctx.fetch(`${url}${path}`, { proxy: false, headers });
+  const ask = (path) => ctx.fetch(`${url}${path}`, { headers });
   const startIndex = (ctx.page - 1) * PER_PAGE;
 
   const wanted = episodeQuery(term);

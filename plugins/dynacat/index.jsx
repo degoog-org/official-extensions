@@ -41,7 +41,7 @@ const _client = ({ settings, fetch }, given = {}) => {
     token: typed("apiToken"),
     username: typed("username").trim(),
     password: typed("password"),
-    fetchFn: (url, init) => fetch(url, { ...init, proxy: false }),
+    fetchFn: fetch,
   });
 };
 

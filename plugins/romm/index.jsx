@@ -50,7 +50,7 @@ const _findRoms = async (term, offset, config, fetch) => {
   for (const variant of _variants(term)) {
     const response = await fetch(
       `${config.url}/api/roms?search_term=${encodeURIComponent(variant)}&limit=${PER_PAGE}&offset=${offset}`,
-      { proxy: false, headers: _authHeaders(config) },
+      { headers: _authHeaders(config) },
     );
     if (!response.ok) continue;
     answered = true;
