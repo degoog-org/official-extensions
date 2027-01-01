@@ -188,7 +188,7 @@
       "path": "plugins/highlight-terms",
       "name": "Highlight Terms",
       "description": "Wraps query-matching words in <strong> on result titles and snippets on every search page.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "type": "command"
     },
     {

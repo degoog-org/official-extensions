@@ -1,0 +1,7 @@
+{
+  "highlight-terms-command": {
+    "name": "Evidenzia termini",
+    "description": "Mette in grassetto le parole della ricerca nei titoli e nei testi dei risultati.",
+    "about": "Le parole cercate vengono evidenziate nei titoli e nei testi dei risultati, in ogni pagina di ricerca."
+  }
+}
