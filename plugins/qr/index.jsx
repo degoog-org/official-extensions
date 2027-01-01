@@ -28,10 +28,10 @@ const Usage = ({ spoken }, { t }) => (
 );
 
 const Code = ({ url }, { t, apiBase }) => (
-  <div class="qr-result">
-    <p class="qr-label">{url}</p>
-    <img src={`${apiBase}/qr?url=${encodeURIComponent(url)}`} alt={t("alt")} class="qr-image" width={SIZE} height={SIZE} />
-  </div>
+  <figure>
+    <img src={`${apiBase}/qr?url=${encodeURIComponent(url)}`} alt={t("alt")} width={SIZE} height={SIZE} />
+    <figcaption dir="ltr">{url}</figcaption>
+  </figure>
 );
 
 export default extension({

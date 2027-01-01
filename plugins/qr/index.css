@@ -1,12 +1,23 @@
-.qr-result .qr-label {
-  word-break: break-all;
-  font-size: 0.9rem;
-  line-height: normal;
-  color: var(--text-secondary);
-  margin-block: 1em 0.75rem;
+figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin: 0;
 }
 
-.qr-result .qr-image {
-  display: block;
-  border-radius: 8px;
+img {
+  box-sizing: content-box;
+  max-width: calc(100% - 2rem);
+  height: auto;
+  padding: 1rem;
+  border-radius: var(--degoog-radius);
+  background: #fff;
+}
+
+figcaption {
+  flex: 1 1 12rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }

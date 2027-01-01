@@ -1,28 +1,40 @@
-.time-result,
-.time-result .time-place {
-  line-height: normal;
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.time-result .time-place {
-  font-size: 1.25rem;
-  font-weight: bold;
-  margin: 0 0 0.25rem 0;
+.face {
+  flex: none;
+  width: clamp(5rem, 24cqi, 8.5rem);
+  fill: none;
+  stroke: var(--degoog-quiet);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.time-time {
-  font-size: 1.75rem;
+.hand {
+  stroke: var(--text-primary);
+  stroke-width: 4;
+}
+
+.pin {
+  fill: var(--primary);
+  stroke: none;
+}
+
+h3,
+.clock p {
+  margin-block: 0;
+}
+
+.time {
+  font-size: clamp(2.25rem, 11cqi, 3.5rem);
   font-weight: 600;
-  margin: 0.25rem 0;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
-.time-date {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-.time-zone {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  margin: 0.25rem 0 0 0;
+.time small {
+  font-size: 0.5em;
 }

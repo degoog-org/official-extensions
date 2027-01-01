@@ -11,25 +11,24 @@ const NotFound = ({ word }, { t }) => (
 );
 
 const Meaning = ({ meaning }) => (
-  <div class="define-meaning">
-    {meaning.partOfSpeech && <span class="define-pos">{meaning.partOfSpeech}</span>}
-    <ul class="define-list">
+  <div class="meaning">
+    {meaning.partOfSpeech && <em>{meaning.partOfSpeech}</em>}
+    <ol>
       {(meaning.definitions || []).slice(0, MAX_DEFINITIONS).map((item) => (
         <li>
           {item.definition}
-          {item.example && <> <span class="define-example">“{item.example}”</span></>}
+          {item.example && <> <small class="example">“{item.example}”</small></>}
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 );
 
 const Definition = ({ entry, word }) => {
   const phonetic = entry.phonetic || entry.phonetics?.[0]?.text;
   return (
-    <div class="define-result">
-      <h3 class="define-word">{word}</h3>
-      {phonetic && <p class="define-phonetic">{phonetic}</p>}
+    <div lang="en" dir="ltr">
+      <h3>{word} {phonetic && <small>{phonetic}</small>}</h3>
       {(entry.meanings || []).slice(0, MAX_MEANINGS).map((meaning) => <Meaning meaning={meaning} />)}
     </div>
   );

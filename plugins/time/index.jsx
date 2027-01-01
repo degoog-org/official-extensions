@@ -49,6 +49,9 @@ const _lang = (locale) => {
   return /^[a-z]{2,3}$/.test(lang) ? lang : "en";
 };
 
+const CLOCK = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
+const MARKS = Array.from({ length: 12 }, (_, hour) => hour * 30);
+
 const _dateLocale = (locale) => {
   try {
     return Intl.DateTimeFormat.supportedLocalesOf(locale || [])[0] || FALLBACK_LOCALE;
@@ -88,20 +91,42 @@ const Problem = ({ error, place }, { t }) => (
   <p>{t(`errors.${error}`)} <strong>{place}</strong></p>
 );
 
+const _clock = (now, zone, locale) => {
+  const parts = new Intl.DateTimeFormat(locale, { ...CLOCK, timeZone: zone }).formatToParts(now);
+  const words = parts.map(({ value }) => value);
+  const end = parts.findIndex(({ type }) => type === "minute") + 1;
+  return [words.slice(0, end).join(""), words.slice(end).join("")];
+};
+
+const _angles = (now, zone) => {
+  const [hour, minute] = _clock(now, zone, FALLBACK_LOCALE)[0].split(":").map(Number);
+  return { hour: (hour % 12) * 30 + minute / 2, minute: minute * 6 };
+};
+
+const Face = ({ hour, minute }) => (
+  <svg class="face" viewBox="-50 -50 100 100" aria-hidden="true">
+    <circle r="48" />
+    {MARKS.map((angle) => <path d={angle % 90 ? "M0-42V-38" : "M0-42V-34"} transform={`rotate(${angle})`} />)}
+    <path class="hand" d="M0 6V-22" transform={`rotate(${hour})`} />
+    <path class="hand" d="M0 6V-32" transform={`rotate(${minute})`} />
+    <circle class="pin" r="3.5" />
+  </svg>
+);
+
 const Clock = ({ zone, place }, { locale }) => {
   const now = new Date();
   const dateLocale = _dateLocale(locale);
   const zoneLabel = zone.replace(/_/g, " ");
+  const [time, seconds] = _clock(now, zone, dateLocale);
   return (
-    <div class="time-result">
-      <h3 class="time-place">{place || zoneLabel}</h3>
-      <p class="time-time">
-        {now.toLocaleTimeString(dateLocale, { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}
-      </p>
-      <p class="time-date">
-        {now.toLocaleDateString(dateLocale, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-      </p>
-      {place && <p class="time-zone">{zoneLabel}</p>}
+    <div class="clock">
+      <Face {..._angles(now, zone)} />
+      <div>
+        <h3>{place || zoneLabel}</h3>
+        <p class="time">{time}<small>{seconds}</small></p>
+        <p>{now.toLocaleDateString(dateLocale, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        {place && <small>{zoneLabel}</small>}
+      </div>
     </div>
   );
 };

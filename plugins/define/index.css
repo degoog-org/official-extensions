@@ -1,36 +1,44 @@
-.define-result {
-  line-height: normal;
+h3 {
+  font-size: 1.75rem;
 }
 
-.define-result .define-word {
-  font-size: 1.5rem;
-  font-weight: bold;
-  line-height: normal;
-  margin: 0 0 0.25rem 0;
+h3 small {
+  margin-inline-start: 0.25rem;
+  font-size: 1rem;
 }
 
-.define-phonetic {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin: 0 0 0.75rem 0;
+.meaning {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin-top: 1.5rem;
 }
 
-.define-meaning {
-  margin-bottom: 1rem;
+.meaning em {
+  color: var(--degoog-quiet);
 }
 
-.define-pos {
-  font-style: italic;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+ol {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
 }
 
-.define-list {
-  margin: 0.25rem 0 0 1rem;
-  padding-left: 0.5rem;
+ol:has(> :only-child) {
+  padding: 0;
+  list-style: none;
 }
 
-.define-example {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+.example {
+  display: block;
+}
+
+@container ext (min-width: 30rem) {
+  .meaning {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .meaning ol {
+    grid-column: 2;
+  }
 }
