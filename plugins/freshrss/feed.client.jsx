@@ -23,7 +23,7 @@ const Article = ({ item, canMark }, { state, post, t, ago }) => {
     <Card
       class="article"
       image={item.thumbnail}
-      favicon={item.favicon}
+      pattern
       above={[item.source, ago(item.pubDate)].filter(Boolean).join(" · ")}
       title={item.title}
       href={item.url}

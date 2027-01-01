@@ -8,7 +8,7 @@ const WAITING = 6;
 const Article = ({ item }, { ago }) => (
   <Card
     image={item.thumbnail}
-    favicon={item.favicon}
+    pattern
     above={[item.source, ago(item.pubDate)].filter(Boolean).join(" · ")}
     title={item.title}
     href={item.url}
