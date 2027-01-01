@@ -89,9 +89,13 @@ const _plain = (html = "") =>
     .replace(/&([a-z]+);/gi, (_, name) => ENTITIES[name.toLowerCase()] ?? " ")
     .trim();
 
+export const readAddress = (written = "") =>
+  written.replace(/&(amp|#0*38|#x0*26);/gi, "&");
+
 const _image = ({ enclosure = [] }, html) =>
   enclosure.find(({ type, href }) => type?.startsWith("image/") && href)
-    ?.href ?? html.match(/<img[^>]+src=["'](http[^"']+)["']/i)?.[1];
+    ?.href ??
+  readAddress(html.match(/<img[^>]+src=["'](http[^"']+)["']/i)?.[1]);
 
 export const shortAddress = (url) => {
   const { hostname, pathname } = new URL(url);
