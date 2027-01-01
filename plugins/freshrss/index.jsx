@@ -6,12 +6,16 @@ const PAGE_SIZE = 20;
 const MAX_PAGE_SIZE = 100;
 const SNIPPET_LENGTH = 200;
 
-const _isOpenTo = ({ settings, authenticated }) => !settings.gateBehindAuth || authenticated;
-const _isSetUp = ({ settings }) => Boolean(settings.instanceUrl && settings.username && settings.apiPassword);
-const _onPage = (items, page, size = PAGE_SIZE) => items.slice((page - 1) * size, page * size);
+const _isOpenTo = ({ settings, authenticated }) =>
+  !settings.gateBehindAuth || authenticated;
+const _isSetUp = ({ settings }) =>
+  Boolean(settings.instanceUrl && settings.username && settings.apiPassword);
+const _onPage = (items, page, size = PAGE_SIZE) =>
+  items.slice((page - 1) * size, page * size);
 const _wholeNumber = (text, usual, max = Infinity) =>
   Math.min(max, Math.max(1, Number.parseInt(text, 10) || usual));
-const _shallNotPass = () => Response.json({ error: "You shall not pass!" }, { status: 401 });
+const _shallNotPass = () =>
+  Response.json({ error: "You shall not pass!" }, { status: 401 });
 
 const Article = ({ item }, { ago }) => (
   <Result
@@ -49,7 +53,8 @@ export default extension({
       key: "instanceUrl",
       label: "FreshRSS URL",
       type: "text",
-      description: "Base URL of your FreshRSS instance (e.g. https://rss.example.com).",
+      description:
+        "Base URL of your FreshRSS instance (e.g. https://rss.example.com).",
       placeholder: "https://rss.example.com",
     },
     {
@@ -64,14 +69,16 @@ export default extension({
       label: "API Password",
       type: "password",
       secret: true,
-      description: "Your FreshRSS API password. Check the plugin README for more info.",
+      description:
+        "Your FreshRSS API password. Check the plugin README for more info.",
       placeholder: "••••••••",
     },
     {
       key: "category",
       label: "Category",
       type: "text",
-      description: "Filter by a FreshRSS category name. Leave empty to show all feeds.",
+      description:
+        "Filter by a FreshRSS category name. Leave empty to show all feeds.",
       placeholder: "Tech",
     },
     {
@@ -84,7 +91,8 @@ export default extension({
       key: "showOnDesktop",
       label: "Show on desktop",
       type: "toggle",
-      description: "Display the feed on the home page on desktop too (horizontal scrolling).",
+      description:
+        "Display the feed on the home page on desktop too (horizontal scrolling).",
     },
     {
       key: "gateBehindAuth",
@@ -107,7 +115,12 @@ export default extension({
   command: {
     trigger: "freshrss",
     aliases: ["frss"],
-    naturalLanguagePhrases: ["rss feed", "my rss feeds", "news from freshrss", "what's new"],
+    naturalLanguagePhrases: [
+      "rss feed",
+      "my rss feeds",
+      "news from freshrss",
+      "what's new",
+    ],
     execute: async (args, ctx) => {
       const { t, page } = ctx;
       if (!_isOpenTo(ctx)) return null;
@@ -116,12 +129,15 @@ export default extension({
       const words = query.toLowerCase();
       try {
         const items = (await getArticles(ctx)).filter(({ title, snippet }) =>
-          `${title}\n${snippet}`.toLowerCase().includes(words));
+          `${title}\n${snippet}`.toLowerCase().includes(words),
+        );
         return {
           title: query ? `FreshRSS - "${query}"` : `FreshRSS - ${t("latest")}`,
-          html: items.length
-            ? _onPage(items, page).map((item) => <Article item={item} />)
-            : <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>,
+          html: items.length ? (
+            _onPage(items, page).map((item) => <Article item={item} />)
+          ) : (
+            <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>
+          ),
           totalPages: Math.ceil(items.length / PAGE_SIZE) || 1,
         };
       } catch (err) {
@@ -141,8 +157,19 @@ export default extension({
         query: {
           type: "object",
           properties: {
-            page: { type: "integer", minimum: 1, default: 1, description: "api.feed.page" },
-            perPage: { type: "integer", minimum: 1, maximum: MAX_PAGE_SIZE, default: PAGE_SIZE, description: "api.feed.perPage" },
+            page: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+              description: "api.feed.page",
+            },
+            perPage: {
+              type: "integer",
+              minimum: 1,
+              maximum: MAX_PAGE_SIZE,
+              default: PAGE_SIZE,
+              description: "api.feed.perPage",
+            },
           },
           required: [],
         },
@@ -165,7 +192,10 @@ export default extension({
               return [];
             })
           : [];
-        return Response.json({ results: _onPage(items, page, size), showOnDesktop: ctx.settings.showOnDesktop });
+        return Response.json({
+          results: _onPage(items, page, size),
+          showOnDesktop: ctx.settings.showOnDesktop,
+        });
       },
     },
     {
@@ -182,7 +212,10 @@ export default extension({
         },
         bodyType: "json",
         response: "json",
-        responseSchema: { type: "object", properties: { ok: { type: "boolean" } } },
+        responseSchema: {
+          type: "object",
+          properties: { ok: { type: "boolean" } },
+        },
       },
       handler: async (request, ctx) => {
         if (!_isOpenTo(ctx)) return _shallNotPass();

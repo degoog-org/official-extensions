@@ -1,12 +1,21 @@
 import { Button, extension } from "degoog";
 import { BRAND_COLORS, DEVICES, DTYPES, FIELDS } from "./fields.ts";
-import { ORT_FILES, RUNTIME_FILES, findModels, prepareSpeech, serveModel, serveRuntime, speech } from "./speech.ts";
+import {
+  ORT_FILES,
+  RUNTIME_FILES,
+  findModels,
+  prepareSpeech,
+  serveModel,
+  serveRuntime,
+  speech,
+} from "./speech.ts";
 
 const USUAL_WORD = "search";
 const MAX_WORD_LENGTH = 40;
 const MAX_COLORS = 6;
 const LANGUAGE = /^[a-z]{2,3}$/;
-const COLOR = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla|oklch|var)\([\w\s,.%#/-]+\))$/i;
+const COLOR =
+  /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla|oklch|var)\([\w\s,.%#/-]+\))$/i;
 const BETWEEN_COLORS = /[\n;]|,(?![^(]*\))/;
 
 let _core;
@@ -26,13 +35,23 @@ const _language = ({ language }) => {
 
 const _colors = ({ waveColors }) => {
   const colors = waveColors.split(BETWEEN_COLORS).map((color) => color.trim());
-  const usable = colors.filter((color) => COLOR.test(color)).slice(0, MAX_COLORS);
+  const usable = colors
+    .filter((color) => COLOR.test(color))
+    .slice(0, MAX_COLORS);
   return usable.length ? usable : BRAND_COLORS;
 };
 
 const _config = async (_request, { settings }) => {
   const { repo, revision, device, gpuDtype, wasmDtype } = await speech();
-  const { silenceSeconds, searchOnSilence, livePreview, previewMs, pauseMs, maxPhraseSeconds, vadThreshold } = settings;
+  const {
+    silenceSeconds,
+    searchOnSilence,
+    livePreview,
+    previewMs,
+    pauseMs,
+    maxPhraseSeconds,
+    vadThreshold,
+  } = settings;
   const config = {
     triggerWord: _triggerWord(settings),
     language: _language(settings),
@@ -57,15 +76,24 @@ const _askForModels = async ({ modelHost }, fetch, signal) => {
   try {
     return await findModels(modelHost, fetch, signal);
   } catch (err) {
-    console.warn(`[voice-search] the list of models could not be read: ${err.code ?? err.message}`);
+    console.warn(
+      `[voice-search] the list of models could not be read: ${err.code ?? err.message}`,
+    );
     return [];
   }
 };
 
 const DTYPE = { type: "string", enum: DTYPES };
-const DTYPE_PER_PART = { type: "object", properties: { encoder_model: DTYPE, decoder_model_merged: DTYPE } };
+const DTYPE_PER_PART = {
+  type: "object",
+  properties: { encoder_model: DTYPE, decoder_model_merged: DTYPE },
+};
 
-const _fileQuery = (f) => ({ type: "object", properties: { f: { type: "string", ...f } }, required: ["f"] });
+const _fileQuery = (f) => ({
+  type: "object",
+  properties: { f: { type: "string", ...f } },
+  required: ["f"],
+});
 
 export default extension({
   name: "Voice search",
@@ -84,7 +112,9 @@ export default extension({
     const options = await _askForModels(values, fetch, signal);
     return {
       options,
-      notice: options.length ? t("notices.foundModels", { count: options.length }) : t("notices.noModels"),
+      notice: options.length
+        ? t("notices.foundModels", { count: options.length })
+        : t("notices.noModels"),
     };
   },
   searchButtons: [{ id: "mic", icon: "mic.svg" }],
@@ -142,7 +172,10 @@ export default extension({
       doc: {
         summary: "api.runtime.summary",
         description: "api.runtime.description",
-        query: _fileQuery({ enum: RUNTIME_FILES, description: "api.runtime.f" }),
+        query: _fileQuery({
+          enum: RUNTIME_FILES,
+          description: "api.runtime.f",
+        }),
         response: "binary",
       },
     },
@@ -154,7 +187,10 @@ export default extension({
       doc: {
         summary: "api.model.summary",
         description: "api.model.description",
-        query: _fileQuery({ example: "config.json", description: "api.model.f" }),
+        query: _fileQuery({
+          example: "config.json",
+          description: "api.model.f",
+        }),
         response: "binary",
       },
     },

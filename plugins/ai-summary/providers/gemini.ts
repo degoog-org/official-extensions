@@ -4,7 +4,14 @@ import { geminiKey, withExtras } from "./headers.ts";
 import { send, tellFailure, troubleIn } from "./send.ts";
 import { readSse } from "./sse.ts";
 import { parseToolArgs } from "./tool-args.ts";
-import { ChatRole, ChunkKind, GEMINI_DEFAULT_BASE, ProviderId, ReasoningEffort, ToolChoice } from "./types.ts";
+import {
+  ChatRole,
+  ChunkKind,
+  GEMINI_DEFAULT_BASE,
+  ProviderId,
+  ReasoningEffort,
+  ToolChoice,
+} from "./types.ts";
 
 const LOG_NS = "ai-summary:gemini";
 const LEGACY_MODEL = /^(models\/)?gemini-(1|2)(\.|-)/;
@@ -149,11 +156,14 @@ const callGemini = (config, messages, opts, variant) => {
   const url = `${base}/models/${encodeURIComponent(config.model)}:streamGenerateContent?alt=sse`;
   return send(url, {
     method: "POST",
-    headers: withExtras({
-      "Content-Type": "application/json",
-      Accept: "text/event-stream",
-      ...geminiKey(config.apiKey),
-    }, config),
+    headers: withExtras(
+      {
+        "Content-Type": "application/json",
+        Accept: "text/event-stream",
+        ...geminiKey(config.apiKey),
+      },
+      config,
+    ),
     body: JSON.stringify(buildGeminiBody(messages, opts, variant)),
     signal: opts.signal,
   });
@@ -179,7 +189,10 @@ const requestWithFallback = async (config, messages, opts) => {
       return res;
     }
     const trouble = await troubleIn(res);
-    console.warn(LOG_NS, `${trouble} with ${describe(variants[i])}, trying the next request shape`);
+    console.warn(
+      LOG_NS,
+      `${trouble} with ${describe(variants[i])}, trying the next request shape`,
+    );
   }
   return res;
 };

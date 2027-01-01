@@ -3,7 +3,10 @@ const CHUNK = 800;
 const BLOCK = 128;
 const SILENCE = new Float32Array(BLOCK);
 
-const _loudness = (samples) => Math.sqrt(samples.reduce((sum, sample) => sum + sample * sample, 0) / samples.length);
+const _loudness = (samples) =>
+  Math.sqrt(
+    samples.reduce((sum, sample) => sum + sample * sample, 0) / samples.length,
+  );
 
 class VoiceSearchCapture extends AudioWorkletProcessor {
   chunk = new Float32Array(CHUNK);
@@ -34,7 +37,9 @@ class VoiceSearchCapture extends AudioWorkletProcessor {
 
   send() {
     const samples = this.chunk;
-    this.port.postMessage({ samples, loudness: _loudness(samples) }, [samples.buffer]);
+    this.port.postMessage({ samples, loudness: _loudness(samples) }, [
+      samples.buffer,
+    ]);
     this.chunk = new Float32Array(CHUNK);
     this.filled = 0;
   }

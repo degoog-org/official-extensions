@@ -33,7 +33,8 @@ const _percentile = (value, fresh) => {
 const _healthOf = (row) => {
   if (row.fresh === 0) return "idle";
   if (row.failRate >= SHAKY_FAIL_PCT) return "down";
-  if (row.failRate >= HEALTHY_FAIL_PCT || row.zeroRate >= SHAKY_FAIL_PCT) return "shaky";
+  if (row.failRate >= HEALTHY_FAIL_PCT || row.zeroRate >= SHAKY_FAIL_PCT)
+    return "shaky";
   return "healthy";
 };
 
@@ -68,7 +69,10 @@ export const Summary = ({ rows }) => (
       ["Engines", rows.length],
       ["Fresh calls", _sum(rows, "fresh")],
       ["Failures", _sum(rows, "errors")],
-      ["Needs a look", rows.filter((row) => _healthOf(row) !== "healthy").length],
+      [
+        "Needs a look",
+        rows.filter((row) => _healthOf(row) !== "healthy").length,
+      ],
     ].map(([label, value]) => (
       <Card>
         <Stat label={label} value={value} />

@@ -6,11 +6,38 @@ const CACHE_TTL_MS = 60 * 60 * 1000;
 const REFUSALS = [401, 403, 429];
 
 const RESERVED_SEGMENTS = new Set([
-  "orgs", "blog", "explore", "settings", "login", "search", "about", "topics",
-  "collections", "enterprise", "pricing", "contact", "features", "notifications",
-  "new", "repository", "repos", "codespaces", "sponsors", "marketplace",
-  "customer-stories", "team", "terms", "privacy", "security", "site", "mobile",
-  "top", "trending", "organizations", "repositories", "stars",
+  "orgs",
+  "blog",
+  "explore",
+  "settings",
+  "login",
+  "search",
+  "about",
+  "topics",
+  "collections",
+  "enterprise",
+  "pricing",
+  "contact",
+  "features",
+  "notifications",
+  "new",
+  "repository",
+  "repos",
+  "codespaces",
+  "sponsors",
+  "marketplace",
+  "customer-stories",
+  "team",
+  "terms",
+  "privacy",
+  "security",
+  "site",
+  "mobile",
+  "top",
+  "trending",
+  "organizations",
+  "repositories",
+  "stars",
 ]);
 
 const _limit = (value, usual, most) => {
@@ -43,7 +70,10 @@ const _ask = async (kind, names, ctx, refusals) => {
   const hit = await cache.get(key);
   if (hit) return hit;
 
-  const headers = { Accept: "application/vnd.github.v3+json", "User-Agent": "degoog-github-slot/1.0" };
+  const headers = {
+    Accept: "application/vnd.github.v3+json",
+    "User-Agent": "degoog-github-slot/1.0",
+  };
   const token = ctx.settings.apiToken.trim();
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await ctx.fetch(`${GITHUB_API}/${path}`, { headers });
@@ -65,7 +95,15 @@ const _formatCount = (n) => {
 
 const Heading = ({ image, letter, round, name, under, children }) => (
   <span class="gh-head">
-    <Image class="gh-avatar" src={image} round={round} width={40} height={40} fallback={letter} aria-hidden="true" />
+    <Image
+      class="gh-avatar"
+      src={image}
+      round={round}
+      width={40}
+      height={40}
+      fallback={letter}
+      aria-hidden="true"
+    />
     <span class="gh-names">
       <span>{name}</span>
       {under && <small>{under}</small>}
@@ -86,7 +124,8 @@ const Repo = ({ owner, repo, data }, ctx) => (
         under={data.language}
       >
         <Badge>
-          <Icon name="star" label={ctx.t("github-slot.stars")} /> {_formatCount(data.stargazers_count)}
+          <Icon name="star" label={ctx.t("github-slot.stars")} />{" "}
+          {_formatCount(data.stargazers_count)}
         </Badge>
       </Heading>
     }
@@ -119,8 +158,14 @@ const User = ({ login, data }, ctx) => (
       </p>
     )}
     <p>
-      <Badge>{ctx.t("github-slot.repos", { count: _formatCount(data.public_repos) })}</Badge>{" "}
-      <Badge>{ctx.t("github-slot.followers", { count: _formatCount(data.followers) })}</Badge>
+      <Badge>
+        {ctx.t("github-slot.repos", { count: _formatCount(data.public_repos) })}
+      </Badge>{" "}
+      <Badge>
+        {ctx.t("github-slot.followers", {
+          count: _formatCount(data.followers),
+        })}
+      </Badge>
     </p>
   </Card>
 );
@@ -136,7 +181,8 @@ const Section = ({ title, children }) => (
 
 export default extension({
   name: "GitHub",
-  description: "When search results include GitHub repos or users, shows styled info above results.",
+  description:
+    "When search results include GitHub repos or users, shows styled info above results.",
   isClientExposed: false,
   settingsSchema: [
     {
@@ -145,7 +191,8 @@ export default extension({
       type: "password",
       secret: true,
       placeholder: "Optional, for higher rate limit",
-      description: "Personal access token (optional). Without it, API is limited to 60 requests/hour.",
+      description:
+        "Personal access token (optional). Without it, API is limited to 60 requests/hour.",
     },
     {
       key: "maxRepos",
@@ -171,20 +218,26 @@ export default extension({
       const refusals = new Set();
       const [repos, users] = await Promise.all([
         Promise.all(
-          mentioned.repos.slice(0, _limit(ctx.settings.maxRepos, 3, 5)).map(async ({ owner, repo }) => {
-            const data = await _ask("repos", [owner, repo], ctx, refusals);
-            return data && <Repo owner={owner} repo={repo} data={data} />;
-          }),
+          mentioned.repos
+            .slice(0, _limit(ctx.settings.maxRepos, 3, 5))
+            .map(async ({ owner, repo }) => {
+              const data = await _ask("repos", [owner, repo], ctx, refusals);
+              return data && <Repo owner={owner} repo={repo} data={data} />;
+            }),
         ),
         Promise.all(
-          mentioned.users.slice(0, _limit(ctx.settings.maxUsers, 2, 3)).map(async (login) => {
-            const data = await _ask("users", [login], ctx, refusals);
-            return data && <User login={login} data={data} />;
-          }),
+          mentioned.users
+            .slice(0, _limit(ctx.settings.maxUsers, 2, 3))
+            .map(async (login) => {
+              const data = await _ask("users", [login], ctx, refusals);
+              return data && <User login={login} data={data} />;
+            }),
         ),
       ]);
       if (refusals.size) {
-        console.warn(`[github-slot] GitHub answered ${[...refusals]}, check the API token and its hourly limit`);
+        console.warn(
+          `[github-slot] GitHub answered ${[...refusals]}, check the API token and its hourly limit`,
+        );
       }
       const repoCards = repos.filter(Boolean);
       const userCards = users.filter(Boolean);
@@ -193,8 +246,14 @@ export default extension({
         title: "GitHub",
         html: (
           <>
-            {repoCards.length > 0 && <Section title={ctx.t("github-slot.repositories")}>{repoCards}</Section>}
-            {userCards.length > 0 && <Section title={ctx.t("github-slot.users")}>{userCards}</Section>}
+            {repoCards.length > 0 && (
+              <Section title={ctx.t("github-slot.repositories")}>
+                {repoCards}
+              </Section>
+            )}
+            {userCards.length > 0 && (
+              <Section title={ctx.t("github-slot.users")}>{userCards}</Section>
+            )}
           </>
         ),
       };

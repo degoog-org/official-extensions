@@ -1,5 +1,9 @@
 import { tokenLimitField } from "./fields.ts";
-import { GENERIC_THINKING_OFF, basicOpenAIBody, createOpenAIChatAdapter } from "./openai-chat.ts";
+import {
+  GENERIC_THINKING_OFF,
+  basicOpenAIBody,
+  createOpenAIChatAdapter,
+} from "./openai-chat.ts";
 import { LMSTUDIO_DEFAULT_BASE, ProviderId } from "./types.ts";
 
 export const lmStudioAdapter = createOpenAIChatAdapter({

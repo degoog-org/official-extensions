@@ -5,7 +5,11 @@ import { forgetMcp } from "./src/mcp.ts";
 import { fieldOptions } from "./src/options.ts";
 import { buildSources } from "./src/results.ts";
 import { routes } from "./src/routes.ts";
-import { currentSettings, keepSettings, settingsSchema } from "./src/settings.ts";
+import {
+  currentSettings,
+  keepSettings,
+  settingsSchema,
+} from "./src/settings.ts";
 import { waitsForClick, wantsPanel } from "./src/when.ts";
 
 export default extension({
@@ -27,7 +31,8 @@ export default extension({
     trigger: wantsPanel,
     execute: (query, { results, signFaviconUrl }) => {
       if (!results?.length) return null;
-      const { hideOnError, enableInputStyling, openLinksInNewTab } = currentSettings();
+      const { hideOnError, enableInputStyling, openLinksInNewTab } =
+        currentSettings();
       return (
         <Summary
           query={query.trim()}

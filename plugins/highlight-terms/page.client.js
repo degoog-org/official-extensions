@@ -7,7 +7,9 @@ const HAS_LETTER = new RegExp(LETTER, "u");
 const _highlighted = new WeakMap();
 
 const _patternOf = (query) => {
-  const words = query.split(/\s+/).filter((word) => word.length > 1 && HAS_LETTER.test(word));
+  const words = query
+    .split(/\s+/)
+    .filter((word) => word.length > 1 && HAS_LETTER.test(word));
   if (!words.length) return null;
   const either = words.map((word) => word.replace(SPECIAL, "\\$&")).join("|");
   return new RegExp(`(?<!${LETTER})(?:${either})(?!${LETTER})`, "giu");
@@ -35,11 +37,14 @@ const _wrapWords = (node, pattern) => {
     parts.push(text.slice(end, index), _strong(word));
     end = index + word.length;
   }
-  if (parts.length) node.replaceWith(...[...parts, text.slice(end)].filter(Boolean));
+  if (parts.length)
+    node.replaceWith(...[...parts, text.slice(end)].filter(Boolean));
 };
 
 const _unwrap = (element) => {
-  element.querySelectorAll(`[${MARK}]`).forEach((strong) => strong.replaceWith(...strong.childNodes));
+  element
+    .querySelectorAll(`[${MARK}]`)
+    .forEach((strong) => strong.replaceWith(...strong.childNodes));
   element.normalize();
 };
 
@@ -57,13 +62,22 @@ export default ({ onSearch }) => {
   let searched = "";
 
   const highlightAll = () => {
-    const pattern = _patternOf(new URLSearchParams(location.search).get("q") ?? searched);
-    if (pattern) document.querySelectorAll(TEXTS).forEach((element) => _highlight(element, pattern));
+    const pattern = _patternOf(
+      new URLSearchParams(location.search).get("q") ?? searched,
+    );
+    if (pattern)
+      document
+        .querySelectorAll(TEXTS)
+        .forEach((element) => _highlight(element, pattern));
   };
 
   onSearch(({ query }) => {
     searched = query;
   });
-  new MutationObserver(highlightAll).observe(list, { childList: true, characterData: true, subtree: true });
+  new MutationObserver(highlightAll).observe(list, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
   highlightAll();
 };

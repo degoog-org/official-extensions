@@ -1,6 +1,10 @@
 import { reasoningEffortField, tokenLimitField } from "./fields.ts";
 import { createOpenAIChatAdapter, tokenCap } from "./openai-chat.ts";
-import { OPENROUTER_DEFAULT_BASE, ProviderId, ReasoningEffort } from "./types.ts";
+import {
+  OPENROUTER_DEFAULT_BASE,
+  ProviderId,
+  ReasoningEffort,
+} from "./types.ts";
 
 const buildBody = (config, messages, opts) => {
   const body = {

@@ -2,21 +2,44 @@ import { extension } from "degoog";
 import Status from "./status.client.jsx";
 import { Locked } from "./parts.client.jsx";
 import { streamOf } from "./stream.ts";
-import { clear, pickTransport, snapshot, testTransport, transportOptions } from "./transport.ts";
+import {
+  clear,
+  pickTransport,
+  snapshot,
+  testTransport,
+  transportOptions,
+} from "./transport.ts";
 
 const CLEAR_SCOPES = ["all", "session", "captcha"];
-const WRONG_BODY = 'expected {scope:"all"}, {scope:"session", key} or {scope:"captcha", tabId?}';
+const WRONG_BODY =
+  'expected {scope:"all"}, {scope:"session", key} or {scope:"captcha", tabId?}';
 const ONLY_WHEN_OPEN = { key: "accessMode", equals: ["admin", "open"] };
 
 const SNAPSHOT_SCHEMA = {
   type: "object",
   properties: {
     ok: { type: "boolean" },
-    transport: { type: "string", nullable: true, description: "api.snapshot.transport" },
-    status: { type: "object", nullable: true, description: "api.snapshot.status" },
-    candidates: { type: "array", items: { type: "string" }, description: "api.snapshot.candidates" },
+    transport: {
+      type: "string",
+      nullable: true,
+      description: "api.snapshot.transport",
+    },
+    status: {
+      type: "object",
+      nullable: true,
+      description: "api.snapshot.status",
+    },
+    candidates: {
+      type: "array",
+      items: { type: "string" },
+      description: "api.snapshot.candidates",
+    },
     firefoxUrl: { type: "string", description: "api.snapshot.firefoxUrl" },
-    proxies: { type: "object", nullable: true, description: "api.snapshot.proxies" },
+    proxies: {
+      type: "object",
+      nullable: true,
+      description: "api.snapshot.proxies",
+    },
     hint: { type: "string", nullable: true, description: "api.snapshot.hint" },
   },
 };
@@ -36,7 +59,8 @@ const _lockOf = ({ settings: { accessMode }, authenticated }) => {
 
 const _guarded = (handler) => (request, ctx) => {
   const lock = _lockOf(ctx);
-  if (lock === "settings") return _refuse(403, "the 4play status view is locked in plugin settings");
+  if (lock === "settings")
+    return _refuse(403, "the 4play status view is locked in plugin settings");
   return lock ? _refuse(401, "You shall not pass!") : handler(request, ctx);
 };
 
@@ -105,7 +129,11 @@ export default extension({
     wide: true,
     execute(_args, ctx) {
       const lock = _lockOf(ctx);
-      return { title: ctx.t("title"), html: lock === "settings" ? <Locked by={lock} /> : <Status lock={lock} /> };
+      return {
+        title: ctx.t("title"),
+        html:
+          lock === "settings" ? <Locked by={lock} /> : <Status lock={lock} />,
+      };
     },
   },
 
@@ -120,14 +148,22 @@ export default extension({
         response: "json",
         responseSchema: SNAPSHOT_SCHEMA,
       },
-      handler: _guarded(async (_request, ctx) => Response.json(await snapshot(ctx))),
+      handler: _guarded(async (_request, ctx) =>
+        Response.json(await snapshot(ctx)),
+      ),
     },
     {
       method: "get",
       path: "/stream",
       rateLimit: true,
-      doc: { summary: "api.stream.summary", description: "api.stream.description", response: "sse" },
-      handler: _guarded(({ signal }, ctx) => streamOf(() => snapshot(ctx), signal)),
+      doc: {
+        summary: "api.stream.summary",
+        description: "api.stream.description",
+        response: "sse",
+      },
+      handler: _guarded(({ signal }, ctx) =>
+        streamOf(() => snapshot(ctx), signal),
+      ),
     },
     {
       method: "post",
@@ -140,7 +176,10 @@ export default extension({
         responseSchema: { type: "object", properties: OUTCOME },
       },
       handler: _guarded((_request, ctx) =>
-        _withTransport(ctx, async (transport) => Response.json(await testTransport(transport, ctx)))),
+        _withTransport(ctx, async (transport) =>
+          Response.json(await testTransport(transport, ctx)),
+        ),
+      ),
     },
     {
       method: "post",
@@ -152,7 +191,11 @@ export default extension({
         body: {
           type: "object",
           properties: {
-            scope: { type: "string", enum: CLEAR_SCOPES, description: "api.clear.scope" },
+            scope: {
+              type: "string",
+              enum: CLEAR_SCOPES,
+              description: "api.clear.scope",
+            },
             key: { type: "string", description: "api.clear.key" },
             tabId: { type: "integer", description: "api.clear.tabId" },
           },
@@ -162,7 +205,10 @@ export default extension({
         response: "json",
         responseSchema: {
           type: "object",
-          properties: { ...OUTCOME, pending: { type: "boolean", description: "api.clear.pending" } },
+          properties: {
+            ...OUTCOME,
+            pending: { type: "boolean", description: "api.clear.pending" },
+          },
         },
         destructive: true,
       },

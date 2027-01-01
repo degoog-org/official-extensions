@@ -4,24 +4,32 @@ const ACK_WAIT_MS = 10_000;
 const ACK_POLL_MS = 250;
 const TEST_ADDRESS = "https://example.com";
 
-const _sharedCache = (ctx, name, ttl) => ctx.useCache(`transport:${name}`, ttl, { shared: true });
+const _sharedCache = (ctx, name, ttl) =>
+  ctx.useCache(`transport:${name}`, ttl, { shared: true });
 
 const _list = (value) => (Array.isArray(value) ? value : []);
 
 const _foundNames = async (ctx) =>
-  _list(await _sharedCache(ctx, "4play:discovery", DAY_MS).get("names")).filter((name) => typeof name === "string");
+  _list(await _sharedCache(ctx, "4play:discovery", DAY_MS).get("names")).filter(
+    (name) => typeof name === "string",
+  );
 
 const _withProxy = async (session, { proxies }) => {
   if (session.route?.kind !== "core") return session;
   const { egress, ...route } = session.route;
-  const scouted = URL.canParse(session.origin) && (await proxies.scout(egress, new URL(session.origin).hostname));
+  const scouted =
+    URL.canParse(session.origin) &&
+    (await proxies.scout(egress, new URL(session.origin).hostname));
   return { ...session, route: { ...route, ...scouted } };
 };
 
-const _withProxies = (sessions, ctx) => Promise.all(_list(sessions).map((session) => _withProxy(session, ctx)));
+const _withProxies = (sessions, ctx) =>
+  Promise.all(_list(sessions).map((session) => _withProxy(session, ctx)));
 
 const _readStatus = async (name, ctx) => {
-  const status = name ? await _sharedCache(ctx, `${name}:status`, DAY_MS).get("current") : null;
+  const status = name
+    ? await _sharedCache(ctx, `${name}:status`, DAY_MS).get("current")
+    : null;
   if (!status) return null;
   return {
     ...status,
@@ -40,7 +48,8 @@ const _awaitAck = async (control, id) => {
   return null;
 };
 
-export const pickTransport = async (ctx) => ctx.settings.transportName.trim() || (await _foundNames(ctx))[0] || null;
+export const pickTransport = async (ctx) =>
+  ctx.settings.transportName.trim() || (await _foundNames(ctx))[0] || null;
 
 export const transportOptions = async (ctx) => {
   const names = await _foundNames(ctx);
@@ -61,7 +70,9 @@ export const snapshot = async (ctx) => {
     candidates: await _foundNames(ctx),
     firefoxUrl: ctx.settings.firefoxUrl.trim(),
     proxies: await ctx.proxies.lineup(),
-    hint: status ? null : ctx.t(transport ? "hints.noStatus" : "hints.noTransport"),
+    hint: status
+      ? null
+      : ctx.t(transport ? "hints.noStatus" : "hints.noTransport"),
   };
 };
 
@@ -69,10 +80,22 @@ export const testTransport = async (transport, ctx) => {
   try {
     const response = await ctx.fetch(TEST_ADDRESS, { transport });
     await response.body?.cancel();
-    return { ok: response.ok, transport, message: response.ok ? `OK (${response.status})` : `HTTP ${response.status}` };
+    return {
+      ok: response.ok,
+      transport,
+      message: response.ok
+        ? `OK (${response.status})`
+        : `HTTP ${response.status}`,
+    };
   } catch (err) {
-    console.warn(`[4play-status] the test through ${transport} failed: ${err.message}`);
-    return { ok: false, transport, message: (ctx.authenticated && err.reason) || err.message };
+    console.warn(
+      `[4play-status] the test through ${transport} failed: ${err.message}`,
+    );
+    return {
+      ok: false,
+      transport,
+      message: (ctx.authenticated && err.reason) || err.message,
+    };
   }
 };
 

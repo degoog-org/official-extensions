@@ -13,7 +13,9 @@ const _points = (width, { height, rounds, phase }) => {
 };
 
 const _shapeOf = (place, time, tallest) => ({
-  height: tallest * (0.65 + 0.35 * Math.sin(time * (1.1 + place * 0.37) + place * 2.1)),
+  height:
+    tallest *
+    (0.65 + 0.35 * Math.sin(time * (1.1 + place * 0.37) + place * 2.1)),
   rounds: 1.6 + place * 0.45,
   phase: time * (3.2 + place * 0.7) + place * 1.7,
 });
@@ -42,7 +44,8 @@ export const drawWave = (canvas, colors, loudness) => {
   const draw = (now) => {
     const width = Math.round(canvas.clientWidth * devicePixelRatio);
     const height = Math.round(canvas.clientHeight * devicePixelRatio);
-    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+    if (canvas.width !== width || canvas.height !== height)
+      Object.assign(canvas, { width, height });
     level += (Math.max(IDLE_LEVEL, loudness()) - level) * CATCH_UP;
     const middle = height / 2;
     const time = isStill ? 0 : now / 1000;
@@ -51,7 +54,11 @@ export const drawWave = (canvas, colors, loudness) => {
     pen.fillStyle = colors[0];
     pen.fillRect(0, middle - devicePixelRatio / 2, width, devicePixelRatio);
     colors.forEach((color, place) =>
-      drawLine(color, _points(width, _shapeOf(place, time, middle * 0.9 * level)), middle),
+      drawLine(
+        color,
+        _points(width, _shapeOf(place, time, middle * 0.9 * level)),
+        middle,
+      ),
     );
     frame = requestAnimationFrame(draw);
   };

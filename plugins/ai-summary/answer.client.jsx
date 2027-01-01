@@ -3,7 +3,9 @@ import { Button, Loading, Notice, raw } from "degoog";
 const Thoughts = ({ children }, { t }) => (
   <>
     <small class="ai-thinking">{t("thinking")}</small>
-    <pre class="ai-thoughts"><span>{children}</span></pre>
+    <pre class="ai-thoughts">
+      <span>{children}</span>
+    </pre>
   </>
 );
 
@@ -12,7 +14,12 @@ export const Answer = ({ answer, lines = 3, onRetry }, { t }) => {
   if (status === "failed") {
     return (
       <Notice variant="error">
-        {problem} {onRetry ? <Button class="ai-retry" onClick={onRetry}>{t("retry")}</Button> : null}
+        {problem}{" "}
+        {onRetry ? (
+          <Button class="ai-retry" onClick={onRetry}>
+            {t("retry")}
+          </Button>
+        ) : null}
       </Notice>
     );
   }

@@ -1,6 +1,7 @@
 import { extension } from "degoog";
 
-const YANDEX_SPELLER = "https://speller.yandex.net/services/spellservice.json/checkText";
+const YANDEX_SPELLER =
+  "https://speller.yandex.net/services/spellservice.json/checkText";
 const CORRECTION_TTL_MS = 15_000;
 const CACHE_TTL_MS = 120_000;
 const TRIGGER_WAIT_MS = 2_000;
@@ -41,7 +42,8 @@ const _editDistance = (a, b) => {
   return d[a.length][b.length];
 };
 
-const _changesWord = (error) => error.s[0].toLowerCase() !== error.word.toLowerCase();
+const _changesWord = (error) =>
+  error.s[0].toLowerCase() !== error.word.toLowerCase();
 
 const _isSureFix = (error) => {
   const word = error.word.toLowerCase();
@@ -73,9 +75,12 @@ const _check = async (q, ctx) => {
 
   const unchanged = { query: q, suggested: q };
   try {
-    const res = await ctx.fetch(`${YANDEX_SPELLER}?text=${encodeURIComponent(q)}&lang=${lang}`, {
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+    const res = await ctx.fetch(
+      `${YANDEX_SPELLER}?text=${encodeURIComponent(q)}&lang=${lang}`,
+      {
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      },
+    );
     if (!res.ok) return unchanged;
     const errors = await res.json();
     if (!Array.isArray(errors)) return unchanged;
@@ -86,7 +91,9 @@ const _check = async (q, ctx) => {
     await cache.set(key, result);
     return result;
   } catch (err) {
-    console.warn(`[spell-check] Yandex Speller request failed: ${err.code ?? err.name}`);
+    console.warn(
+      `[spell-check] Yandex Speller request failed: ${err.code ?? err.name}`,
+    );
     return unchanged;
   }
 };
@@ -95,7 +102,11 @@ const _remember = (q, { query, suggested }) => {
   const sure = query !== q;
   const corrected = sure ? query : suggested;
   if (corrected === q) return;
-  _corrections.set(q, { corrected, sure, expiresAt: Date.now() + CORRECTION_TTL_MS });
+  _corrections.set(q, {
+    corrected,
+    sure,
+    expiresAt: Date.now() + CORRECTION_TTL_MS,
+  });
 };
 
 const _correctionOf = (query) => {
@@ -131,7 +142,10 @@ const _intercept = async (query, ctx) => {
 
   promise.then(
     ({ suggested }) => _remember(q, { query: q, suggested }),
-    (err) => console.warn(`[spell-check] late correction failed: ${err.code ?? err.name}`),
+    (err) =>
+      console.warn(
+        `[spell-check] late correction failed: ${err.code ?? err.name}`,
+      ),
   );
   return { query };
 };
@@ -161,7 +175,8 @@ const DidYouMean = ({ corrected }, ctx) => (
 export default extension({
   id: "spell-check",
   name: "Spell Check",
-  description: "Intercepts search queries and corrects spelling using Yandex Speller.",
+  description:
+    "Intercepts search queries and corrects spelling using Yandex Speller.",
   isClientExposed: false,
   settingsSchema: [
     {
@@ -199,7 +214,11 @@ export default extension({
     supportsNojs: false,
     trigger: async (query) => {
       const pending = _pending.get(query);
-      if (pending) await _waitUpTo(pending.catch(() => {}), TRIGGER_WAIT_MS);
+      if (pending)
+        await _waitUpTo(
+          pending.catch(() => {}),
+          TRIGGER_WAIT_MS,
+        );
       return !!_correctionOf(query);
     },
     execute: (query, ctx) => {
@@ -234,7 +253,9 @@ export default extension({
             setTimeout(() => _skipOnce.delete(body.q), SKIP_MS);
           }
         } catch {
-          console.warn("[spell-check] the skip route got a body it could not read");
+          console.warn(
+            "[spell-check] the skip route got a body it could not read",
+          );
         }
         return new Response(null, { status: 204 });
       },

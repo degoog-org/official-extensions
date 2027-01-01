@@ -1,16 +1,24 @@
 import { extension, Grid, Image, Popover } from "degoog";
 import { appsIn } from "./apps.ts";
 
-const _isOpenTo = ({ settings, authenticated }) => !settings.gateBehindAuth || authenticated;
+const _isOpenTo = ({ settings, authenticated }) =>
+  !settings.gateBehindAuth || authenticated;
 
 const OTHER_SITE = /^https?:/i;
 
-const _icon = (picture, ctx) => (OTHER_SITE.test(picture) ? ctx.signProxyUrl(picture) : picture);
+const _icon = (picture, ctx) =>
+  OTHER_SITE.test(picture) ? ctx.signProxyUrl(picture) : picture;
 
 const SPOTS = [5, 12, 19];
 
 const Dots = () => (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     {SPOTS.flatMap((y) => SPOTS.map((x) => <circle cx={x} cy={y} r="2" />))}
   </svg>
 );
@@ -31,7 +39,11 @@ const App = ({ app }) => (
 const Apps = ({ apps }, { t }) => (
   <>
     <h3>{t("apps")}</h3>
-    <Grid columns={3} min="4rem" empty={t("empty")}>{apps.map((app) => <App app={app} />)}</Grid>
+    <Grid columns={3} min="4rem" empty={t("empty")}>
+      {apps.map((app) => (
+        <App app={app} />
+      ))}
+    </Grid>
   </>
 );
 
@@ -100,9 +112,19 @@ export default extension({
         },
       },
       handler: (_request, ctx) => {
-        if (!_isOpenTo(ctx)) return Response.json({ error: "You shall not pass!" }, { status: 401 });
+        if (!_isOpenTo(ctx))
+          return Response.json(
+            { error: "You shall not pass!" },
+            { status: 401 },
+          );
         const apps = appsIn(ctx.settings.appsJson);
-        return Response.json({ apps: apps.map(({ label, picture, url }) => ({ label, icon: _icon(picture, ctx), url })) });
+        return Response.json({
+          apps: apps.map(({ label, picture, url }) => ({
+            label,
+            icon: _icon(picture, ctx),
+            url,
+          })),
+        });
       },
     },
   ],
@@ -110,7 +132,10 @@ export default extension({
   command: {
     trigger: "apps",
     supportsNojs: false,
-    execute: (_, ctx) => ({ title: ctx.t("apps"), html: _isOpenTo(ctx) && <p>{ctx.t("usage")}</p> }),
+    execute: (_, ctx) => ({
+      title: ctx.t("apps"),
+      html: _isOpenTo(ctx) && <p>{ctx.t("usage")}</p>,
+    }),
   },
 
   slot: {

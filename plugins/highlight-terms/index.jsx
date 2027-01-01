@@ -2,7 +2,8 @@ import { extension } from "degoog";
 
 export default extension({
   name: "Highlight Terms",
-  description: "Wraps query-matching words in <strong> on result titles and snippets.",
+  description:
+    "Wraps query-matching words in <strong> on result titles and snippets.",
   command: {
     isClientExposed: false,
     trigger: "highlight",

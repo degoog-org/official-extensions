@@ -15,7 +15,10 @@ export const buildSources = (results, signFaviconUrl) =>
 
 export const buildUserPrompt = (query, sources) => {
   const block = sources
-    .map((s) => `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}\n${s.snippet}`)
+    .map(
+      (s) =>
+        `[${s.index}] ${s.title}${s.host ? ` (${s.host})` : ""}\n${s.snippet}`,
+    )
     .join("\n\n");
   return `Query: ${query.trim()}\n\nSearch results:\n${block}`;
 };

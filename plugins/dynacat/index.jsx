@@ -2,7 +2,13 @@ import { extension, Notice } from "degoog";
 import Board from "./board.client.jsx";
 import { Widgets } from "./widgets.client.jsx";
 import { createClient, flattenWidgets } from "./api.ts";
-import { applyLayout, readPageLayout, readSelectedPage, writePageLayout, writeSelectedPage } from "./layout.ts";
+import {
+  applyLayout,
+  readPageLayout,
+  readSelectedPage,
+  writePageLayout,
+  writeSelectedPage,
+} from "./layout.ts";
 import { cardSize } from "./facts.ts";
 import { isPickable, shape } from "./shape.ts";
 
@@ -13,15 +19,23 @@ const KNOWN_REFUSALS = { 401: "401", 403: "401", 404: "404", 429: "429" };
 
 let _cache = null;
 
-const _isOpenTo = ({ settings, authenticated }) => !settings.gateBehindAuth || authenticated === true;
-const _shallNotPass = () => Response.json({ error: "You shall not pass!" }, { status: 401 });
-const _activePage = async ({ settings }) => (await readSelectedPage()) || settings.page.trim();
+const _isOpenTo = ({ settings, authenticated }) =>
+  !settings.gateBehindAuth || authenticated === true;
+const _shallNotPass = () =>
+  Response.json({ error: "You shall not pass!" }, { status: 401 });
+const _activePage = async ({ settings }) =>
+  (await readSelectedPage()) || settings.page.trim();
 
 const _explain = (err, t) =>
-  err.status ? t(`errors.${KNOWN_REFUSALS[err.status] ?? "other"}`, { status: err.status }) : err.message;
+  err.status
+    ? t(`errors.${KNOWN_REFUSALS[err.status] ?? "other"}`, {
+        status: err.status,
+      })
+    : err.message;
 
 const _client = ({ settings, fetch }, given = {}) => {
-  const typed = (key) => (given[key] === SECRET_MASK ? "" : given[key]) || settings[key];
+  const typed = (key) =>
+    (given[key] === SECRET_MASK ? "" : given[key]) || settings[key];
   return createClient({
     baseUrl: typed("baseUrl"),
     token: typed("apiToken"),
@@ -32,8 +46,12 @@ const _client = ({ settings, fetch }, given = {}) => {
 };
 
 const _page = async (ctx, slug, isForced) => {
-  const ttl = Math.max(MIN_CACHE_MS, (ctx.settings.refreshSeconds || 60) * 1000);
-  if (!isForced && _cache?.slug === slug && Date.now() - _cache.at < ttl) return _cache.page;
+  const ttl = Math.max(
+    MIN_CACHE_MS,
+    (ctx.settings.refreshSeconds || 60) * 1000,
+  );
+  if (!isForced && _cache?.slug === slug && Date.now() - _cache.at < ttl)
+    return _cache.page;
   const page = await _client(ctx).getPage(slug);
   _cache = { slug, at: Date.now(), page };
   return page;
@@ -47,16 +65,18 @@ const _build = async (ctx, slug, isForced = false) => {
     return absolute && ctx.signProxyUrl ? ctx.signProxyUrl(absolute) : "";
   };
   const widgets = flattenWidgets(page.widgets).filter(isPickable);
-  const cards = applyLayout(widgets, await readPageLayout(page.slug)).map((widget) => ({
-    key: widget.key,
-    title: widget.title,
-    type: widget.type,
-    visible: widget.visible,
-    span: widget.span,
-    size: cardSize(widget.type),
-    error: widget.error,
-    body: shape(widget, image),
-  }));
+  const cards = applyLayout(widgets, await readPageLayout(page.slug)).map(
+    (widget) => ({
+      key: widget.key,
+      title: widget.title,
+      type: widget.type,
+      visible: widget.visible,
+      span: widget.span,
+      size: cardSize(widget.type),
+      error: widget.error,
+      body: shape(widget, image),
+    }),
+  );
   return { page: page.slug, pageName: page.name || page.slug, cards };
 };
 
@@ -70,7 +90,11 @@ const _listPages = async (ctx, signal) =>
 const _saved = async (save, t) => {
   try {
     const slug = await save();
-    if (!slug) return Response.json({ ok: false, error: t("errors.noPage") }, { status: 400 });
+    if (!slug)
+      return Response.json(
+        { ok: false, error: t("errors.noPage") },
+        { status: 400 },
+      );
     _cache = null;
     return Response.json({ ok: true, page: slug });
   } catch (err) {
@@ -84,8 +108,14 @@ const _toLayout = (cards) => {
     .filter(({ key }) => key);
   return {
     order: entries.map(({ key }) => key),
-    hidden: entries.filter(({ entry }) => entry.visible === false).map(({ key }) => key),
-    spans: Object.fromEntries(entries.filter(({ entry }) => Number(entry.span) === 2).map(({ key }) => [key, 2])),
+    hidden: entries
+      .filter(({ entry }) => entry.visible === false)
+      .map(({ key }) => key),
+    spans: Object.fromEntries(
+      entries
+        .filter(({ entry }) => Number(entry.span) === 2)
+        .map(({ key }) => [key, 2]),
+    ),
   };
 };
 
@@ -103,7 +133,9 @@ const CARDS_DOC = {
   description: "api.cards.description",
   query: {
     type: "object",
-    properties: { force: { type: "string", enum: ["1"], description: "api.cards.force" } },
+    properties: {
+      force: { type: "string", enum: ["1"], description: "api.cards.force" },
+    },
     required: [],
   },
   response: "json",
@@ -201,7 +233,8 @@ export default extension({
       type: "url",
       required: true,
       placeholder: "http://dynacat:8080",
-      description: "Base URL of your Dynacat instance. Its config needs `api.enabled: true`.",
+      description:
+        "Base URL of your Dynacat instance. Its config needs `api.enabled: true`.",
     },
     {
       key: "apiToken",
@@ -215,7 +248,8 @@ export default extension({
       key: "page",
       label: "Default page",
       type: "select",
-      description: "Dynacat page to start from. The page dropdown on the dashboard overrides this once you pick one.",
+      description:
+        "Dynacat page to start from. The page dropdown on the dashboard overrides this once you pick one.",
       optionsFrom: {
         dependsOn: ["baseUrl", "apiToken"],
         refreshLabel: "options.loadPages",
@@ -242,7 +276,8 @@ export default extension({
       type: "number",
       default: 60,
       advanced: true,
-      description: "How long degoog caches widget data before asking Dynacat again.",
+      description:
+        "How long degoog caches widget data before asking Dynacat again.",
     },
     {
       key: "gateBehindAuth",
@@ -273,14 +308,21 @@ export default extension({
   getFieldOptions: async (key, values, signal, ctx) => {
     if (key !== "page") return { options: [] };
     const { t } = ctx;
-    if (!_client(ctx, values).base) return { options: [], notice: t("notices.setUrl") };
+    if (!_client(ctx, values).base)
+      return { options: [], notice: t("notices.setUrl") };
     try {
       const pages = await _client(ctx, values).listPages(signal);
       const options = pages.map((page) => ({
         value: page.slug,
-        label: t("options.page", { name: page.name || page.slug, count: (page.widgets || []).length }),
+        label: t("options.page", {
+          name: page.name || page.slug,
+          count: (page.widgets || []).length,
+        }),
       }));
-      return { options, notice: options.length ? undefined : t("notices.noPages") };
+      return {
+        options,
+        notice: options.length ? undefined : t("notices.noPages"),
+      };
     } catch (err) {
       return { options: [], notice: _explain(err, t) };
     }
@@ -289,8 +331,13 @@ export default extension({
     position: "home",
     wide: true,
     execute: (_query, ctx) =>
-      ctx.settings.baseUrl.trim() && ctx.settings.showOnHome && _isOpenTo(ctx) ? (
-        <Board canEdit={ctx.authenticated === true} onPhone={ctx.settings.showOnMobile} />
+      ctx.settings.baseUrl.trim() &&
+      ctx.settings.showOnHome &&
+      _isOpenTo(ctx) ? (
+        <Board
+          canEdit={ctx.authenticated === true}
+          onPhone={ctx.settings.showOnMobile}
+        />
       ) : null,
   },
   command: {
@@ -302,20 +349,42 @@ export default extension({
       const { t } = ctx;
       if (!_isOpenTo(ctx)) return { title: TITLE, html: "" };
       const slug = await _activePage(ctx);
-      if (!ctx.settings.baseUrl.trim() || !slug) return { title: TITLE, html: <Notice>{t("command.notConfigured")}</Notice> };
+      if (!ctx.settings.baseUrl.trim() || !slug)
+        return {
+          title: TITLE,
+          html: <Notice>{t("command.notConfigured")}</Notice>,
+        };
       try {
         const { cards, pageName } = await _build(ctx, slug);
         const query = args.trim().toLowerCase();
         const shown = cards.filter(
           ({ visible, title, type }) =>
-            visible && (title.toLowerCase().includes(query) || type.toLowerCase().includes(query)),
+            visible &&
+            (title.toLowerCase().includes(query) ||
+              type.toLowerCase().includes(query)),
         );
         return {
           title: `${TITLE} - ${pageName}`,
-          html: <Widgets cards={shown} empty={query ? t("command.noMatchFor", { query }) : t("command.noMatch")} />,
+          html: (
+            <Widgets
+              cards={shown}
+              empty={
+                query
+                  ? t("command.noMatchFor", { query })
+                  : t("command.noMatch")
+              }
+            />
+          ),
         };
       } catch (err) {
-        return { title: TITLE, html: <Notice variant="error">{t("command.unreachable", { reason: _explain(err, t) })}</Notice> };
+        return {
+          title: TITLE,
+          html: (
+            <Notice variant="error">
+              {t("command.unreachable", { reason: _explain(err, t) })}
+            </Notice>
+          ),
+        };
       }
     },
   },
@@ -333,7 +402,8 @@ export default extension({
           configured: Boolean(settings.baseUrl.trim()),
           showOnHome: settings.showOnHome,
           showOnMobile: settings.showOnMobile,
-          refreshSeconds: settings.refreshSeconds > 0 ? settings.refreshSeconds : 60,
+          refreshSeconds:
+            settings.refreshSeconds > 0 ? settings.refreshSeconds : 60,
           page: slug,
           pageName: "",
           pages: [],
@@ -344,7 +414,10 @@ export default extension({
         try {
           base.pages = await _listPages(ctx);
           if (!slug) return Response.json(base);
-          return Response.json({ ...base, ...(await _build(ctx, slug, ctx.query.force === "1")) });
+          return Response.json({
+            ...base,
+            ...(await _build(ctx, slug, ctx.query.force === "1")),
+          });
         } catch (err) {
           return Response.json({ ...base, error: _explain(err, t) });
         }

@@ -2,7 +2,13 @@ import { resolveProviderBaseUrl } from "./base-url.ts";
 import { withExtras } from "./headers.ts";
 import { readNdjson } from "./ndjson.ts";
 import { parseToolArgs } from "./tool-args.ts";
-import { ChatRole, ChunkKind, OLLAMA_DEFAULT_BASE, ProviderId, ToolChoice } from "./types.ts";
+import {
+  ChatRole,
+  ChunkKind,
+  OLLAMA_DEFAULT_BASE,
+  ProviderId,
+  ToolChoice,
+} from "./types.ts";
 
 const LOG_NS = "ai-summary:ollama";
 

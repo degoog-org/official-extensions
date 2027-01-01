@@ -13,7 +13,9 @@ const _searchedFor = (query, t) => {
 };
 
 const _barClass = (pct) =>
-  pct === null ? "image-search-strip-bar image-search-strip-bar-busy" : "image-search-strip-bar";
+  pct === null
+    ? "image-search-strip-bar image-search-strip-bar-busy"
+    : "image-search-strip-bar";
 
 const Strip = ({ image, words, onToggle }, { state, t }) => (
   <Card class="image-search-strip">
@@ -24,14 +26,21 @@ const Strip = ({ image, words, onToggle }, { state, t }) => (
         {words ? ` · ${t("script.yourWords", { text: words })}` : ""}
       </div>
       <div class="image-search-strip-status">{state.status}</div>
-      <div class={`degoog-progress ${_barClass(state.bar)}`} hidden={state.bar === false}>
+      <div
+        class={`degoog-progress ${_barClass(state.bar)}`}
+        hidden={state.bar === false}
+      >
         <span
           class="degoog-progress-fill image-search-strip-fill"
           style={typeof state.bar === "number" ? `width: ${state.bar}%` : ""}
         />
       </div>
     </div>
-    <Button class="image-search-strip-toggle" hidden={!state.toggle} onClick={onToggle}>
+    <Button
+      class="image-search-strip-toggle"
+      hidden={!state.toggle}
+      onClick={onToggle}
+    >
       {state.toggle}
     </Button>
   </Card>
@@ -40,7 +49,10 @@ const Strip = ({ image, words, onToggle }, { state, t }) => (
 export default Strip;
 
 export const openStrip = (show, place, { image, words, query, onToggle }) => {
-  const shown = show(<Strip image={image} words={words} onToggle={onToggle} />, place);
+  const shown = show(
+    <Strip image={image} words={words} onToggle={onToggle} />,
+    place,
+  );
   const set = (name) => (value) => {
     shown.state[name] = value;
   };

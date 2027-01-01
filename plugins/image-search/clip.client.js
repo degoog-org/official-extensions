@@ -39,7 +39,8 @@ let _primed = null;
 let _device = Device.Wasm;
 let _stage = { key: Stage.Runtime, pct: null, vars: {} };
 
-export const deviceName = (device) => DEVICE_LABELS[device] ?? DEVICE_LABELS[Device.Wasm];
+export const deviceName = (device) =>
+  DEVICE_LABELS[device] ?? DEVICE_LABELS[Device.Wasm];
 
 const _mb = (bytes) => Math.max(1, Math.round((bytes ?? 0) / MB));
 
@@ -151,7 +152,12 @@ const _pickEngine = async (T, cfg) => {
     throw new Error("WebGPU is not available in this browser");
   if (gpu) {
     try {
-      return await _loadVision(T, cfg, Device.WebGpu, _gpuDtype(gpu, cfg.gpuDtype));
+      return await _loadVision(
+        T,
+        cfg,
+        Device.WebGpu,
+        _gpuDtype(gpu, cfg.gpuDtype),
+      );
     } catch (err) {
       if (cfg.device === Device.WebGpu) throw err;
       console.warn("[image-search] WebGPU unavailable, using WebAssembly", err);
@@ -228,7 +234,9 @@ const _cosTable = (() => {
   const table = new Float64Array(HASH_LOW * HASH_SIDE);
   for (let u = 0; u < HASH_LOW; u++)
     for (let x = 0; x < HASH_SIDE; x++)
-      table[u * HASH_SIDE + x] = Math.cos(((2 * x + 1) * u * Math.PI) / (2 * HASH_SIDE));
+      table[u * HASH_SIDE + x] = Math.cos(
+        ((2 * x + 1) * u * Math.PI) / (2 * HASH_SIDE),
+      );
   return table;
 })();
 

@@ -73,9 +73,12 @@ const RUNTIME = "fieldsets.runtime";
 const DESCRIBE_ON = { key: "describe", equals: "true" };
 const RANK_ON = { key: "rank", equals: "true" };
 
-const _labelled = (group: string, options: string[]) => options.map((option) => `options.${group}.${option}`);
+const _labelled = (group: string, options: string[]) =>
+  options.map((option) => `options.${group}.${option}`);
 const PROVIDER_CHOICES = PROVIDER_OPTIONS.map((id) =>
-  id === AUTO || id === ProviderId.OpenAICompat ? `options.provider.${id}` : PROVIDER_LABELS[id],
+  id === AUTO || id === ProviderId.OpenAICompat
+    ? `options.provider.${id}`
+    : PROVIDER_LABELS[id],
 );
 
 export const FIELDS = [
@@ -83,21 +86,24 @@ export const FIELDS = [
     key: "transparency",
     label: "Where the image goes",
     type: "info",
-    description: "degoog sends the image from the visitor's browser to this server. With Turn images into a search query on, the server passes it straight to the vision model below and doesn't store it. Text engines only see the query the model writes. Engines that search by image get the picture itself, and each one says so in its own settings. Ranking runs in the visitor's browser. This server downloads the ranking model and runtime once from the hosts below, and browsers load them from this instance.",
+    description:
+      "degoog sends the image from the visitor's browser to this server. With Turn images into a search query on, the server passes it straight to the vision model below and doesn't store it. Text engines only see the query the model writes. Engines that search by image get the picture itself, and each one says so in its own settings. Ranking runs in the visitor's browser. This server downloads the ranking model and runtime once from the hosts below, and browsers load them from this instance.",
   },
   {
     key: "describe",
     label: "Turn images into a search query",
     type: "toggle",
     default: "true",
-    description: "Your vision model writes a query for each image, and degoog runs it through your normal image engines next to the engines that search by image.",
+    description:
+      "Your vision model writes a query for each image, and degoog runs it through your normal image engines next to the engines that search by image.",
   },
   {
     key: "rank",
     label: "Re-rank results by how they look",
     type: "toggle",
     default: "true",
-    description: "The visitor's browser compares every result with the image and reorders them.",
+    description:
+      "The visitor's browser compares every result with the image and reorders them.",
   },
   {
     key: "baseUrl",
@@ -107,7 +113,8 @@ export const FIELDS = [
     placeholder: DEFAULTS.baseUrl,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    description: "Ollama, llama.cpp, LM Studio, vLLM or any OpenAI-compatible server.",
+    description:
+      "Ollama, llama.cpp, LM Studio, vLLM or any OpenAI-compatible server.",
   },
   {
     key: "provider",
@@ -118,7 +125,10 @@ export const FIELDS = [
     optionLabels: PROVIDER_CHOICES,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    optionsFrom: { dependsOn: ["baseUrl", "apiKey"], refreshLabel: "options.detect" },
+    optionsFrom: {
+      dependsOn: ["baseUrl", "apiKey"],
+      refreshLabel: "options.detect",
+    },
   },
   {
     key: "model",
@@ -128,7 +138,8 @@ export const FIELDS = [
     default: DEFAULTS.model,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    description: "It has to accept images, for example qwen3.5:4b or gemma4:e4b.",
+    description:
+      "It has to accept images, for example qwen3.5:4b or gemma4:e4b.",
     optionsFrom: {
       dependsOn: ["baseUrl", "provider", "apiKey"],
       refreshLabel: "options.fetchModels",
@@ -151,7 +162,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    description: "The server sends this with every image. Keep the last sentence. It makes the model answer with a query field.",
+    description:
+      "The server sends this with every image. Keep the last sentence. It makes the model answer with a query field.",
   },
   {
     key: "refinePrompt",
@@ -161,7 +173,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    description: "The server adds this when the visitor types words next to the image. {text} becomes those words.",
+    description:
+      "The server adds this when the visitor types words next to the image. {text} becomes those words.",
   },
   {
     key: "timeoutSeconds",
@@ -195,7 +208,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: VISION,
     visibleWhen: DESCRIBE_ON,
-    description: "While this many are running, new image searches skip the query and say the model is busy.",
+    description:
+      "While this many are running, new image searches skip the query and say the model is busy.",
   },
   {
     key: "rankModel",
@@ -205,8 +219,12 @@ export const FIELDS = [
     placeholder: "owner/repo",
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "A CLIP model in transformers.js ONNX format. Bigger models are more accurate, but slower to download and run. Find models lists them.",
-    optionsFrom: { dependsOn: ["modelHost"], refreshLabel: "options.findModels" },
+    description:
+      "A CLIP model in transformers.js ONNX format. Bigger models are more accurate, but slower to download and run. Find models lists them.",
+    optionsFrom: {
+      dependsOn: ["modelHost"],
+      refreshLabel: "options.findModels",
+    },
   },
   {
     key: "rankRevision",
@@ -216,7 +234,8 @@ export const FIELDS = [
     placeholder: "main",
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "Branch, tag or commit. The default is a pinned commit of the default model. Leave it blank or pick another model to use the latest commit on main.",
+    description:
+      "Branch, tag or commit. The default is a pinned commit of the default model. Leave it blank or pick another model to use the latest commit on main.",
   },
   {
     key: "weakMatches",
@@ -251,7 +270,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "How close a result's fingerprint has to be to your image to get the Same image badge. It catches resized and recompressed copies, not crops.",
+    description:
+      "How close a result's fingerprint has to be to your image to get the Same image badge. It catches resized and recompressed copies, not crops.",
   },
   {
     key: "textWeight",
@@ -264,7 +284,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "How much the words typed next to the image count when ordering results. 0 ignores them.",
+    description:
+      "How much the words typed next to the image count when ordering results. 0 ignores them.",
   },
   {
     key: "device",
@@ -287,7 +308,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "The model needs this file, for example onnx/vision_model_fp16.onnx.",
+    description:
+      "The model needs this file, for example onnx/vision_model_fp16.onnx.",
   },
   {
     key: "wasmDtype",
@@ -299,7 +321,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "The model needs this file, for example onnx/vision_model_quantized.onnx.",
+    description:
+      "The model needs this file, for example onnx/vision_model_quantized.onnx.",
   },
   {
     key: "batchSize",
@@ -331,7 +354,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RANKING,
     visibleWhen: RANK_ON,
-    description: "This server downloads the ranking model from here once. Any host with the Hugging Face layout works, a mirror too.",
+    description:
+      "This server downloads the ranking model from here once. Any host with the Hugging Face layout works, a mirror too.",
   },
   {
     key: "runtimeHost",
@@ -341,7 +365,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RUNTIME,
     visibleWhen: RANK_ON,
-    description: "An npm CDN that serves package@version/path, such as cdn.jsdelivr.net/npm or unpkg.com.",
+    description:
+      "An npm CDN that serves package@version/path, such as cdn.jsdelivr.net/npm or unpkg.com.",
   },
   {
     key: "transformersVersion",
@@ -371,7 +396,8 @@ export const FIELDS = [
     advanced: true,
     fieldset: RUNTIME,
     visibleWhen: RANK_ON,
-    description: "One file name and SHA-256 per line. The server refuses a download that doesn't match. The defaults match the default versions, so update or clear them when you change a version. The server doesn't check files missing from the list.",
+    description:
+      "One file name and SHA-256 per line. The server refuses a download that doesn't match. The defaults match the default versions, so update or clear them when you change a version. The server doesn't check files missing from the list.",
   },
 ];
 
@@ -384,12 +410,17 @@ const _num = (value: unknown, fallback: number, min: number, max: number) => {
 };
 
 const _bool = (value: unknown, fallback: boolean) =>
-  value === true || value === "true" ? true : value === false || value === "false" ? false : fallback;
+  value === true || value === "true"
+    ? true
+    : value === false || value === "false"
+      ? false
+      : fallback;
 
 const _pick = (value: unknown, allowed: string[], fallback: string) =>
   allowed.includes(value as string) ? (value as string) : fallback;
 
-export const host = (value: unknown, fallback: string) => text(value, fallback).replace(/\/+$/, "");
+export const host = (value: unknown, fallback: string) =>
+  text(value, fallback).replace(/\/+$/, "");
 
 const _matching = (value: unknown, pattern: RegExp, fallback: string) =>
   pattern.test(text(value, "")) ? text(value, "") : fallback;
@@ -397,7 +428,8 @@ const _matching = (value: unknown, pattern: RegExp, fallback: string) =>
 export const wanted = (settings: Record<string, unknown> = {}) => {
   const number = (key: keyof typeof DEFAULTS, min: number, max: number) =>
     _num(settings[key], DEFAULTS[key] as number, min, max);
-  const whole = (key: keyof typeof DEFAULTS, min: number, max: number) => Math.round(number(key, min, max));
+  const whole = (key: keyof typeof DEFAULTS, min: number, max: number) =>
+    Math.round(number(key, min, max));
   return {
     baseUrl: text(settings.baseUrl, DEFAULTS.baseUrl),
     provider: _pick(settings.provider, PROVIDER_OPTIONS, AUTO),
@@ -411,7 +443,10 @@ export const wanted = (settings: Record<string, unknown> = {}) => {
     describe: _bool(settings.describe, DEFAULTS.describe),
     rank: _bool(settings.rank, DEFAULTS.rank),
     rankModel: _matching(settings.rankModel, REPO_RE, DEFAULTS.rankModel),
-    rankRevision: typeof settings.rankRevision === "string" ? settings.rankRevision.trim() : DEFAULTS.rankRevision,
+    rankRevision:
+      typeof settings.rankRevision === "string"
+        ? settings.rankRevision.trim()
+        : DEFAULTS.rankRevision,
     device: _pick(settings.device, DEVICES, DEFAULTS.device),
     gpuDtype: _pick(settings.gpuDtype, DTYPES, DEFAULTS.gpuDtype),
     wasmDtype: _pick(settings.wasmDtype, DTYPES, DEFAULTS.wasmDtype),
@@ -423,9 +458,16 @@ export const wanted = (settings: Record<string, unknown> = {}) => {
     fetchConcurrency: whole("fetchConcurrency", 1, 64),
     modelHost: host(settings.modelHost, DEFAULTS.modelHost),
     runtimeHost: host(settings.runtimeHost, DEFAULTS.runtimeHost),
-    transformersVersion: _matching(settings.transformersVersion, VERSION_RE, DEFAULTS.transformersVersion),
+    transformersVersion: _matching(
+      settings.transformersVersion,
+      VERSION_RE,
+      DEFAULTS.transformersVersion,
+    ),
     ortVersion: _matching(settings.ortVersion, VERSION_RE, ""),
-    checksums: typeof settings.checksums === "string" ? settings.checksums : DEFAULTS.checksums,
+    checksums:
+      typeof settings.checksums === "string"
+        ? settings.checksums
+        : DEFAULTS.checksums,
   };
 };
 

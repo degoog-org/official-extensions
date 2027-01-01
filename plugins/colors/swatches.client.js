@@ -28,29 +28,45 @@ const _fromHsl = (h, s, l) => {
   const spread = (s / 100) * Math.min(lightness, 1 - lightness);
   const channel = (n) => {
     const k = (n + h / 30) % 12;
-    return Math.round((lightness - spread * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255);
+    return Math.round(
+      (lightness - spread * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255,
+    );
   };
-  return _boxOf([channel(0), channel(8), channel(4)], `hsl(${h}, ${s}%, ${l}%)`);
+  return _boxOf(
+    [channel(0), channel(8), channel(4)],
+    `hsl(${h}, ${s}%, ${l}%)`,
+  );
 };
 
 const _fromSeed = (seed) => {
-  const color = /^#?([0-9a-f]{3}){1,2}$/i.test(seed) ? `#${seed.replace("#", "")}` : seed;
+  const color = /^#?([0-9a-f]{3}){1,2}$/i.test(seed)
+    ? `#${seed.replace("#", "")}`
+    : seed;
   if (!CSS.supports("color", color)) return {};
   const probe = document.createElement("span");
   probe.style.color = color;
   document.documentElement.appendChild(probe);
-  const found = getComputedStyle(probe).color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  const found = getComputedStyle(probe).color.match(
+    /rgba?\((\d+),\s*(\d+),\s*(\d+)/,
+  );
   probe.remove();
   return found ? { ..._boxOf(found.slice(1).map(Number)), fixed: true } : {};
 };
 
-export const seededBoxes = (seeds) => Array.from({ length: BOXES }, (_, i) => (seeds[i] ? _fromSeed(seeds[i]) : {}));
+export const seededBoxes = (seeds) =>
+  Array.from({ length: BOXES }, (_, i) =>
+    seeds[i] ? _fromSeed(seeds[i]) : {},
+  );
 
 export const shuffled = (boxes, style, keepSeeds = false) => {
   const { sMin, sMax, lMin, lMax } = STYLES[style] ?? STYLES.vibrant;
   const hue = _between(0, 360);
   return boxes.map((box, i) => {
     if (box.locked || (keepSeeds && box.fixed)) return box;
-    return _fromHsl((hue + OFFSETS[i]) % 360, _between(sMin, sMax), _between(lMin, lMax));
+    return _fromHsl(
+      (hue + OFFSETS[i]) % 360,
+      _between(sMin, sMax),
+      _between(lMin, lMax),
+    );
   });
 };

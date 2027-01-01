@@ -5,10 +5,14 @@ import { DEFAULT_FEEDS, feedsOf, readAll, readFeed } from "./feeds.ts";
 const PAGE_SIZE = 20;
 const SNIPPET_LENGTH = 200;
 
-const _isOpenTo = ({ settings, authenticated }) => !settings.gateBehindAuth || authenticated;
-const _onPage = (items, page) => items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-const _wholeNumber = (text, least) => Math.max(least, Number.parseInt(text, 10) || least);
-const _shallNotPass = () => Response.json({ error: "You shall not pass!" }, { status: 401 });
+const _isOpenTo = ({ settings, authenticated }) =>
+  !settings.gateBehindAuth || authenticated;
+const _onPage = (items, page) =>
+  items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+const _wholeNumber = (text, least) =>
+  Math.max(least, Number.parseInt(text, 10) || least);
+const _shallNotPass = () =>
+  Response.json({ error: "You shall not pass!" }, { status: 401 });
 
 const Article = ({ item }, { ago }) => (
   <Result
@@ -44,28 +48,36 @@ export default extension({
       key: "urls",
       label: "Feed URLs",
       type: "urllist",
-      description: "Manage your RSS/Atom feed URLs. Remove individual feeds or add new ones below.",
+      description:
+        "Manage your RSS/Atom feed URLs. Remove individual feeds or add new ones below.",
       placeholder: "https://example.com/feed.xml",
     },
     {
       key: "showOnDesktop",
       label: "Show news on desktop",
       type: "toggle",
-      description: "Display the news feed on the home page on desktop too (horizontal scrolling).",
+      description:
+        "Display the news feed on the home page on desktop too (horizontal scrolling).",
     },
     {
       key: "gateBehindAuth",
       label: "Gate behind auth",
       type: "toggle",
       default: false,
-      description: "Only people signed in to Settings see your feeds, on the home page and through the bang.",
+      description:
+        "Only people signed in to Settings see your feeds, on the home page and through the bang.",
     },
   ],
   slot: {
     position: "home",
     wide: true,
     execute: (_query, ctx) =>
-      _isOpenTo(ctx) ? <Feed feeds={feedsOf(ctx).length} onDesktop={ctx.settings.showOnDesktop} /> : null,
+      _isOpenTo(ctx) ? (
+        <Feed
+          feeds={feedsOf(ctx).length}
+          onDesktop={ctx.settings.showOnDesktop}
+        />
+      ) : null,
   },
   command: {
     trigger: "rss",
@@ -78,12 +90,15 @@ export default extension({
       const query = args.trim();
       const words = query.toLowerCase();
       const items = (await readAll(ctx)).filter(({ title, snippet }) =>
-        `${title}\n${snippet}`.toLowerCase().includes(words));
+        `${title}\n${snippet}`.toLowerCase().includes(words),
+      );
       return {
         title: `${t("title")} - ${query ? `"${query}"` : t("latest")}`,
-        html: items.length
-          ? _onPage(items, page).map((item) => <Article item={item} />)
-          : <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>,
+        html: items.length ? (
+          _onPage(items, page).map((item) => <Article item={item} />)
+        ) : (
+          <Notice>{query ? t("noneFor", { query }) : t("none")}</Notice>
+        ),
         totalPages: Math.ceil(items.length / PAGE_SIZE) || 1,
       };
     },
@@ -99,7 +114,12 @@ export default extension({
         query: {
           type: "object",
           properties: {
-            page: { type: "integer", minimum: 1, default: 1, description: "api.feed.page" },
+            page: {
+              type: "integer",
+              minimum: 1,
+              default: 1,
+              description: "api.feed.page",
+            },
             feed: { type: "integer", minimum: 0, description: "api.feed.feed" },
           },
           required: [],
@@ -119,7 +139,10 @@ export default extension({
         const results = feed
           ? await readFeed(_wholeNumber(feed, 0), ctx)
           : _onPage(await readAll(ctx), _wholeNumber(page, 1));
-        return Response.json({ results, showOnDesktop: ctx.settings.showOnDesktop });
+        return Response.json({
+          results,
+          showOnDesktop: ctx.settings.showOnDesktop,
+        });
       },
     },
   ],

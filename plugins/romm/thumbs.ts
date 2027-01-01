@@ -18,7 +18,9 @@ export const keepCover = async (fetch, address, init) => {
   try {
     const response = await fetch(address, init);
     if (!response.ok) return "";
-    const type = response.headers.get("content-type")?.split(";")[0]?.trim() || "image/jpeg";
+    const type =
+      response.headers.get("content-type")?.split(";")[0]?.trim() ||
+      "image/jpeg";
     const body = await response.arrayBuffer();
     if (!body.byteLength || body.byteLength > MAX_BYTES) return "";
     const id = crypto.randomUUID();

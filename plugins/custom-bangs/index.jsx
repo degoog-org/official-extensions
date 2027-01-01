@@ -31,7 +31,12 @@ export default extension({
       description:
         "Snap domain, regex and the toggles are optional. When a bang has no query, Open base path or Open snap domain decides where it goes.",
       itemSchema: [
-        { key: "name", label: "Bang name", type: "text", placeholder: "GitHub" },
+        {
+          key: "name",
+          label: "Bang name",
+          type: "text",
+          placeholder: "GitHub",
+        },
         { key: "shortcut", label: "Shortcut", type: "text", placeholder: "gh" },
         {
           key: "url",
@@ -67,8 +72,16 @@ export default extension({
             "Comma-separated. A search that is one of these phrases, alone or followed by query terms, goes through this bang.",
           visibleWhen: { key: "naturalLanguage", equals: "true" },
         },
-        { key: "openSnap", label: "Open snap domain when no query", type: "toggle" },
-        { key: "openBase", label: "Open base path when no query", type: "toggle" },
+        {
+          key: "openSnap",
+          label: "Open snap domain when no query",
+          type: "toggle",
+        },
+        {
+          key: "openBase",
+          label: "Open base path when no query",
+          type: "toggle",
+        },
         {
           key: "encodeQuery",
           label: "URL-encode the query",
@@ -92,7 +105,12 @@ export default extension({
     execute: (_args, ctx) => {
       const bangs = bangsOf(ctx);
       if (bangs.length) return <Bangs bangs={bangs.map(_shown)} />;
-      return <><p>{ctx.t("empty")}</p><p>{ctx.t("placeholder")}</p></>;
+      return (
+        <>
+          <p>{ctx.t("empty")}</p>
+          <p>{ctx.t("placeholder")}</p>
+        </>
+      );
     },
   },
   routes: [
@@ -102,7 +120,8 @@ export default extension({
       rateLimit: false,
       doc: {
         summary: "List custom bangs",
-        description: "Every configured custom bang, as saved in settings after clean-up.",
+        description:
+          "Every configured custom bang, as saved in settings after clean-up.",
         response: "json",
         responseSchema: {
           type: "object",
@@ -113,12 +132,23 @@ export default extension({
                 type: "object",
                 properties: {
                   name: { type: "string" },
-                  shortcut: { type: "string", description: "Typed after ! to fire the bang." },
-                  url: { type: "string", description: "URL template, with {{{s}}} or %s where the query goes." },
+                  shortcut: {
+                    type: "string",
+                    description: "Typed after ! to fire the bang.",
+                  },
+                  url: {
+                    type: "string",
+                    description:
+                      "URL template, with {{{s}}} or %s where the query goes.",
+                  },
                   snapDomain: { type: "string" },
                   regex: { type: "string" },
                   naturalLanguage: { type: "boolean" },
-                  naturalLanguagePhrases: { type: "string", description: "Comma-separated phrases that fire the bang without !." },
+                  naturalLanguagePhrases: {
+                    type: "string",
+                    description:
+                      "Comma-separated phrases that fire the bang without !.",
+                  },
                   openSnap: { type: "boolean" },
                   openBase: { type: "boolean" },
                   encodeQuery: { type: "boolean" },

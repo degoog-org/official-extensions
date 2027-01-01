@@ -4,7 +4,8 @@ import { BOXES } from "./swatches.client.js";
 
 export default extension({
   name: "Colors",
-  description: "Generate a five-color palette. Space to shuffle, click to lock.",
+  description:
+    "Generate a five-color palette. Space to shuffle, click to lock.",
   isClientExposed: false,
   command: {
     trigger: "colors",
@@ -19,7 +20,11 @@ export default extension({
     supportsNojs: false,
     execute: (args, ctx) => ({
       title: ctx.t("colors-command.title"),
-      html: <Palette seeds={args.trim().split(/\s+/).filter(Boolean).slice(0, BOXES)} />,
+      html: (
+        <Palette
+          seeds={args.trim().split(/\s+/).filter(Boolean).slice(0, BOXES)}
+        />
+      ),
     }),
   },
 });

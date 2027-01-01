@@ -34,13 +34,18 @@ const _read = async (): Promise<HistoryEntry[] | null> => {
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
   }
-  if (!entries) console.warn("[search-history] data/history.json cannot be read, nothing is saved until it is fixed");
+  if (!entries)
+    console.warn(
+      "[search-history] data/history.json cannot be read, nothing is saved until it is fixed",
+    );
   return entries;
 };
 
 export const readHistory = (): Promise<HistoryEntry[] | null> => _inTurn(_read);
 
-export const editHistory = (edit: (entries: HistoryEntry[]) => boolean): Promise<boolean | null> =>
+export const editHistory = (
+  edit: (entries: HistoryEntry[]) => boolean,
+): Promise<boolean | null> =>
   _inTurn(async () => {
     const entries = await _read();
     if (!entries) return null;

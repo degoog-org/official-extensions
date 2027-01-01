@@ -1,5 +1,13 @@
 import { Notice, extension } from "degoog";
-import { PER_PAGE, episodeQuery, exactFirst, findEpisodes, findItems, toResult, withSeasons } from "./library.ts";
+import {
+  PER_PAGE,
+  episodeQuery,
+  exactFirst,
+  findEpisodes,
+  findItems,
+  toResult,
+  withSeasons,
+} from "./library.ts";
 
 const AUTH_METHODS = ["auto", "modern", "legacy"];
 const LEGACY_HEADER = "X-Emby-Token";
@@ -16,19 +24,29 @@ const _authHeaders = ({ apiKey, authMethod, headerName }) => {
 
 const NotConfigured = (_props, { t, apiBase }) => (
   <p>
-    {t("messages.notConfigured")} <a href={`${apiBase.split("/api/plugin/")[0]}/settings`}>{t("messages.settingsLink")}</a>.
+    {t("messages.notConfigured")}{" "}
+    <a href={`${apiBase.split("/api/plugin/")[0]}/settings`}>
+      {t("messages.settingsLink")}
+    </a>
+    .
   </p>
 );
 
 const Usage = (_props, { t }) => (
-  <p>{t("messages.usage")} <code>!jellyfin &lt;search term&gt;</code></p>
+  <p>
+    {t("messages.usage")} <code>!jellyfin &lt;search term&gt;</code>
+  </p>
 );
 
 const NoResults = ({ term }, { t }) => (
-  <Notice>{t("messages.noResults")} <strong>{term}</strong>.</Notice>
+  <Notice>
+    {t("messages.noResults")} <strong>{term}</strong>.
+  </Notice>
 );
 
-const Failed = (_props, { t }) => <Notice variant="error">{t("messages.failed")}</Notice>;
+const Failed = (_props, { t }) => (
+  <Notice variant="error">{t("messages.failed")}</Notice>
+);
 
 const _found = (items, term, count, ctx) => {
   const { url, thumbHeight = 400, previewHeight = 1600 } = ctx.settings;
@@ -61,11 +79,15 @@ const _search = async (term, ctx) => {
   const { items, total } = await findItems(ask, term, startIndex, ctx.t);
   if (!items.length) return { html: <NoResults term={term} /> };
   const ordered = await withSeasons(ask, exactFirst(items, term));
-  return { ..._found(ordered, term, total, ctx), totalPages: Math.ceil(total / PER_PAGE) };
+  return {
+    ..._found(ordered, term, total, ctx),
+    totalPages: Math.ceil(total / PER_PAGE),
+  };
 };
 
 const _answer = async (term, ctx) => {
-  if (!ctx.settings.url || !ctx.settings.apiKey) return { html: <NotConfigured /> };
+  if (!ctx.settings.url || !ctx.settings.apiKey)
+    return { html: <NotConfigured /> };
   if (!term) return { html: <Usage /> };
   try {
     return await _search(term, ctx);
@@ -102,8 +124,13 @@ export default extension({
       type: "select",
       default: "auto",
       options: AUTH_METHODS,
-      optionLabels: ["Automatic, sends both", "Modern only, Authorization header", "Legacy only, the header below"],
-      description: "Newer Jellyfin servers only accept the Authorization header. Automatic sends both, so it works with old and new servers.",
+      optionLabels: [
+        "Automatic, sends both",
+        "Modern only, Authorization header",
+        "Legacy only, the header below",
+      ],
+      description:
+        "Newer Jellyfin servers only accept the Authorization header. Automatic sends both, so it works with old and new servers.",
     },
     {
       key: "headerName",
@@ -112,7 +139,8 @@ export default extension({
       default: LEGACY_HEADER,
       placeholder: LEGACY_HEADER,
       advanced: true,
-      description: "The header the legacy method sends. Only change it if your server expects a different one.",
+      description:
+        "The header the legacy method sends. Only change it if your server expects a different one.",
       visibleWhen: { key: "authMethod", equals: ["auto", "legacy"] },
     },
     {
@@ -133,7 +161,8 @@ export default extension({
       max: "4000",
       default: "1600",
       advanced: true,
-      description: "Jellyfin resizes the image in the preview panel to this height.",
+      description:
+        "Jellyfin resizes the image in the preview panel to this height.",
     },
     {
       key: "searchType",
@@ -152,7 +181,10 @@ export default extension({
     if (key !== "searchType") return { options: [] };
     const types = (await searchTypes?.()) ?? ["web"];
     return {
-      options: types.map((type) => ({ value: type, label: type.charAt(0).toUpperCase() + type.slice(1) })),
+      options: types.map((type) => ({
+        value: type,
+        label: type.charAt(0).toUpperCase() + type.slice(1),
+      })),
       notice: t("notices.tabs", { count: types.length }),
     };
   },
@@ -163,7 +195,9 @@ export default extension({
     execute: async (args, ctx) => {
       const answer = await _answer(args.trim(), ctx);
       const { searchType } = ctx.settings;
-      return searchType && searchType !== "web" ? { ...answer, searchType } : answer;
+      return searchType && searchType !== "web"
+        ? { ...answer, searchType }
+        : answer;
     },
   },
 });

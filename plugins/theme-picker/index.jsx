@@ -10,7 +10,10 @@ export default extension({
   command: {
     trigger: "themes",
     supportsNojs: false,
-    execute: (_, { t }) => ({ title: t("command.title"), html: <Picker label={t("command.open")} /> }),
+    execute: (_, { t }) => ({
+      title: t("command.title"),
+      html: <Picker label={t("command.open")} />,
+    }),
   },
 
   slot: {

@@ -9,9 +9,22 @@ import {
   PROVIDER_ORDER,
   sniffProvider,
 } from "./providers/index.ts";
-import { DEFAULT_SYSTEM_PROMPT, SEARCH_NUDGE, withToolGuidance } from "./src/prompt.ts";
-import { parseSettings, settingsSchema, FOLLOWUP_MIN_TOKENS } from "./src/settings.ts";
-import { buildSources, buildUserPrompt, buildPanelHtml, summaryCacheKey } from "./src/panel.ts";
+import {
+  DEFAULT_SYSTEM_PROMPT,
+  SEARCH_NUDGE,
+  withToolGuidance,
+} from "./src/prompt.ts";
+import {
+  parseSettings,
+  settingsSchema,
+  FOLLOWUP_MIN_TOKENS,
+} from "./src/settings.ts";
+import {
+  buildSources,
+  buildUserPrompt,
+  buildPanelHtml,
+  summaryCacheKey,
+} from "./src/panel.ts";
 import { runStream } from "./src/pipeline.ts";
 import { cleanChatMessages } from "./src/messages.ts";
 import { asksToSearch } from "./src/intent.ts";

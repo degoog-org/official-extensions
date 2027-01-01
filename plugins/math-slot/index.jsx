@@ -28,23 +28,33 @@ const _expressionOf = (query) => {
 const _prettyNum = (text) => {
   const number = Number(text);
   if (Number.isNaN(number) || !text.trim()) return text;
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 }).format(number);
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 }).format(
+    number,
+  );
 };
 
 const _evaluate = async (expr, ctx) => {
-  const res = await ctx.fetch(`${MATHJS_API}?expr=${encodeURIComponent(_sanitize(expr))}`);
+  const res = await ctx.fetch(
+    `${MATHJS_API}?expr=${encodeURIComponent(_sanitize(expr))}`,
+  );
   if (!res.ok) return { ok: false, result: "" };
   const raw = (await res.text()).trim();
   return { ok: true, result: _prettyNum(raw), raw };
 };
 
-const _unreachable = (err) => console.warn(`[math-slot] mathjs could not be reached: ${err.code ?? err.name}`);
+const _unreachable = (err) =>
+  console.warn(
+    `[math-slot] mathjs could not be reached: ${err.code ?? err.name}`,
+  );
 
 export default extension({
   name: "Math",
-  description: "Evaluates math expressions straight in the search bar and shows an interactive calculator.",
+  description:
+    "Evaluates math expressions straight in the search bar and shows an interactive calculator.",
   isClientExposed: false,
-  settingsSchema: [{ key: "enabled", label: "Enabled", type: "toggle", default: true }],
+  settingsSchema: [
+    { key: "enabled", label: "Enabled", type: "toggle", default: true },
+  ],
   configure: (settings) => {
     _enabled = settings.enabled !== "false";
   },
@@ -57,7 +67,10 @@ export default extension({
       const expr = _sanitize(_expressionOf(q));
       if (!HAS_DIGIT.test(expr)) return false;
       const leftover = expr.replace(MATH_TOKEN, " ");
-      return NON_FUNC_LEFTOVER.test(leftover) && (leftover !== expr || OPERATOR.test(leftover));
+      return (
+        NON_FUNC_LEFTOVER.test(leftover) &&
+        (leftover !== expr || OPERATOR.test(leftover))
+      );
     },
     execute: async (query, ctx) => {
       const expr = _expressionOf(query.trim());
@@ -78,7 +91,11 @@ export default extension({
         query: {
           type: "object",
           properties: {
-            expr: { type: "string", example: "sqrt(16) + 2^3", description: "math-slot.api.eval.expr" },
+            expr: {
+              type: "string",
+              example: "sqrt(16) + 2^3",
+              description: "math-slot.api.eval.expr",
+            },
           },
           required: ["expr"],
         },
@@ -87,21 +104,35 @@ export default extension({
           type: "object",
           properties: {
             ok: { type: "boolean" },
-            result: { type: "string", description: "math-slot.api.eval.result" },
+            result: {
+              type: "string",
+              description: "math-slot.api.eval.result",
+            },
             raw: { type: "string", description: "math-slot.api.eval.raw" },
-            error: { type: "string", enum: ["empty", "too-long", "eval-failed"] },
+            error: {
+              type: "string",
+              enum: ["empty", "too-long", "eval-failed"],
+            },
           },
         },
       },
       handler: async (_request, ctx) => {
         const expr = ctx.query.expr || "";
-        if (!expr.trim()) return Response.json({ ok: false, error: "empty" }, { status: 400 });
-        if (expr.length > MAX_EXPR_LEN) return Response.json({ ok: false, error: "too-long" }, { status: 400 });
+        if (!expr.trim())
+          return Response.json({ ok: false, error: "empty" }, { status: 400 });
+        if (expr.length > MAX_EXPR_LEN)
+          return Response.json(
+            { ok: false, error: "too-long" },
+            { status: 400 },
+          );
         try {
           return Response.json(await _evaluate(expr, ctx));
         } catch (err) {
           _unreachable(err);
-          return Response.json({ ok: false, error: "eval-failed" }, { status: 502 });
+          return Response.json(
+            { ok: false, error: "eval-failed" },
+            { status: 502 },
+          );
         }
       },
     },

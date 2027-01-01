@@ -1,7 +1,9 @@
 const _tell = (reason) => console.error("[voice-search]", reason);
 
 const _merged = (chunks) => {
-  const sound = new Float32Array(chunks.reduce((total, { length }) => total + length, 0));
+  const sound = new Float32Array(
+    chunks.reduce((total, { length }) => total + length, 0),
+  );
   let at = 0;
   for (const chunk of chunks) {
     sound.set(chunk, at);
@@ -51,14 +53,21 @@ export const openRecognizer = ({ file, routeUrl }) => {
       worker = new Worker(file("worker.client.js"), { type: "module" });
       worker.onmessage = receive;
       worker.onerror = ({ message }) => fail(message);
-      worker.postMessage({ type: "load", route: new URL(routeUrl(), location.href).href, config });
+      worker.postMessage({
+        type: "load",
+        route: new URL(routeUrl(), location.href).href,
+        config,
+      });
     },
     transcribe: (chunks, { isPreview, language }) =>
       new Promise((resolve) => {
         const sound = _merged(chunks);
         const id = ++count;
         jobs.set(id, resolve);
-        worker?.postMessage({ type: "transcribe", id, sound, isPreview, language }, [sound.buffer]);
+        worker?.postMessage(
+          { type: "transcribe", id, sound, isPreview, language },
+          [sound.buffer],
+        );
       }),
   };
 };

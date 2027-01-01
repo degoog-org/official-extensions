@@ -37,11 +37,20 @@ const _stream = (props, ctx, path, body, onChange) =>
     t: ctx.t,
     onSources: (found) => {
       const known = sourcesIn(props, ctx);
-      const isNew = ({ index }) => known.every((source) => source.index !== index);
-      ctx.state.sources = [...known, ...found.map(_asSource).filter((source) => _isUsable(source) && isNew(source))];
+      const isNew = ({ index }) =>
+        known.every((source) => source.index !== index);
+      ctx.state.sources = [
+        ...known,
+        ...found
+          .map(_asSource)
+          .filter((source) => _isUsable(source) && isNew(source)),
+      ];
     },
     onChange: (answer) =>
-      onChange({ ...answer, html: richHtml(answer.text, sourcesIn(props, ctx), props.opensTabs) }),
+      onChange({
+        ...answer,
+        html: richHtml(answer.text, sourcesIn(props, ctx), props.opensTabs),
+      }),
   });
 
 export function openSummary(ctx, wantsInput = false) {
@@ -72,16 +81,24 @@ async function _settle(ctx, hadFocus) {
   const answer = el.querySelector(".ai-answer");
   if (!answer) return;
   state.isShort = answer.scrollHeight <= CLIPPED_HEIGHT;
-  if (state.isOpen || state.isShort) openSummary(ctx, state.wantsInput && hadFocus);
+  if (state.isOpen || state.isShort)
+    openSummary(ctx, state.wantsInput && hadFocus);
 }
 
 const _isIdle = ({ el }) =>
-  document.hasFocus() && (document.activeElement === document.body || el.contains(document.activeElement));
+  document.hasFocus() &&
+  (document.activeElement === document.body ||
+    el.contains(document.activeElement));
 
 export async function startSummary(props, ctx, isPressed = false) {
   const { state } = ctx;
   if (state.summary && isBusy(state.summary)) return;
-  Object.assign(state, { summary: WAITING, isOpen: false, isShort: false, wantsInput: false });
+  Object.assign(state, {
+    summary: WAITING,
+    isOpen: false,
+    isShort: false,
+    wantsInput: false,
+  });
   if (isPressed) _focus(ctx, ".ai-summary");
   _play(ctx, "hop");
   const { query, sources: results } = props;
@@ -91,25 +108,35 @@ export async function startSummary(props, ctx, isPressed = false) {
     state.summary = answer;
   });
   (await typing)?.();
-  if (state.summary.status === "failed" && props.hidesErrors) ctx.el.closest(".results-slot-panel")?.remove();
+  if (state.summary.status === "failed" && props.hidesErrors)
+    ctx.el.closest(".results-slot-panel")?.remove();
   if (state.summary.status === "done") _settle(ctx, _isIdle(ctx));
 }
 
 const _instructions = (query, sources) =>
   `You are a helpful assistant. The user searched for: ${JSON.stringify(query)}. Sources available, cite them by number like [1]:\n\n${sources
     .map(({ index, title, url }) => `[${index}] ${title}\n${url}`)
-    .join("\n\n")}\n\nYou already gave a summary. Now the user wants to dive deeper. Answer follow-ups conversationally and concisely. Cite a source by its number in brackets, like [1], when you use it.`;
+    .join(
+      "\n\n",
+    )}\n\nYou already gave a summary. Now the user wants to dive deeper. Answer follow-ups conversationally and concisely. Cite a source by its number in brackets, like [1], when you use it.`;
 
 const _history = ({ query }, sources, { summary, turns }) => [
   { role: "system", content: _instructions(query, sources) },
   { role: "assistant", content: summary.text },
   ...turns.flatMap(({ question, answer }) => [
     { role: "user", content: question },
-    ...(answer.status === "done" ? [{ role: "assistant", content: answer.text }] : []),
+    ...(answer.status === "done"
+      ? [{ role: "assistant", content: answer.text }]
+      : []),
   ]),
 ];
 
-export const ask = async (props, ctx, question, before = ctx.state.turns ?? []) => {
+export const ask = async (
+  props,
+  ctx,
+  question,
+  before = ctx.state.turns ?? [],
+) => {
   const { state } = ctx;
   state.turns = [...before, { question, answer: WAITING }];
   const sources = sourcesIn(props, ctx);

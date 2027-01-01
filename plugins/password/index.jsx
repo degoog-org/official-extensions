@@ -13,7 +13,9 @@ const _length = (args) => {
 };
 
 const _password = (length) =>
-  Array.from({ length }, () => CHARACTERS[randomInt(CHARACTERS.length)]).join("");
+  Array.from({ length }, () => CHARACTERS[randomInt(CHARACTERS.length)]).join(
+    "",
+  );
 
 export default extension({
   name: "Password",
@@ -22,12 +24,20 @@ export default extension({
   command: {
     trigger: "password",
     aliases: ["pw", "pass", "genpass"],
-    naturalLanguagePhrases: ["generate password", "random password", "new password"],
+    naturalLanguagePhrases: [
+      "generate password",
+      "random password",
+      "new password",
+    ],
     execute: (args, { t }) => {
       const length = _length(args);
       return (
         <Card title={t("label", { length })}>
-          <p><code class="secret" dir="ltr">{_password(length)}</code></p>
+          <p>
+            <code class="secret" dir="ltr">
+              {_password(length)}
+            </code>
+          </p>
           <small>{t("hint")}</small>
         </Card>
       );

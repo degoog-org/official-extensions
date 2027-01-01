@@ -4,10 +4,13 @@ const API_BASE = "https://api.dictionaryapi.dev/api/v2/entries/en";
 const MAX_MEANINGS = 5;
 const MAX_DEFINITIONS = 3;
 
-const _extractWord = (typed) => typed.replace(/\s+means?$/i, "").trim() || typed.split(/\s+/)[0];
+const _extractWord = (typed) =>
+  typed.replace(/\s+means?$/i, "").trim() || typed.split(/\s+/)[0];
 
 const NotFound = ({ word }, { t }) => (
-  <Notice>{t("notFoundBefore")} <strong>{word}</strong>.</Notice>
+  <Notice>
+    {t("notFoundBefore")} <strong>{word}</strong>.
+  </Notice>
 );
 
 const Meaning = ({ meaning }) => (
@@ -17,7 +20,12 @@ const Meaning = ({ meaning }) => (
       {(meaning.definitions || []).slice(0, MAX_DEFINITIONS).map((item) => (
         <li>
           {item.definition}
-          {item.example && <> <small class="example">“{item.example}”</small></>}
+          {item.example && (
+            <>
+              {" "}
+              <small class="example">“{item.example}”</small>
+            </>
+          )}
         </li>
       ))}
     </ol>
@@ -28,8 +36,12 @@ const Definition = ({ entry, word }) => {
   const phonetic = entry.phonetic || entry.phonetics?.[0]?.text;
   return (
     <div lang="en" dir="ltr">
-      <h3>{word} {phonetic && <small>{phonetic}</small>}</h3>
-      {(entry.meanings || []).slice(0, MAX_MEANINGS).map((meaning) => <Meaning meaning={meaning} />)}
+      <h3>
+        {word} {phonetic && <small>{phonetic}</small>}
+      </h3>
+      {(entry.meanings || []).slice(0, MAX_MEANINGS).map((meaning) => (
+        <Meaning meaning={meaning} />
+      ))}
     </div>
   );
 };
@@ -41,7 +53,12 @@ export default extension({
   command: {
     trigger: "define",
     aliases: ["def", "d", "meaning"],
-    naturalLanguagePhrases: ["define", "what does", "meaning of", "what is the meaning of"],
+    naturalLanguagePhrases: [
+      "define",
+      "what does",
+      "meaning of",
+      "what is the meaning of",
+    ],
     execute: async (args, { t, fetch }) => {
       const word = _extractWord(args.trim());
       if (!word) return <p>{raw(t("usage"))}</p>;
@@ -53,9 +70,16 @@ export default extension({
         const entry = Array.isArray(data) ? data[0] : data;
         if (!entry) return <NotFound word={word} />;
         const found = entry.word || word;
-        return { title: `${t("name")}: ${found}`, html: <Definition entry={entry} word={found} /> };
+        return {
+          title: `${t("name")}: ${found}`,
+          html: <Definition entry={entry} word={found} />,
+        };
       } catch (err) {
-        return <Notice variant="error">{t("fetchError")} {String(err.message)}</Notice>;
+        return (
+          <Notice variant="error">
+            {t("fetchError")} {String(err.message)}
+          </Notice>
+        );
       }
     },
   },

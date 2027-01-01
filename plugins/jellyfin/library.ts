@@ -1,6 +1,7 @@
 export const PER_PAGE = 25;
 
-const FIELDS = "Overview,People,SeriesName,SeasonName,IndexNumber,ParentIndexNumber,ImageTags,ProductionYear";
+const FIELDS =
+  "Overview,People,SeriesName,SeasonName,IndexNumber,ParentIndexNumber,ImageTags,ProductionYear";
 const TYPES = "Movie,Series,Episode,Audio,MusicAlbum,MusicArtist,Season";
 const OVERVIEW_LENGTH = 280;
 
@@ -11,10 +12,7 @@ const EPISODE_PATTERNS = [
   /^(.+?)\s+(\d+)x(\d+)$/i,
 ];
 
-const SEASON_PATTERNS = [
-  /^(.+?)\s+season\s+(\d+)$/i,
-  /^(.+?)\s+s(\d+)$/i,
-];
+const SEASON_PATTERNS = [/^(.+?)\s+season\s+(\d+)$/i, /^(.+?)\s+s(\d+)$/i];
 
 const _json = async (ask, path) => (await ask(path)).json();
 
@@ -50,20 +48,32 @@ export const episodeQuery = (term) => {
   return null;
 };
 
-export const findEpisodes = async (ask, { series, season, episode }, startIndex) => {
+export const findEpisodes = async (
+  ask,
+  { series, season, episode },
+  startIndex,
+) => {
   const found = await Promise.all(
     _variants(series).map((variant) =>
-      _json(ask, `/Items?SearchTerm=${encodeURIComponent(variant)}&Recursive=true&Limit=10&Fields=ImageTags&IncludeItemTypes=Series`),
+      _json(
+        ask,
+        `/Items?SearchTerm=${encodeURIComponent(variant)}&Recursive=true&Limit=10&Fields=ImageTags&IncludeItemTypes=Series`,
+      ),
     ),
   );
   const shows = _unique(found.flatMap((data) => data.Items || []));
   const listed = await Promise.all(
     shows.map((show) =>
-      _json(ask, `/Shows/${show.Id}/Episodes?Fields=${FIELDS}&Limit=${PER_PAGE}&StartIndex=${startIndex}&Season=${season}`),
+      _json(
+        ask,
+        `/Shows/${show.Id}/Episodes?Fields=${FIELDS}&Limit=${PER_PAGE}&StartIndex=${startIndex}&Season=${season}`,
+      ),
     ),
   );
   const episodes = listed.flatMap((data) => data.Items || []);
-  return episode === null ? episodes : episodes.filter((item) => item.IndexNumber === episode);
+  return episode === null
+    ? episodes
+    : episodes.filter((item) => item.IndexNumber === episode);
 };
 
 const _fromHint = (hint) => ({
@@ -78,16 +88,32 @@ const _fromHint = (hint) => ({
 
 const _matchedPeople = (item, term, t) =>
   (item.People || [])
-    .filter((person) => String(person.Name || "").toLowerCase().includes(term.toLowerCase()))
-    .map((person) => `${person.Name} (${person.Type || person.Role || t("messages.cast")})`)
+    .filter((person) =>
+      String(person.Name || "")
+        .toLowerCase()
+        .includes(term.toLowerCase()),
+    )
+    .map(
+      (person) =>
+        `${person.Name} (${person.Type || person.Role || t("messages.cast")})`,
+    )
     .slice(0, 3);
 
 const _byPeople = async (ask, term, t) => {
-  const { Items: people = [] } = await _json(ask, `/Persons?searchTerm=${encodeURIComponent(term)}&Limit=5&Fields=Overview,PrimaryImageAspectRatio`);
+  const { Items: people = [] } = await _json(
+    ask,
+    `/Persons?searchTerm=${encodeURIComponent(term)}&Limit=5&Fields=Overview,PrimaryImageAspectRatio`,
+  );
   if (!people.length) return [];
   const ids = people.map((person) => person.Id).join(",");
-  const { Items: items = [] } = await _json(ask, `/Items?PersonIds=${ids}&Recursive=true&Limit=30&Fields=${FIELDS}&IncludeItemTypes=Movie,Series`);
-  return items.map((item) => ({ ...item, MatchedPeople: _matchedPeople(item, term, t) }));
+  const { Items: items = [] } = await _json(
+    ask,
+    `/Items?PersonIds=${ids}&Recursive=true&Limit=30&Fields=${FIELDS}&IncludeItemTypes=Movie,Series`,
+  );
+  return items.map((item) => ({
+    ...item,
+    MatchedPeople: _matchedPeople(item, term, t),
+  }));
 };
 
 export const findItems = async (ask, term, startIndex, t) => {
@@ -96,11 +122,19 @@ export const findItems = async (ask, term, startIndex, t) => {
   const [searched, hinted, credited] = await Promise.all([
     Promise.all(
       variants.map((variant) =>
-        _json(ask, `/Items?SearchTerm=${variant}&Recursive=true&${paging}&Fields=${FIELDS}&IncludeItemTypes=${TYPES}`),
+        _json(
+          ask,
+          `/Items?SearchTerm=${variant}&Recursive=true&${paging}&Fields=${FIELDS}&IncludeItemTypes=${TYPES}`,
+        ),
       ),
     ),
     Promise.all(
-      variants.map((variant) => _json(ask, `/Search/Hints?searchTerm=${variant}&${paging}&IncludeItemTypes=${TYPES}`)),
+      variants.map((variant) =>
+        _json(
+          ask,
+          `/Search/Hints?searchTerm=${variant}&${paging}&IncludeItemTypes=${TYPES}`,
+        ),
+      ),
     ),
     _byPeople(ask, term, t),
   ]);
@@ -109,11 +143,18 @@ export const findItems = async (ask, term, startIndex, t) => {
     ...hinted.flatMap((data) => data.SearchHints || []).map(_fromHint),
     ...credited,
   ]);
-  const total = Math.max(0, ...searched.map((data) => data.TotalRecordCount || 0));
+  const total = Math.max(
+    0,
+    ...searched.map((data) => data.TotalRecordCount || 0),
+  );
   return { items, total: total || items.length };
 };
 
-const _normalised = (title) => String(title || "").toLowerCase().replace(/\s+/g, " ").trim();
+const _normalised = (title) =>
+  String(title || "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
 
 export const exactFirst = (items, term) => {
   const wanted = _normalised(term);
@@ -128,7 +169,11 @@ export const withSeasons = async (ask, items) => {
       item.Type === "Series" && item.Id
         ? ask(`/Shows/${encodeURIComponent(item.Id)}/Seasons?Fields=${FIELDS}`)
             .then((response) => (response.ok ? response.json() : {}))
-            .then((data) => (data.Items || []).filter((season) => season.Id && !present.has(String(season.Id))))
+            .then((data) =>
+              (data.Items || []).filter(
+                (season) => season.Id && !present.has(String(season.Id)),
+              ),
+            )
             .catch(() => [])
         : [],
     ),
@@ -136,7 +181,10 @@ export const withSeasons = async (ask, items) => {
   return items.flatMap((item, i) => [item, ...seasons[i]]);
 };
 
-const _episodeLabel = ({ SeriesName, ParentIndexNumber: season, IndexNumber: episode }, t) => {
+const _episodeLabel = (
+  { SeriesName, ParentIndexNumber: season, IndexNumber: episode },
+  t,
+) => {
   const pad = (n) => String(n).padStart(2, "0");
   const number =
     season != null && episode != null
@@ -147,8 +195,13 @@ const _episodeLabel = ({ SeriesName, ParentIndexNumber: season, IndexNumber: epi
 
 const _about = (item, t) => {
   const owner =
-    item.Type === "Episode" ? _episodeLabel(item, t) : item.Type === "Season" && item.SeriesName;
-  const overview = String(item.Overview || "").replace(/\s+/g, " ").trim().slice(0, OVERVIEW_LENGTH);
+    item.Type === "Episode"
+      ? _episodeLabel(item, t)
+      : item.Type === "Season" && item.SeriesName;
+  const overview = String(item.Overview || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, OVERVIEW_LENGTH);
   return [owner, overview].filter(Boolean).join(" · ");
 };
 
@@ -160,11 +213,18 @@ const _image = (server, item, height) => {
   return `${server}/Items/${encodeURIComponent(owner)}/Images/Primary?maxHeight=${height}&quality=90&tag=${encodeURIComponent(tag)}`;
 };
 
-export const toResult = (item, { server, favicon, thumbHeight, previewHeight, t }) => {
+export const toResult = (
+  item,
+  { server, favicon, thumbHeight, previewHeight, t },
+) => {
   const year = item.ProductionYear ? ` (${item.ProductionYear})` : "";
-  const people = item.MatchedPeople?.length && t("messages.with", { people: item.MatchedPeople.join(", ") });
+  const people =
+    item.MatchedPeople?.length &&
+    t("messages.with", { people: item.MatchedPeople.join(", ") });
   const name =
-    item.Type === "Season" && item.SeriesName ? `${item.SeriesName}: ${item.Name || ""}` : String(item.Name || "");
+    item.Type === "Season" && item.SeriesName
+      ? `${item.SeriesName}: ${item.Name || ""}`
+      : String(item.Name || "");
   return {
     title: `${name}${year}`,
     url: `${server}/web/index.html#!/details?id=${encodeURIComponent(item.Id)}`,

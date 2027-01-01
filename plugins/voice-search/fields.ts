@@ -1,6 +1,20 @@
-export const DTYPES = ["fp32", "fp16", "q8", "int8", "uint8", "q4", "q4f16", "bnb4"];
+export const DTYPES = [
+  "fp32",
+  "fp16",
+  "q8",
+  "int8",
+  "uint8",
+  "q4",
+  "q4f16",
+  "bnb4",
+];
 export const DEVICES = ["auto", "webgpu", "wasm"];
-export const BRAND_COLORS = ["var(--brand-blue)", "var(--danger)", "var(--brand-yellow)", "var(--success)"];
+export const BRAND_COLORS = [
+  "var(--brand-blue)",
+  "var(--danger)",
+  "var(--brand-yellow)",
+  "var(--success)",
+];
 export const MODEL = "onnx-community/whisper-base";
 export const REVISION = "1846881b6b3a3024392c1eea3ad983695bc23925";
 
@@ -9,8 +23,17 @@ const SPEECH_MODEL = "Speech model, runs in the browser";
 const RUNTIME = "Speech runtime";
 const LOOK = "Appearance";
 
-const DEVICE_LABELS = ["WebGPU if available, otherwise WebAssembly", "WebGPU only", "WebAssembly only"];
-const DTYPE_LABELS = ["fp32, largest and exact", "fp16, half the size", "q8, a quarter of the size", ...DTYPES.slice(3)];
+const DEVICE_LABELS = [
+  "WebGPU if available, otherwise WebAssembly",
+  "WebGPU only",
+  "WebAssembly only",
+];
+const DTYPE_LABELS = [
+  "fp32, largest and exact",
+  "fp16, half the size",
+  "q8, a quarter of the size",
+  ...DTYPES.slice(3),
+];
 const ON_GPU = { key: "device", equals: ["auto", "webgpu"] };
 const ON_WASM = { key: "device", equals: ["auto", "wasm"] };
 
@@ -31,7 +54,8 @@ export const FIELDS = [
     key: "transparency",
     label: "Where your voice goes",
     type: "info",
-    description: "The browser records the microphone and Whisper turns the audio into text on the visitor's device. This server never receives audio, only the finished search. It downloads the model and runtime once from the hosts below, and browsers load them from this instance.",
+    description:
+      "The browser records the microphone and Whisper turns the audio into text on the visitor's device. This server never receives audio, only the finished search. It downloads the model and runtime once from the hosts below, and browsers load them from this instance.",
   },
   {
     key: "triggerWord",
@@ -40,7 +64,8 @@ export const FIELDS = [
     default: "search",
     placeholder: "search",
     fieldset: LISTENING,
-    description: "Say it last to run the search, as in \"adam sandler search\". Voice search drops it from the query. It can be more than one word.",
+    description:
+      'Say it last to run the search, as in "adam sandler search". Voice search drops it from the query. It can be more than one word.',
   },
   {
     key: "language",
@@ -48,7 +73,8 @@ export const FIELDS = [
     type: "text",
     placeholder: "en",
     fieldset: LISTENING,
-    description: "Two-letter code such as en, it or de. Leave blank to use the page language. English-only models such as whisper-base.en ignore it.",
+    description:
+      "Two-letter code such as en, it or de. Leave blank to use the page language. English-only models such as whisper-base.en ignore it.",
   },
   {
     key: "silenceSeconds",
@@ -58,14 +84,16 @@ export const FIELDS = [
     min: 0,
     max: 120,
     fieldset: LISTENING,
-    description: "With 0 it keeps listening until someone presses the microphone again.",
+    description:
+      "With 0 it keeps listening until someone presses the microphone again.",
   },
   {
     key: "searchOnSilence",
     label: "Search when listening stops",
     type: "toggle",
     fieldset: LISTENING,
-    description: "When listening stops after silence, search what it heard, even without the trigger word.",
+    description:
+      "When listening stops after silence, search what it heard, even without the trigger word.",
   },
   {
     key: "livePreview",
@@ -73,7 +101,8 @@ export const FIELDS = [
     type: "toggle",
     default: true,
     fieldset: LISTENING,
-    description: "Transcribes the phrase while the visitor is still talking. Slow devices feel the extra work.",
+    description:
+      "Transcribes the phrase while the visitor is still talking. Slow devices feel the extra work.",
   },
   {
     key: "previewMs",
@@ -95,7 +124,8 @@ export const FIELDS = [
     max: 3000,
     advanced: true,
     fieldset: LISTENING,
-    description: "After this pause Whisper transcribes the phrase and voice search checks it for the trigger word.",
+    description:
+      "After this pause Whisper transcribes the phrase and voice search checks it for the trigger word.",
   },
   {
     key: "maxPhraseSeconds",
@@ -106,7 +136,8 @@ export const FIELDS = [
     max: 30,
     advanced: true,
     fieldset: LISTENING,
-    description: "Voice search cuts longer speech here. Whisper takes at most 30 seconds at a time.",
+    description:
+      "Voice search cuts longer speech here. Whisper takes at most 30 seconds at a time.",
   },
   {
     key: "vadThreshold",
@@ -118,7 +149,8 @@ export const FIELDS = [
     step: 0.1,
     advanced: true,
     fieldset: LISTENING,
-    description: "How many times louder than the background noise counts as speech. Raise it in noisy rooms.",
+    description:
+      "How many times louder than the background noise counts as speech. Raise it in noisy rooms.",
   },
   {
     key: "model",
@@ -127,7 +159,8 @@ export const FIELDS = [
     default: MODEL,
     placeholder: "owner/repo",
     fieldset: SPEECH_MODEL,
-    description: "A Whisper model in transformers.js ONNX format. whisper-tiny is the fastest, whisper-base is the default, whisper-small is the most accurate and the largest. Models ending in .en only understand English. Find models lists them.",
+    description:
+      "A Whisper model in transformers.js ONNX format. whisper-tiny is the fastest, whisper-base is the default, whisper-small is the most accurate and the largest. Models ending in .en only understand English. Find models lists them.",
     optionsFrom: { dependsOn: ["modelHost"], refreshLabel: "Find models" },
   },
   {
@@ -137,7 +170,8 @@ export const FIELDS = [
     default: REVISION,
     placeholder: "main",
     fieldset: SPEECH_MODEL,
-    description: "Branch, tag or commit. The default is a pinned commit of the default model. Leave it blank or pick another model to use the latest commit on main.",
+    description:
+      "Branch, tag or commit. The default is a pinned commit of the default model. Leave it blank or pick another model to use the latest commit on main.",
   },
   {
     key: "device",
@@ -158,7 +192,8 @@ export const FIELDS = [
     optionLabels: DTYPE_LABELS,
     advanced: true,
     fieldset: SPEECH_MODEL,
-    description: "The model needs this file, for example onnx/encoder_model.onnx for fp32. On WebGPU, Whisper's encoder loses accuracy below fp32.",
+    description:
+      "The model needs this file, for example onnx/encoder_model.onnx for fp32. On WebGPU, Whisper's encoder loses accuracy below fp32.",
     visibleWhen: ON_GPU,
   },
   {
@@ -204,7 +239,8 @@ export const FIELDS = [
     default: "https://huggingface.co",
     advanced: true,
     fieldset: SPEECH_MODEL,
-    description: "This server downloads the model from here once. Any host with the Hugging Face layout works, a mirror too.",
+    description:
+      "This server downloads the model from here once. Any host with the Hugging Face layout works, a mirror too.",
   },
   {
     key: "runtimeHost",
@@ -213,7 +249,8 @@ export const FIELDS = [
     default: "https://cdn.jsdelivr.net/npm",
     advanced: true,
     fieldset: RUNTIME,
-    description: "An npm CDN that serves package@version/path, such as cdn.jsdelivr.net/npm or unpkg.com.",
+    description:
+      "An npm CDN that serves package@version/path, such as cdn.jsdelivr.net/npm or unpkg.com.",
   },
   {
     key: "transformersVersion",
@@ -239,7 +276,8 @@ export const FIELDS = [
     default: CHECKSUMS,
     advanced: true,
     fieldset: RUNTIME,
-    description: "One file name and SHA-256 per line. The server refuses a download that doesn't match. The defaults match the default versions, so update or clear them when you change a version. The server doesn't check files missing from the list.",
+    description:
+      "One file name and SHA-256 per line. The server refuses a download that doesn't match. The defaults match the default versions, so update or clear them when you change a version. The server doesn't check files missing from the list.",
   },
   {
     key: "waveColors",
@@ -247,6 +285,7 @@ export const FIELDS = [
     type: "text",
     placeholder: BRAND_COLORS.join(", "),
     fieldset: LOOK,
-    description: "Up to 6 CSS colours or variables, separated by commas. Leave blank to use the theme's brand colours.",
+    description:
+      "Up to 6 CSS colours or variables, separated by commas. Leave blank to use the theme's brand colours.",
   },
 ];

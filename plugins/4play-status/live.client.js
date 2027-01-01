@@ -4,17 +4,25 @@ const JSON_TYPE = { "Content-Type": "application/json" };
 const LOCKS = { 401: "admin", 403: "settings" };
 
 const _ask = async (ctx, path, init = {}) => {
-  const response = await fetch(ctx.routeUrl(path), { ...init, signal: ctx.signal });
+  const response = await fetch(ctx.routeUrl(path), {
+    ...init,
+    signal: ctx.signal,
+  });
   const lock = LOCKS[response.status];
   ctx.state.lock = lock;
   if (lock) return null;
   const answer = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(answer?.error ?? `status ${response.status}`);
+  if (!response.ok)
+    throw new Error(answer?.error ?? `status ${response.status}`);
   return answer;
 };
 
 const _send = (ctx, path, body = {}) =>
-  _ask(ctx, path, { method: "POST", headers: JSON_TYPE, body: JSON.stringify(body) });
+  _ask(ctx, path, {
+    method: "POST",
+    headers: JSON_TYPE,
+    body: JSON.stringify(body),
+  });
 
 const _tell = (state, isOk, text) => {
   state.note = { text, tone: isOk ? "success" : "danger" };
@@ -25,7 +33,8 @@ export const load = async (ctx) => {
     const data = await _ask(ctx, "status");
     if (data) ctx.state.data = data;
   } catch (err) {
-    if (!ctx.signal.aborted) console.warn(`[4play-status] could not load the status: ${err.message}`);
+    if (!ctx.signal.aborted)
+      console.warn(`[4play-status] could not load the status: ${err.message}`);
   }
 };
 
@@ -45,7 +54,12 @@ const _act = async (ctx, failed, work) => {
 export const clear = (ctx, what) =>
   _act(ctx, "notes.clearFailed", async () => {
     const answer = await _send(ctx, "clear", what);
-    if (answer) _tell(ctx.state, answer.ok, answer.message || ctx.t(answer.ok ? "notes.done" : "notes.unsure"));
+    if (answer)
+      _tell(
+        ctx.state,
+        answer.ok,
+        answer.message || ctx.t(answer.ok ? "notes.done" : "notes.unsure"),
+      );
   });
 
 export const test = (ctx) =>
@@ -53,7 +67,12 @@ export const test = (ctx) =>
     const { state, t } = ctx;
     state.note = { text: t("notes.testing") };
     const answer = await _send(ctx, "ping");
-    if (answer) _tell(state, answer.ok, t(answer.ok ? "notes.reached" : "notes.notReached", answer));
+    if (answer)
+      _tell(
+        state,
+        answer.ok,
+        t(answer.ok ? "notes.reached" : "notes.notReached", answer),
+      );
   });
 
 export const follow = (ctx) => {

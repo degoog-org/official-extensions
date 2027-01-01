@@ -85,7 +85,11 @@ export default function Calculator({ expr, result }, { state, el, api }) {
             {row.map((key) => (
               <Button
                 variant={key === "=" ? "primary" : "secondary"}
-                class={FUNCTION_KEYS.includes(key) ? "math-calc-key math-calc-fn" : "math-calc-key"}
+                class={
+                  FUNCTION_KEYS.includes(key)
+                    ? "math-calc-key math-calc-fn"
+                    : "math-calc-key"
+                }
                 onClick={() => press(key)}
               >
                 {KEY_LABELS[key] ?? key}

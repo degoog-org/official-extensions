@@ -20,7 +20,8 @@ export const leadingBangs = (typed) => {
 export const withoutTrigger = (said, triggerWord) => {
   const trigger = triggerWord.split(" ");
   const words = _wordsIn(said).filter(_plain);
-  const isAtEnd = words.slice(-trigger.length).map(_plain).join(" ") === triggerWord;
+  const isAtEnd =
+    words.slice(-trigger.length).map(_plain).join(" ") === triggerWord;
   if (!isAtEnd || words.length <= trigger.length) return null;
   return words.slice(0, -trigger.length).join(" ").replace(TRAILING_MARKS, "");
 };

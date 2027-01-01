@@ -219,7 +219,9 @@ const _rankWith = (state, cfg) => {
     ui.status(parts.join(" · "));
     ui.bar(false);
     const isHiding = cfg.weakMatches === WeakMode.Hide && weak > 0;
-    const label = state.showHidden ? _t("hideWeak") : _t("showHidden", { count: weak });
+    const label = state.showHidden
+      ? _t("hideWeak")
+      : _t("showHidden", { count: weak });
     ui.toggle(isHiding ? label : "");
   };
 
@@ -229,13 +231,24 @@ const _rankWith = (state, cfg) => {
       summary();
       return;
     }
-    ui.status(_t("rankedSoFar", { done: scores.size, device: deviceName(state.device) }));
+    ui.status(
+      _t("rankedSoFar", {
+        done: scores.size,
+        device: deviceName(state.device),
+      }),
+    );
     ui.bar(null);
   };
 
   const progress = () => {
     const total = thumbs().length;
-    ui.status(_t("ranking", { device: deviceName(state.device), done: scores.size, total }));
+    ui.status(
+      _t("ranking", {
+        device: deviceName(state.device),
+        done: scores.size,
+        total,
+      }),
+    );
     ui.bar(total ? Math.round((scores.size / total) * 100) : null);
   };
 
@@ -353,7 +366,11 @@ const _startRanker = async (api, active, fresh) => {
   state.unwatch = watchStage((stage) => {
     if (state.ranking) return;
     const waiting = stage.key === Stage.Ready && api.list().length > 0;
-    state.ui.status(waiting ? _t("stages.readyResults", { count: api.list().length }) : _stageText(stage));
+    state.ui.status(
+      waiting
+        ? _t("stages.readyResults", { count: api.list().length })
+        : _stageText(stage),
+    );
     state.ui.bar(stage.key === Stage.Ready ? null : stage.pct);
   });
 

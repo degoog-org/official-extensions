@@ -19,7 +19,9 @@ const _validUrl = (url) => {
 
 const Usage = ({ spoken }, { t }) => (
   <>
-    <p>{t("usage.label")} <code>!qr &lt;url&gt;</code></p>
+    <p>
+      {t("usage.label")} <code>!qr &lt;url&gt;</code>
+    </p>
     <p>
       {t("usage.example")} <code>!qr https://example.com</code>
       {spoken && ` ${t("usage.or")} "qr code for https://example.com"`}
@@ -29,7 +31,12 @@ const Usage = ({ spoken }, { t }) => (
 
 const Code = ({ url }, { t, apiBase }) => (
   <figure>
-    <img src={`${apiBase}/qr?url=${encodeURIComponent(url)}`} alt={t("alt")} width={SIZE} height={SIZE} />
+    <img
+      src={`${apiBase}/qr?url=${encodeURIComponent(url)}`}
+      alt={t("alt")}
+      width={SIZE}
+      height={SIZE}
+    />
     <figcaption dir="ltr">{url}</figcaption>
   </figure>
 );
@@ -59,7 +66,12 @@ export default extension({
         query: {
           type: "object",
           properties: {
-            url: { type: "string", format: "uri", example: "https://example.com", description: "api.qr.url" },
+            url: {
+              type: "string",
+              format: "uri",
+              example: "https://example.com",
+              description: "api.qr.url",
+            },
           },
           required: ["url"],
         },
@@ -67,8 +79,11 @@ export default extension({
       },
       handler: async (_request, ctx) => {
         const url = ctx.query.url ?? "";
-        if (!_validUrl(url)) return new Response("Invalid URL", { status: 400 });
-        const res = await ctx.fetch(`${QR_API}?size=${SIZE}x${SIZE}&data=${encodeURIComponent(url)}`);
+        if (!_validUrl(url))
+          return new Response("Invalid URL", { status: 400 });
+        const res = await ctx.fetch(
+          `${QR_API}?size=${SIZE}x${SIZE}&data=${encodeURIComponent(url)}`,
+        );
         if (!res.ok) return new Response("QR fetch failed", { status: 502 });
         return new Response(res.body, {
           status: 200,

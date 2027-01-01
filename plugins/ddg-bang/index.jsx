@@ -7,8 +7,12 @@ const Help = (_props, { t }) => (
   <Card title={t("help.title")}>
     <List
       items={[
-        <><code>!!wiki cats</code> {t("help.anywhere")}</>,
-        <><code>!ddb wiki cats</code> {t("help.command")}</>,
+        <>
+          <code>!!wiki cats</code> {t("help.anywhere")}
+        </>,
+        <>
+          <code>!ddb wiki cats</code> {t("help.command")}
+        </>,
       ]}
     />
   </Card>
@@ -28,7 +32,9 @@ export default extension({
       return (
         <>
           <meta http-equiv="refresh" content={`0;url=${address}`} />
-          <p>{t("opening")} <a href={address}>{t("continue")}</a></p>
+          <p>
+            {t("opening")} <a href={address}>{t("continue")}</a>
+          </p>
         </>
       );
     },
@@ -40,11 +46,17 @@ export default extension({
       rateLimit: false,
       doc: {
         summary: "Redirect to a DuckDuckGo bang",
-        description: "Sends a 302 redirect to DuckDuckGo with the bang after !!. Answers 400 when q does not start with !!.",
+        description:
+          "Sends a 302 redirect to DuckDuckGo with the bang after !!. Answers 400 when q does not start with !!.",
         query: {
           type: "object",
           properties: {
-            q: { type: "string", example: "!!wiki cats", description: "The search, starting with !! followed by a DuckDuckGo bang and its terms." },
+            q: {
+              type: "string",
+              example: "!!wiki cats",
+              description:
+                "The search, starting with !! followed by a DuckDuckGo bang and its terms.",
+            },
           },
           required: ["q"],
         },

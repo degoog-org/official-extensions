@@ -19,23 +19,37 @@ const _localized = (details, field, { lang, region }) => {
   const matches = (details?.translations?.translations || []).filter(
     (each) => each.iso_639_1 === lang && each.data?.[field],
   );
-  const match = matches.find((each) => each.iso_3166_1 === region) || matches[0];
+  const match =
+    matches.find((each) => each.iso_3166_1 === region) || matches[0];
   return match?.data[field] || details?.[field] || "";
 };
 
 const _yearOf = (item, details) =>
-  (item.release_date || item.first_air_date || details?.release_date || details?.first_air_date || "").slice(0, 4);
+  (
+    item.release_date ||
+    item.first_air_date ||
+    details?.release_date ||
+    details?.first_air_date ||
+    ""
+  ).slice(0, 4);
 
-const _typeName = (mediaType, say) => say(mediaType === "tv" ? "tvSeries" : "movie");
+const _typeName = (mediaType, say) =>
+  say(mediaType === "tv" ? "tvSeries" : "movie");
 
-const _castHeading = (mediaType, say) => say(mediaType === "tv" ? "seriesCast" : "topBilledCast");
+const _castHeading = (mediaType, say) =>
+  say(mediaType === "tv" ? "seriesCast" : "topBilledCast");
 
-const _counted = (count, word, plural, say) => `${count} ${say(count !== 1 ? plural : word)}`;
+const _counted = (count, word, plural, say) =>
+  `${count} ${say(count !== 1 ? plural : word)}`;
 
 const _certification = (details, mediaType, region) => {
   const certOf = (entry) =>
-    mediaType === "tv" ? entry?.rating : entry?.release_dates?.find((date) => date.certification)?.certification;
-  const results = (mediaType === "tv" ? details?.content_ratings : details?.release_dates)?.results || [];
+    mediaType === "tv"
+      ? entry?.rating
+      : entry?.release_dates?.find((date) => date.certification)?.certification;
+  const results =
+    (mediaType === "tv" ? details?.content_ratings : details?.release_dates)
+      ?.results || [];
   return (
     certOf(results.find((entry) => entry.iso_3166_1 === region)) ||
     certOf(results.find((entry) => entry.iso_3166_1 === FALLBACK_REGION)) ||
@@ -64,12 +78,26 @@ const _length = (details, mediaType, say) => {
 
 const _crew = (details, mediaType, say) => {
   const byJob = (jobs) =>
-    [...new Set((details?.credits?.crew || []).filter((each) => jobs.includes(each.job)).map((each) => each.name))]
+    [
+      ...new Set(
+        (details?.credits?.crew || [])
+          .filter((each) => jobs.includes(each.job))
+          .map((each) => each.name),
+      ),
+    ]
       .slice(0, 3)
       .join(", ");
   const lines =
     mediaType === "tv"
-      ? [[say("createdBy"), (details?.created_by || []).map((each) => each.name).slice(0, 3).join(", ")]]
+      ? [
+          [
+            say("createdBy"),
+            (details?.created_by || [])
+              .map((each) => each.name)
+              .slice(0, 3)
+              .join(", "),
+          ],
+        ]
       : [
           [say("director"), byJob(["Director"])],
           [say("writer"), byJob(["Screenplay", "Writer"])],
@@ -85,8 +113,12 @@ const Labelled = ({ label, value }) => (
 
 const Picture = ({ src, name }) => (
   <>
-    <span class="tm-initial" aria-hidden="true">{(name || "?").trim().charAt(0).toUpperCase()}</span>
-    {src ? <img class="degoog-card-photo" src={src} alt="" loading="lazy" /> : null}
+    <span class="tm-initial" aria-hidden="true">
+      {(name || "?").trim().charAt(0).toUpperCase()}
+    </span>
+    {src ? (
+      <img class="degoog-card-photo" src={src} alt="" loading="lazy" />
+    ) : null}
   </>
 );
 
@@ -136,7 +168,9 @@ const Films = ({ films, label }) => (
           href={name ? `${SITE}/${film.media_type}/${film.id}` : undefined}
           image={<Picture src={_image(film.poster_path)} name={name} />}
         >
-          <small>{(film.release_date || film.first_air_date || "").slice(0, 4)}</small>
+          <small>
+            {(film.release_date || film.first_air_date || "").slice(0, 4)}
+          </small>
         </Card>
       );
     })}
@@ -151,12 +185,19 @@ const Counted = ({ title, count }) => (
 );
 
 const Seasons = ({ details, id, say }) => {
-  const seasons = (details?.seasons || []).filter((season) => season.season_number > 0);
+  const seasons = (details?.seasons || []).filter(
+    (season) => season.season_number > 0,
+  );
   if (!seasons.length) return null;
   return (
     <Accordion
       class="tm-seasons"
-      title={<Counted title={say("seasonsHeading")} count={_counted(seasons.length, "season", "seasons", say)} />}
+      title={
+        <Counted
+          title={say("seasonsHeading")}
+          count={_counted(seasons.length, "season", "seasons", say)}
+        />
+      }
     >
       {seasons.map((season) => {
         const episodes = season.episode_count || 0;
@@ -165,7 +206,10 @@ const Seasons = ({ details, id, say }) => {
           <Accordion
             title={
               <Counted
-                title={season.name || `${say("seasonNumber")} ${season.season_number}`}
+                title={
+                  season.name ||
+                  `${say("seasonNumber")} ${season.season_number}`
+                }
                 count={_joined([
                   (season.air_date || "").slice(0, 4),
                   _counted(episodes, "episode", "episodes", say),
@@ -174,9 +218,18 @@ const Seasons = ({ details, id, say }) => {
             }
           >
             <div class="tm-season">
-              {poster ? <img class="tm-season-poster" src={poster} alt="" loading="lazy" /> : null}
+              {poster ? (
+                <img
+                  class="tm-season-poster"
+                  src={poster}
+                  alt=""
+                  loading="lazy"
+                />
+              ) : null}
               <div class="tm-season-info">
-                {season.overview ? <p class="tm-season-overview">{season.overview}</p> : null}
+                {season.overview ? (
+                  <p class="tm-season-overview">{season.overview}</p>
+                ) : null}
                 <a
                   class="tm-season-link"
                   href={`${SITE}/tv/${id}/season/${season.season_number}`}
@@ -199,8 +252,12 @@ export const CastOnly = ({ found: { item, mediaType, cast }, say }) => (
     <div class="tm-hero tm-hero--compact">
       <Poster path={item.poster_path} />
       <div class="tm-text">
-        <div class="tm-meta">{_joined([_typeName(mediaType, say), _yearOf(item)])}</div>
-        <Title href={`${SITE}/${mediaType}/${item.id}`}>{item.title || item.name || ""}</Title>
+        <div class="tm-meta">
+          {_joined([_typeName(mediaType, say), _yearOf(item)])}
+        </div>
+        <Title href={`${SITE}/${mediaType}/${item.id}`}>
+          {item.title || item.name || ""}
+        </Title>
       </div>
     </div>
     {cast.length ? (
@@ -212,8 +269,17 @@ export const CastOnly = ({ found: { item, mediaType, cast }, say }) => (
   </>
 );
 
-export const Person = ({ found: { person, info, department, films }, term, withBio, locale, dates, say }) => {
-  const name = <Title href={`${SITE}/person/${person.id}`}>{person.name || term}</Title>;
+export const Person = ({
+  found: { person, info, department, films },
+  term,
+  withBio,
+  locale,
+  dates,
+  say,
+}) => {
+  const name = (
+    <Title href={`${SITE}/person/${person.id}`}>{person.name || term}</Title>
+  );
   const filmography = (
     <>
       <h4 class="tm-heading">{say("filmography")}</h4>
@@ -229,12 +295,23 @@ export const Person = ({ found: { person, info, department, films }, term, withB
     );
   }
 
-  const date = (iso) => new Intl.DateTimeFormat(dates, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  const date = (iso) =>
+    new Intl.DateTimeFormat(dates, {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(new Date(iso));
   const life = [
     info?.birthday && (
-      <Labelled label={say("born")} value={[date(info.birthday), info.place_of_birth].filter(Boolean).join(", ")} />
+      <Labelled
+        label={say("born")}
+        value={[date(info.birthday), info.place_of_birth]
+          .filter(Boolean)
+          .join(", ")}
+      />
     ),
-    info?.deathday && <Labelled label={say("died")} value={date(info.deathday)} />,
+    info?.deathday && (
+      <Labelled label={say("died")} value={date(info.deathday)} />
+    ),
   ].filter(Boolean);
   const bio = _localized(info, "biography", locale);
 
@@ -263,17 +340,33 @@ const Collection = ({ details, collection, itemId }) => {
   );
   const place = parts.findIndex((part) => part.id === itemId) + 1;
   return (
-    <a class="tm-collection" href={`${SITE}/collection/${ref.id}`} target="_blank" rel="noopener">
+    <a
+      class="tm-collection"
+      href={`${SITE}/collection/${ref.id}`}
+      target="_blank"
+      rel="noopener"
+    >
       {place ? `${name} (${place}/${parts.length})` : name}
     </a>
   );
 };
 
-const TitlePanel = ({ found: { item, details, cast, mediaType, collection }, shown, locale, say }) => {
-  const title = item.title || item.name || details?.title || details?.name || "";
+const TitlePanel = ({
+  found: { item, details, cast, mediaType, collection },
+  shown,
+  locale,
+  say,
+}) => {
+  const title =
+    item.title || item.name || details?.title || details?.name || "";
   const original =
-    item.original_title || item.original_name || details?.original_title || details?.original_name || "";
-  const status = details?.status && details.status !== "Released" ? details.status : "";
+    item.original_title ||
+    item.original_name ||
+    details?.original_title ||
+    details?.original_name ||
+    "";
+  const status =
+    details?.status && details.status !== "Released" ? details.status : "";
   const extra = shown.details
     ? [
         _certification(details, mediaType, locale.region),
@@ -291,14 +384,34 @@ const TitlePanel = ({ found: { item, details, cast, mediaType, collection }, sho
       <div class="tm-hero">
         <Poster path={item.poster_path || details?.poster_path} />
         <div class="tm-text">
-          <div class="tm-meta">{_joined([_typeName(mediaType, say), _yearOf(item, details), ...extra])}</div>
+          <div class="tm-meta">
+            {_joined([
+              _typeName(mediaType, say),
+              _yearOf(item, details),
+              ...extra,
+            ])}
+          </div>
           <Title href={`${SITE}/${mediaType}/${item.id}`}>{title}</Title>
-          {shown.details && original && original !== title ? <div class="tm-original">{original}</div> : null}
+          {shown.details && original && original !== title ? (
+            <div class="tm-original">{original}</div>
+          ) : null}
           {tagline ? <p class="tm-tagline">{tagline}</p> : null}
           {crew.length ? (
-            <div class="tm-crew">{_joined(crew.map(([label, names]) => <Labelled label={label} value={names} />))}</div>
+            <div class="tm-crew">
+              {_joined(
+                crew.map(([label, names]) => (
+                  <Labelled label={label} value={names} />
+                )),
+              )}
+            </div>
           ) : null}
-          {shown.collection ? <Collection details={details} collection={collection} itemId={item.id} /> : null}
+          {shown.collection ? (
+            <Collection
+              details={details}
+              collection={collection}
+              itemId={item.id}
+            />
+          ) : null}
         </div>
       </div>
       {plot ? <p class="tm-plot">{plot}</p> : null}
@@ -315,7 +428,9 @@ const TitlePanel = ({ found: { item, details, cast, mediaType, collection }, sho
           <Cast cast={cast} label={_castHeading(mediaType, say)} />
         </Accordion>
       ) : null}
-      {mediaType === "tv" ? <Seasons details={details} id={item.id} say={say} /> : null}
+      {mediaType === "tv" ? (
+        <Seasons details={details} id={item.id} say={say} />
+      ) : null}
     </>
   );
 };
@@ -328,9 +443,17 @@ const _tabLabel = ({ item, mediaType }, say) => {
 };
 
 export const Titles = ({ found, shown, locale, say }) => {
-  const panel = (each) => <TitlePanel found={each} shown={shown} locale={locale} say={say} />;
+  const panel = (each) => (
+    <TitlePanel found={each} shown={shown} locale={locale} say={say} />
+  );
   if (found.length === 1) return panel(found[0]);
   return (
-    <Tabs label={say("matches")} tabs={found.map((each) => ({ label: _tabLabel(each, say), content: panel(each) }))} />
+    <Tabs
+      label={say("matches")}
+      tabs={found.map((each) => ({
+        label: _tabLabel(each, say),
+        content: panel(each),
+      }))}
+    />
   );
 };

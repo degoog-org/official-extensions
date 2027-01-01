@@ -1,4 +1,10 @@
-import { adapterSupportsTools, ChunkKind, pickAdapter, reason, sessionTag } from "../providers/index.ts";
+import {
+  adapterSupportsTools,
+  ChunkKind,
+  pickAdapter,
+  reason,
+  sessionTag,
+} from "../providers/index.ts";
 import { listTools, mcpEnabled } from "./mcp.ts";
 import { newSourceBook, runToolLoop } from "./tools.ts";
 
@@ -55,7 +61,11 @@ const _toolsFor = async (settings, signal) => {
   try {
     return await listTools(settings.mcp, signal);
   } catch (err) {
-    console.warn(LOG_NS, "MCP tools unavailable, answering without them", reason(err));
+    console.warn(
+      LOG_NS,
+      "MCP tools unavailable, answering without them",
+      reason(err),
+    );
     return [];
   }
 };
@@ -74,7 +84,10 @@ export const runStream = ({
   const adapter = pickAdapter(settings.provider, settings.openAICompatProvider);
   const abort = new AbortController();
   const timeout = setTimeout(() => {
-    console.warn(LOG_NS, `no answer within ${settings.timeoutMs / 1000} seconds, aborting`);
+    console.warn(
+      LOG_NS,
+      `no answer within ${settings.timeoutMs / 1000} seconds, aborting`,
+    );
     abort.abort();
   }, settings.timeoutMs);
   let cancelled = false;

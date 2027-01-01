@@ -7,7 +7,12 @@ import {
   PROVIDER_LABELS,
   ProviderId,
 } from "../providers.ts";
-import { CACHE as _cacheDir, download as _download, forgetMissing, serveFile as _serveFile } from "../files.ts";
+import {
+  CACHE as _cacheDir,
+  download as _download,
+  forgetMissing,
+  serveFile as _serveFile,
+} from "../files.ts";
 
 const LOG_NS = "image-search";
 const MAX_RAW_CHARS = 2000;

@@ -4,7 +4,10 @@
 }
 
 .math-calc {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   max-width: 652px;
   color: var(--text-primary);
   display: flex;

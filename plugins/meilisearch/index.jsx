@@ -4,14 +4,26 @@ const PER_PAGE = 20;
 const CROP_LENGTH = 200;
 const SNIPPET_LENGTH = 300;
 const TEXT_FIELDS = ["description", "summary", "body", "text"];
-const LOGO = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@refs/heads/main/svg/meilisearch.svg";
+const LOGO =
+  "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@refs/heads/main/svg/meilisearch.svg";
 
 let _ready = false;
 
-const _config = ({ url, apiKey, indexes, titleField, urlField, contentField, thumbnailField }) => ({
+const _config = ({
+  url,
+  apiKey,
+  indexes,
+  titleField,
+  urlField,
+  contentField,
+  thumbnailField,
+}) => ({
   url: url || "",
   apiKey,
-  indexes: String(indexes || "").split(",").map((index) => index.trim()).filter(Boolean),
+  indexes: String(indexes || "")
+    .split(",")
+    .map((index) => index.trim())
+    .filter(Boolean),
   titleField: titleField || "title",
   urlField: urlField || "url",
   contentField: contentField || "content",
@@ -24,7 +36,10 @@ const _searchIndex = async (index, body, { url, apiKey }, fetch) => {
   const response = await fetch(`${url}/indexes/${index}/search`, {
     proxy: false,
     method: "POST",
-    headers: { "Content-Type": "application/json", ...(apiKey && { Authorization: `Bearer ${apiKey}` }) },
+    headers: {
+      "Content-Type": "application/json",
+      ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
+    },
     body,
   });
   if (!response.ok) throw new Error(`Meilisearch answered ${response.status}`);
@@ -43,23 +58,43 @@ const _snippet = (hit, fields) => {
 
 const NotConfigured = (_props, { t, apiBase }) => (
   <p>
-    {t("messages.notConfiguredBefore")} <a href={`${apiBase.split("/api/plugin/")[0]}/settings`}>{t("messages.settingsLink")}</a> {t("messages.notConfiguredAfter")}
+    {t("messages.notConfiguredBefore")}{" "}
+    <a href={`${apiBase.split("/api/plugin/")[0]}/settings`}>
+      {t("messages.settingsLink")}
+    </a>{" "}
+    {t("messages.notConfiguredAfter")}
   </p>
 );
 
 const Usage = ({ indexes }, { t }) => (
   <>
-    <p>{t("messages.usage")} <code>!meili &lt;search term&gt;</code></p>
-    <p>{t("messages.indexes")} {indexes.map((index, i) => <>{i > 0 && ", "}<code>{index}</code></>)}</p>
+    <p>
+      {t("messages.usage")} <code>!meili &lt;search term&gt;</code>
+    </p>
+    <p>
+      {t("messages.indexes")}{" "}
+      {indexes.map((index, i) => (
+        <>
+          {i > 0 && ", "}
+          <code>{index}</code>
+        </>
+      ))}
+    </p>
   </>
 );
 
-const NoResults = ({ term }, { t }) => <Notice>{t("messages.noResults", { term })}</Notice>;
+const NoResults = ({ term }, { t }) => (
+  <Notice>{t("messages.noResults", { term })}</Notice>
+);
 
-const Failed = (_props, { t }) => <Notice variant="error">{t("messages.failed")}</Notice>;
+const Failed = (_props, { t }) => (
+  <Notice variant="error">{t("messages.failed")}</Notice>
+);
 
 const Hit = ({ hit, index, config }) => {
-  const labels = [index.replace(/_content$/, ""), hit.type, hit.source].map((label) => String(label || "").trim());
+  const labels = [index.replace(/_content$/, ""), hit.type, hit.source].map(
+    (label) => String(label || "").trim(),
+  );
   return (
     <Result
       title={String(hit[config.titleField])}
@@ -68,7 +103,9 @@ const Hit = ({ hit, index, config }) => {
       image={String(hit[config.thumbnailField] || "").trim()}
       favicon={LOGO}
     >
-      {labels.filter(Boolean).map((label) => <Badge>{label}</Badge>)}
+      {labels.filter(Boolean).map((label) => (
+        <Badge>{label}</Badge>
+      ))}
     </Result>
   );
 };
@@ -81,12 +118,18 @@ const _search = async (term, config, { t, page, fetch }) => {
     attributesToCrop: [config.contentField, ...TEXT_FIELDS],
     cropLength: CROP_LENGTH,
   });
-  const settled = await Promise.allSettled(config.indexes.map((index) => _searchIndex(index, body, config, fetch)));
-  const answered = settled.filter((each) => each.status === "fulfilled").map((each) => each.value);
+  const settled = await Promise.allSettled(
+    config.indexes.map((index) => _searchIndex(index, body, config, fetch)),
+  );
+  const answered = settled
+    .filter((each) => each.status === "fulfilled")
+    .map((each) => each.value);
   if (!answered.length) return <Failed />;
 
   const found = answered.flatMap(({ index, hits }) =>
-    hits.filter((hit) => hit[config.titleField] && hit[config.urlField]).map((hit) => ({ hit, index })),
+    hits
+      .filter((hit) => hit[config.titleField] && hit[config.urlField])
+      .map((hit) => ({ hit, index })),
   );
   if (!found.length) return <NoResults term={term} />;
 

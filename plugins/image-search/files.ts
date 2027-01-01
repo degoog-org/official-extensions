@@ -7,7 +7,11 @@ const FILE_HEADERS = {
   "Accept-Ranges": "bytes",
 };
 
-export const CACHE = join(process.env.DEGOOG_DATA_DIR || join(process.cwd(), "data"), "cache", "image-search");
+export const CACHE = join(
+  process.env.DEGOOG_DATA_DIR || join(process.cwd(), "data"),
+  "cache",
+  "image-search",
+);
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -24,7 +28,12 @@ const _exists = async (path: string) => {
   }
 };
 
-const _save = async (url: string, dest: string, sha256: string | undefined, fetch: Fetch) => {
+const _save = async (
+  url: string,
+  dest: string,
+  sha256: string | undefined,
+  fetch: Fetch,
+) => {
   if (await _exists(dest)) return true;
   if (_missing.has(url)) return false;
   await mkdir(dirname(dest), { recursive: true });
@@ -33,10 +42,16 @@ const _save = async (url: string, dest: string, sha256: string | undefined, fetc
     _missing.add(url);
     return false;
   }
-  if (!res.ok) throw new Error(`download ${url} failed with HTTP ${res.status}`);
+  if (!res.ok)
+    throw new Error(`download ${url} failed with HTTP ${res.status}`);
   const buf = new Uint8Array(await res.arrayBuffer());
-  if (sha256 && new Bun.CryptoHasher("sha256").update(buf).digest("hex") !== sha256) {
-    throw new Error(`checksum mismatch for ${url}, update or remove it in Runtime checksums`);
+  if (
+    sha256 &&
+    new Bun.CryptoHasher("sha256").update(buf).digest("hex") !== sha256
+  ) {
+    throw new Error(
+      `checksum mismatch for ${url}, update or remove it in Runtime checksums`,
+    );
   }
   const tmp = `${dest}.part`;
   await writeFile(tmp, buf);
@@ -45,8 +60,15 @@ const _save = async (url: string, dest: string, sha256: string | undefined, fetc
   return true;
 };
 
-export const download = (url: string, dest: string, sha256?: string, fetch: Fetch = globalThis.fetch) => {
-  const running = _downloads.get(dest) ?? _save(url, dest, sha256, fetch).finally(() => _downloads.delete(dest));
+export const download = (
+  url: string,
+  dest: string,
+  sha256?: string,
+  fetch: Fetch = globalThis.fetch,
+) => {
+  const running =
+    _downloads.get(dest) ??
+    _save(url, dest, sha256, fetch).finally(() => _downloads.delete(dest));
   _downloads.set(dest, running);
   return running;
 };

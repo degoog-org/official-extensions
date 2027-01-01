@@ -13,10 +13,25 @@ function _search(input) {
   else document.getElementById("results-search-btn")?.click();
 }
 
-const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onStop }) => {
+const _listen = ({
+  input,
+  button,
+  config,
+  recognizer,
+  say,
+  tell,
+  openPanel,
+  onStop,
+}) => {
   const typed = input.value;
   const bangs = leadingBangs(typed);
-  const language = (config.language || document.documentElement.lang || navigator.language).split("-")[0].toLowerCase();
+  const language = (
+    config.language ||
+    document.documentElement.lang ||
+    navigator.language
+  )
+    .split("-")[0]
+    .toLowerCase();
   let said = "";
   let guess = "";
   let level = 0;
@@ -32,7 +47,9 @@ const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onSt
     if (said) return "";
     if (recognizer.model.isReady) return say("listening");
     const { percent } = recognizer.model;
-    return percent === null ? say("loading") : say("loadingPct", { pct: String(percent) });
+    return percent === null
+      ? say("loading")
+      : say("loadingPct", { pct: String(percent) });
   };
 
   const show = () => {
@@ -65,7 +82,8 @@ const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onSt
     if (!config.silenceSeconds) return;
     silence = setTimeout(() => {
       if (phrases.isSpeaking() || unanswered) waitForSilence();
-      else if (config.searchOnSilence && said) searchFor(withoutTrigger(said, config.triggerWord) ?? said);
+      else if (config.searchOnSilence && said)
+        searchFor(withoutTrigger(said, config.triggerWord) ?? said);
       else stop();
     }, config.silenceSeconds * 1000);
   };
@@ -85,16 +103,29 @@ const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onSt
     said = joined(said, text);
     show();
     waitForSilence();
-    const query = text && !unanswered && withoutTrigger(said, config.triggerWord);
+    const query =
+      text && !unanswered && withoutTrigger(said, config.triggerWord);
     if (query) searchFor(query);
   };
 
   const preview = async ({ chunks, speechMs }) => {
-    const isTooSoon = performance.now() - lastGuess < config.previewMs || speechMs < SHORTEST_PREVIEW_MS;
-    if (!config.livePreview || !recognizer.model.isReady || unanswered || isGuessing || isTooSoon) return;
+    const isTooSoon =
+      performance.now() - lastGuess < config.previewMs ||
+      speechMs < SHORTEST_PREVIEW_MS;
+    if (
+      !config.livePreview ||
+      !recognizer.model.isReady ||
+      unanswered ||
+      isGuessing ||
+      isTooSoon
+    )
+      return;
     lastGuess = performance.now();
     isGuessing = true;
-    const text = await recognizer.transcribe(chunks, { language, isPreview: true });
+    const text = await recognizer.transcribe(chunks, {
+      language,
+      isPreview: true,
+    });
     isGuessing = false;
     if (isOver || unanswered || !phrases.isSpeaking()) return;
     guess = text;
@@ -112,7 +143,11 @@ const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onSt
     }
   };
 
-  const phrases = phraseFinder(config, { onSpeech: waitForSilence, onGrowing: preview, onEnd: understand });
+  const phrases = phraseFinder(config, {
+    onSpeech: waitForSilence,
+    onGrowing: preview,
+    onEnd: understand,
+  });
   const panel = openPanel(input.closest(".degoog-search-bar"), {
     triggerWord: config.triggerWord,
     colors: config.colors,
@@ -133,11 +168,15 @@ const _listen = ({ input, button, config, recognizer, say, tell, openPanel, onSt
   return {
     stop,
     open: async (audio, captureFile) => {
-      const close = await openMicrophone(audio, captureFile, ({ samples, loudness }) => {
-        if (isOver) return;
-        level = Math.min(1, loudness * 8);
-        phrases.hear(samples, loudness);
-      });
+      const close = await openMicrophone(
+        audio,
+        captureFile,
+        ({ samples, loudness }) => {
+          if (isOver) return;
+          level = Math.min(1, loudness * 8);
+          phrases.hear(samples, loudness);
+        },
+      );
       if (isOver) close();
       else {
         closeMicrophone = close;

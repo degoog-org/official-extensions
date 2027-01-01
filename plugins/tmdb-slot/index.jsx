@@ -6,7 +6,13 @@ import { CastOnly, Person, Titles } from "./views.jsx";
 const DEFAULT_LANG = "en-US";
 const DEFAULT_MIN_VOTES = 50;
 
-const _toggle = (key, label, description) => ({ key, label, type: "toggle", default: "true", description });
+const _toggle = (key, label, description) => ({
+  key,
+  label,
+  type: "toggle",
+  default: "true",
+  description,
+});
 
 const _panel = async (query, ctx) => {
   const { settings } = ctx;
@@ -22,19 +28,43 @@ const _panel = async (query, ctx) => {
     return found && <CastOnly found={found} say={say} />;
   }
 
-  const person = await findPerson(api, results, term, translations, settings.exactTitle);
+  const person = await findPerson(
+    api,
+    results,
+    term,
+    translations,
+    settings.exactTitle,
+  );
   if (person) {
-    const dates = /^[a-z]{2}(-[a-z]{2})?$/i.test(ctx.locale) ? ctx.locale : DEFAULT_LANG;
-    return <Person found={person} term={term} withBio={settings.personBio} locale={locale} dates={dates} say={say} />;
+    const dates = /^[a-z]{2}(-[a-z]{2})?$/i.test(ctx.locale)
+      ? ctx.locale
+      : DEFAULT_LANG;
+    return (
+      <Person
+        found={person}
+        term={term}
+        withBio={settings.personBio}
+        locale={locale}
+        dates={dates}
+        say={say}
+      />
+    );
   }
 
   const titles = await findTitles(
     api,
     results,
-    { term, isAboutMedia, onlyExact: settings.exactTitle, minVotes: settings.minVotes },
+    {
+      term,
+      isAboutMedia,
+      onlyExact: settings.exactTitle,
+      minVotes: settings.minVotes,
+    },
     { translations, withCollection: settings.collection },
   );
-  return titles.length ? <Titles found={titles} shown={settings} locale={locale} say={say} /> : null;
+  return titles.length ? (
+    <Titles found={titles} shown={settings} locale={locale} say={say} />
+  ) : null;
 };
 
 export default extension({
@@ -63,7 +93,11 @@ export default extension({
       "Show extra details",
       "Age rating, runtime or season count, status, genres, tagline and original title.",
     ),
-    _toggle("crew", "Show director and writer", "Director and writer for movies, creators for TV shows."),
+    _toggle(
+      "crew",
+      "Show director and writer",
+      "Director and writer for movies, creators for TV shows.",
+    ),
     _toggle(
       "collection",
       "Show collection",
@@ -98,7 +132,9 @@ export default extension({
       if (!ctx.settings.apiKey.trim()) return null;
       try {
         const panel = await _panel(query, ctx);
-        return panel && { title: "", html: <div class="tm-result">{panel}</div> };
+        return (
+          panel && { title: "", html: <div class="tm-result">{panel}</div> }
+        );
       } catch {
         return null;
       }

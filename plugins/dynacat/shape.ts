@@ -12,7 +12,10 @@ import {
 } from "./facts.ts";
 
 export type Tone = "ok" | "warn" | "bad" | "neutral";
-export type Words = string | { key: string; count?: number; vars?: Record<string, string> } | { at: string };
+export type Words =
+  | string
+  | { key: string; count?: number; vars?: Record<string, string> }
+  | { at: string };
 
 export interface Row {
   dot?: Tone;
@@ -53,12 +56,29 @@ export type Body =
   | { kind: "empty"; note: string }
   | { kind: "error"; text: Words }
   | { kind: "servers"; servers: Server[] }
-  | { kind: "weather"; temperature: string; feels: string; code: number; place: string; columns: Column[] }
-  | { kind: "list"; summary?: { words: Words; tone: Tone }[]; isStacked?: boolean; rows: Row[] }
+  | {
+      kind: "weather";
+      temperature: string;
+      feels: string;
+      code: number;
+      place: string;
+      columns: Column[];
+    }
+  | {
+      kind: "list";
+      summary?: { words: Words; tone: Tone }[];
+      isStacked?: boolean;
+      rows: Row[];
+    }
   | {
       kind: "generic";
       tiles: { label: string; value: string }[];
-      groups: { label: string; text?: string; columns?: string[]; rows?: string[][] }[];
+      groups: {
+        label: string;
+        text?: string;
+        columns?: string[];
+        rows?: string[][];
+      }[];
     };
 
 export interface Source {
@@ -72,8 +92,11 @@ type Shaper = (data: any, image: Image) => Body;
 
 const _empty = (note: string): Body => ({ kind: "empty", note });
 
-const _list = (items: any[] | undefined, note: string, toBody: (items: any[]) => Body): Body =>
-  items?.length ? toBody(items) : _empty(note);
+const _list = (
+  items: any[] | undefined,
+  note: string,
+  toBody: (items: any[]) => Body,
+): Body => (items?.length ? toBody(items) : _empty(note));
 
 const _link = (url: unknown, title: unknown): Pick<Row, "title" | "href"> => ({
   title: String(title ?? ""),
@@ -89,13 +112,26 @@ const _server = (server: any): Server => {
   const info = server.Info || {};
   const cpu = info.CPU || {};
   const memory = info.Memory || {};
-  if (!server.IsReachable) return { down: server.StatusText || { key: "widget.unreachable" } };
+  if (!server.IsReachable)
+    return { down: server.StatusText || { key: "widget.unreachable" } };
   const meters: Meter[] = [];
   if (cpu.LoadIsAvailable) {
-    meters.push(_meter("CPU", cpu.Load1Percent, cpu.TemperatureIsAvailable ? `${num(cpu.TemperatureC)}°C` : ""));
+    meters.push(
+      _meter(
+        "CPU",
+        cpu.Load1Percent,
+        cpu.TemperatureIsAvailable ? `${num(cpu.TemperatureC)}°C` : "",
+      ),
+    );
   }
   if (memory.IsAvailable) {
-    meters.push(_meter({ key: "widget.memory" }, memory.UsedPercent, `${num(memory.UsedMB)} / ${num(memory.TotalMB)} MB`));
+    meters.push(
+      _meter(
+        { key: "widget.memory" },
+        memory.UsedPercent,
+        `${num(memory.UsedMB)} / ${num(memory.TotalMB)} MB`,
+      ),
+    );
   }
   for (const mount of (info.Mountpoints || []).slice(0, 3)) {
     meters.push(
@@ -115,7 +151,10 @@ const _server = (server: any): Server => {
 };
 
 const servers: Shaper = (data) =>
-  _list(data.Servers, "widget.noServers", (items) => ({ kind: "servers", servers: items.map(_server) }));
+  _list(data.Servers, "widget.noServers", (items) => ({
+    kind: "servers",
+    servers: items.map(_server),
+  }));
 
 const weather: Shaper = (data) => {
   const place = data.Place || {};
@@ -130,7 +169,10 @@ const weather: Shaper = (data) => {
     columns: (current.Columns || []).map((column: any, i: number) => ({
       label: String(labels[i] || ""),
       temperature: num(column.Temperature),
-      height: Math.round(WEATHER_BAR_MIN_PCT + (Number(column.Scale) || 0) * (100 - WEATHER_BAR_MIN_PCT)),
+      height: Math.round(
+        WEATHER_BAR_MIN_PCT +
+          (Number(column.Scale) || 0) * (100 - WEATHER_BAR_MIN_PCT),
+      ),
       isRain: Boolean(column.HasPrecipitation),
       isNow: i === current.CurrentColumn,
     })),
@@ -145,7 +187,9 @@ const markets: Shaper = (data) =>
       const tone: Tone = change >= 0 ? "ok" : "bad";
       return {
         title: String(market.Name ?? ""),
-        spark: market.SvgChartPoints ? { points: String(market.SvgChartPoints), tone } : undefined,
+        spark: market.SvgChartPoints
+          ? { points: String(market.SvgChartPoints), tone }
+          : undefined,
         value: `${market.Currency || ""}${num(market.Price, market.PriceHint ?? 2)}`,
         side: [{ words: `${change >= 0 ? "+" : ""}${num(change, 2)}%`, tone }],
       };
@@ -156,9 +200,16 @@ const monitor: Shaper = (data) =>
   _list(data.Sites, "widget.noSites", (sites) => {
     const failing = sites.filter((site) => site.StatusStyle !== "ok").length;
     const summary: { words: Words; tone: Tone }[] = [
-      { words: { key: "widget.up", count: sites.length - failing }, tone: "ok" },
+      {
+        words: { key: "widget.up", count: sites.length - failing },
+        tone: "ok",
+      },
     ];
-    if (failing) summary.push({ words: { key: "widget.down", count: failing }, tone: "bad" });
+    if (failing)
+      summary.push({
+        words: { key: "widget.down", count: failing },
+        tone: "bad",
+      });
     return {
       kind: "list",
       summary,
@@ -184,7 +235,10 @@ const containers: Shaper = (data) =>
       isStacked: true,
       summary: [
         { words: { key: "widget.running", count: running }, tone: "ok" },
-        { words: { key: "widget.stopped", count: items.length - running }, tone: "neutral" },
+        {
+          words: { key: "widget.stopped", count: items.length - running },
+          tone: "neutral",
+        },
       ],
       rows: items.slice(0, 24).map((item) => ({
         dot: containerTone(item.StateIcon) as Tone,
@@ -194,15 +248,21 @@ const containers: Shaper = (data) =>
     };
   });
 
-const _stories = (items: any[], limit: number, toRow: (item: any) => Row): Body => ({
+const _stories = (
+  items: any[],
+  limit: number,
+  toRow: (item: any) => Row,
+): Body => ({
   kind: "list",
   isStacked: true,
   rows: items.slice(0, limit).map(toRow),
 });
 
-const _meta = (...parts: (Words | false | undefined)[]): Words[] => parts.filter(Boolean) as Words[];
+const _meta = (...parts: (Words | false | undefined)[]): Words[] =>
+  parts.filter(Boolean) as Words[];
 
-const _at = (date: unknown): Words | false => (date ? { at: String(date) } : false);
+const _at = (date: unknown): Words | false =>
+  date ? { at: String(date) } : false;
 
 const _counted = (key: string, count: unknown): Words | false =>
   Boolean(count) && { key, vars: { count: num(count) } };
@@ -218,7 +278,8 @@ const posts: Shaper = (data, image) =>
         _counted("widget.comments", post.CommentCount),
         _at(post.TimePosted),
       ),
-    })));
+    })),
+  );
 
 const feed: Shaper = (data, image) =>
   _list(data.Items, "widget.noItems", (items) =>
@@ -226,7 +287,8 @@ const feed: Shaper = (data, image) =>
       image: image(item.ImageURL),
       ..._link(item.Link, item.Title),
       meta: _meta(item.ChannelName, _at(item.PublishedAt)),
-    })));
+    })),
+  );
 
 const videos: Shaper = (data, image) =>
   _list(data.Videos, "widget.noVideos", (items) =>
@@ -234,7 +296,8 @@ const videos: Shaper = (data, image) =>
       image: image(video.ThumbnailUrl),
       ..._link(video.Url, video.Title),
       meta: _meta(video.Author, _at(video.TimePosted)),
-    })));
+    })),
+  );
 
 const releases: Shaper = (data) =>
   _list(data.Releases, "widget.noReleases", (items) => ({
@@ -242,7 +305,10 @@ const releases: Shaper = (data) =>
     rows: items.slice(0, 12).map((release) => {
       const date = _at(release.TimeReleased || release.PublishedAt);
       return {
-        ..._link(release.NotesUrl || release.Url, release.Name || release.Repository),
+        ..._link(
+          release.NotesUrl || release.Url,
+          release.Name || release.Repository,
+        ),
         value: String(release.Version || ""),
         side: date ? [{ words: date }] : [],
       };
@@ -254,7 +320,10 @@ const watches: Shaper = (data) =>
     kind: "list",
     rows: items.slice(0, 12).map((watch) => {
       const date = _at(watch.LastChanged);
-      return { ..._link(watch.DiffURL, watch.Title), side: date ? [{ words: date }] : [] };
+      return {
+        ..._link(watch.DiffURL, watch.Title),
+        side: date ? [{ words: date }] : [],
+      };
     }),
   }));
 
@@ -265,16 +334,30 @@ const _table = (label: string, rows: any[]) => {
     .filter((key) => isScalar(rows[0][key]))
     .slice(0, 3);
   if (columns.length === 0) return null;
-  return { label, columns, rows: rows.slice(0, 8).map((row) => columns.map((column) => _cell(row[column]))) };
+  return {
+    label,
+    columns,
+    rows: rows
+      .slice(0, 8)
+      .map((row) => columns.map((column) => _cell(row[column]))),
+  };
 };
 
 const generic: Shaper = (data) => {
   const tiles: { label: string; value: string }[] = [];
-  const groups: { label: string; text?: string; columns?: string[]; rows?: string[][] }[] = [];
+  const groups: {
+    label: string;
+    text?: string;
+    columns?: string[];
+    rows?: string[][];
+  }[] = [];
   const walk = (value: unknown, path: string, depth: number): void => {
     if (depth > 2 || value == null) return;
     if (isScalar(value)) {
-      const shown = typeof value === "number" ? num(value, Number.isInteger(value) ? 0 : 2) : _cell(value);
+      const shown =
+        typeof value === "number"
+          ? num(value, Number.isInteger(value) ? 0 : 2)
+          : _cell(value);
       tiles.push({ label: path, value: shown });
       return;
     }

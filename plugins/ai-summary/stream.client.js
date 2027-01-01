@@ -1,30 +1,72 @@
-export const WAITING = { status: "waiting", text: "", html: "", thoughts: "", step: null, results: [], usesTools: false };
+export const WAITING = {
+  status: "waiting",
+  text: "",
+  html: "",
+  thoughts: "",
+  step: null,
+  results: [],
+  usesTools: false,
+};
 
-export const isBusy = ({ status }) => status === "waiting" || status === "writing";
+export const isBusy = ({ status }) =>
+  status === "waiting" || status === "writing";
 
 const STEPS = ["tool-search", "tool-read", "tool-other"];
 
-export const stepLine = (step, t) => (STEPS.includes(step?.key) ? t(step.key, { detail: step.detail ?? "" }) : "");
+export const stepLine = (step, t) =>
+  STEPS.includes(step?.key) ? t(step.key, { detail: step.detail ?? "" }) : "";
 
-const _fail = (answer, problem) => ({ ...answer, status: "failed", step: null, text: "", html: "", thoughts: "", problem });
+const _fail = (answer, problem) => ({
+  ...answer,
+  status: "failed",
+  step: null,
+  text: "",
+  html: "",
+  thoughts: "",
+  problem,
+});
 
 const _think = (answer, text) =>
-  answer.status === "waiting" ? { ...answer, thoughts: answer.thoughts + text } : answer;
+  answer.status === "waiting"
+    ? { ...answer, thoughts: answer.thoughts + text }
+    : answer;
 
 const NEXT = {
-  delta: (answer, { text = "" }) => ({ ...answer, status: "writing", thoughts: "", text: answer.text + text }),
+  delta: (answer, { text = "" }) => ({
+    ...answer,
+    status: "writing",
+    thoughts: "",
+    text: answer.text + text,
+  }),
   thinking: (answer, { text = "" }) => _think(answer, text),
   tool: (answer, step, t) => {
     const line = stepLine(step, t);
-    return { ..._think(answer, line && answer.thoughts ? `\n${line}` : line), step };
+    return {
+      ..._think(answer, line && answer.thoughts ? `\n${line}` : line),
+      step,
+    };
   },
-  tool_result: (answer, result) => ({ ...answer, step: null, results: [...answer.results, result] }),
-  discard: (answer) => (answer.status === "writing" ? { ...answer, status: "waiting", text: "", html: "", thoughts: "" } : answer),
+  tool_result: (answer, result) => ({
+    ...answer,
+    step: null,
+    results: [...answer.results, result],
+  }),
+  discard: (answer) =>
+    answer.status === "writing"
+      ? { ...answer, status: "waiting", text: "", html: "", thoughts: "" }
+      : answer,
   done: (answer, { tools }, t) =>
     answer.text.trim()
-      ? { ...answer, status: "done", step: null, thoughts: "", usesTools: Boolean(tools) }
+      ? {
+          ...answer,
+          status: "done",
+          step: null,
+          thoughts: "",
+          usesTools: Boolean(tools),
+        }
       : _fail(answer, t("no-response")),
-  error: (answer, { message }, t) => _fail(answer, message || t("request-failed")),
+  error: (answer, { message }, t) =>
+    _fail(answer, message || t("request-failed")),
 };
 
 const _parse = (data) => {
@@ -38,7 +80,10 @@ const _parse = (data) => {
 const _readEvent = (block) => {
   const lines = block.split(/\r?\n/);
   const valueOf = (name) =>
-    lines.filter((line) => line.startsWith(name)).map((line) => line.slice(name.length).replace(/^ /, "")).join("\n");
+    lines
+      .filter((line) => line.startsWith(name))
+      .map((line) => line.slice(name.length).replace(/^ /, ""))
+      .join("\n");
   return { name: valueOf("event:"), data: _parse(valueOf("data:")) };
 };
 
@@ -60,7 +105,14 @@ const _texts = async function* (body) {
   }
 };
 
-export const streamAnswer = async ({ url, body, signal, t, onChange, onSources }) => {
+export const streamAnswer = async ({
+  url,
+  body,
+  signal,
+  t,
+  onChange,
+  onSources,
+}) => {
   let answer = WAITING;
   let frame = 0;
   const paint = () => {

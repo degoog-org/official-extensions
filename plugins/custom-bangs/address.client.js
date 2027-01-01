@@ -7,7 +7,8 @@ const _encoded = (query, { encodeQuery, spaceToPlus }) => {
   return spaceToPlus ? encoded.replaceAll("%20", "+") : encoded;
 };
 
-const _filled = (bang, query) => bang.url.replace(PLACEHOLDER, () => _encoded(query, bang));
+const _filled = (bang, query) =>
+  bang.url.replace(PLACEHOLDER, () => _encoded(query, bang));
 
 const _siteOf = ({ url }) => {
   const address = url.replace(PLACEHOLDER, "");
@@ -36,6 +37,11 @@ const _pickedFrom = (query, regex) => {
 
 export const addressOf = (bang, typed) => {
   const query = typed.trim();
-  if (query) return _filled(bang, bang.regex ? _pickedFrom(query, bang.regex) : query);
-  return (bang.openBase && _baseOf(bang)) || (bang.openSnap && _snapOf(bang)) || _filled(bang, "");
+  if (query)
+    return _filled(bang, bang.regex ? _pickedFrom(query, bang.regex) : query);
+  return (
+    (bang.openBase && _baseOf(bang)) ||
+    (bang.openSnap && _snapOf(bang)) ||
+    _filled(bang, "")
+  );
 };

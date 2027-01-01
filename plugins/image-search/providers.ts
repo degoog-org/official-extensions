@@ -18,14 +18,27 @@ const PROBE_TIMEOUT_MS = 2000;
 const LIST_TIMEOUT_MS = 8000;
 
 const PROBES = [
-  { id: ProviderId.Ollama, path: "/api/version", ok: (d) => typeof d?.version === "string" },
-  { id: ProviderId.LmStudio, path: "/api/v0/models", ok: (d) => Array.isArray(d?.data) },
+  {
+    id: ProviderId.Ollama,
+    path: "/api/version",
+    ok: (d) => typeof d?.version === "string",
+  },
+  {
+    id: ProviderId.LmStudio,
+    path: "/api/v0/models",
+    ok: (d) => Array.isArray(d?.data),
+  },
   {
     id: ProviderId.LlamaCpp,
     path: "/props",
-    ok: (d) => !!d?.default_generation_settings || typeof d?.chat_template === "string",
+    ok: (d) =>
+      !!d?.default_generation_settings || typeof d?.chat_template === "string",
   },
-  { id: ProviderId.Vllm, path: "/version", ok: (d) => typeof d?.version === "string" },
+  {
+    id: ProviderId.Vllm,
+    path: "/version",
+    ok: (d) => typeof d?.version === "string",
+  },
 ];
 
 const QUERY_SCHEMA = {
@@ -43,7 +56,9 @@ export const originOf = (baseUrl) => {
 };
 
 const openAIBase = (baseUrl) => {
-  const clean = String(baseUrl ?? "").trim().replace(/\/+$/, "");
+  const clean = String(baseUrl ?? "")
+    .trim()
+    .replace(/\/+$/, "");
   try {
     const url = new URL(clean);
     return url.pathname && url.pathname !== "/" ? clean : `${url.origin}/v1`;
@@ -52,7 +67,8 @@ const openAIBase = (baseUrl) => {
   }
 };
 
-const bearer = (apiKey) => (apiKey ? { Authorization: `Bearer ${apiKey}` } : {});
+const bearer = (apiKey) =>
+  apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
 
 const getJson = async (url, apiKey, timeoutMs, send = globalThis.fetch) => {
   const res = await send(url, {
@@ -79,17 +95,42 @@ export const detectProvider = async (baseUrl, apiKey, send) => {
 export const listModels = async (provider, baseUrl, apiKey, send) => {
   try {
     if (provider === ProviderId.Ollama) {
-      const d = await getJson(`${originOf(baseUrl)}/api/tags`, apiKey, LIST_TIMEOUT_MS, send);
-      return (d?.models ?? []).map((m) => m?.name).filter((n) => typeof n === "string");
+      const d = await getJson(
+        `${originOf(baseUrl)}/api/tags`,
+        apiKey,
+        LIST_TIMEOUT_MS,
+        send,
+      );
+      return (d?.models ?? [])
+        .map((m) => m?.name)
+        .filter((n) => typeof n === "string");
     }
     if (provider === ProviderId.LmStudio) {
-      const d = await getJson(`${originOf(baseUrl)}/api/v0/models`, apiKey, LIST_TIMEOUT_MS, send);
-      return (d?.data ?? []).map((m) => m?.id).filter((n) => typeof n === "string");
+      const d = await getJson(
+        `${originOf(baseUrl)}/api/v0/models`,
+        apiKey,
+        LIST_TIMEOUT_MS,
+        send,
+      );
+      return (d?.data ?? [])
+        .map((m) => m?.id)
+        .filter((n) => typeof n === "string");
     }
-    const d = await getJson(`${openAIBase(baseUrl)}/models`, apiKey, LIST_TIMEOUT_MS, send);
-    return (d?.data ?? []).map((m) => m?.id).filter((n) => typeof n === "string");
+    const d = await getJson(
+      `${openAIBase(baseUrl)}/models`,
+      apiKey,
+      LIST_TIMEOUT_MS,
+      send,
+    );
+    return (d?.data ?? [])
+      .map((m) => m?.id)
+      .filter((n) => typeof n === "string");
   } catch (err) {
-    console.warn("image-search", `model listing failed for ${provider}`, err?.message ?? err);
+    console.warn(
+      "image-search",
+      `model listing failed for ${provider}`,
+      err?.message ?? err,
+    );
     return [];
   }
 };
@@ -99,7 +140,12 @@ const THINK_RE = /<think>[\s\S]*?<\/think>/g;
 const QUOTES_RE = /^["'`]+|["'`]+$/g;
 
 const firstLine = (text) =>
-  (text.split("\n").map((l) => l.trim()).find(Boolean) ?? "").replace(QUOTES_RE, "");
+  (
+    text
+      .split("\n")
+      .map((l) => l.trim())
+      .find(Boolean) ?? ""
+  ).replace(QUOTES_RE, "");
 
 const jsonQuery = (text) => {
   try {
@@ -113,7 +159,9 @@ const jsonQuery = (text) => {
 const readQuery = (text) => jsonQuery(text) || firstLine(text);
 
 const parseQuery = (raw, details = {}) => {
-  const text = String(raw ?? "").replace(THINK_RE, "").trim();
+  const text = String(raw ?? "")
+    .replace(THINK_RE, "")
+    .trim();
   const query = readQuery(text);
   return { query, raw: text, details, suspect: !query || !WORD_RE.test(query) };
 };
@@ -142,35 +190,50 @@ const askOllama = async (cfg, prompt, image) => {
 };
 
 const askOpenAI = async (cfg, prompt, image) => {
-  const res = await (cfg.send ?? fetch)(`${openAIBase(cfg.baseUrl)}/chat/completions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...bearer(cfg.apiKey) },
-    signal: cfg.signal ?? AbortSignal.timeout(cfg.timeoutMs),
-    body: JSON.stringify({
-      model: cfg.model,
-      stream: false,
-      temperature: 0,
-      max_tokens: 64,
-      response_format: { type: "json_schema", json_schema: { name: "image_query", schema: QUERY_SCHEMA } },
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "text", text: prompt },
-            { type: "image_url", image_url: { url: `data:${cfg.mime ?? "image/jpeg"};base64,${image}` } },
-          ],
+  const res = await (cfg.send ?? fetch)(
+    `${openAIBase(cfg.baseUrl)}/chat/completions`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...bearer(cfg.apiKey) },
+      signal: cfg.signal ?? AbortSignal.timeout(cfg.timeoutMs),
+      body: JSON.stringify({
+        model: cfg.model,
+        stream: false,
+        temperature: 0,
+        max_tokens: 64,
+        response_format: {
+          type: "json_schema",
+          json_schema: { name: "image_query", schema: QUERY_SCHEMA },
         },
-      ],
-    }),
-  });
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: prompt },
+              {
+                type: "image_url",
+                image_url: {
+                  url: `data:${cfg.mime ?? "image/jpeg"};base64,${image}`,
+                },
+              },
+            ],
+          },
+        ],
+      }),
+    },
+  );
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const choice = (await res.json())?.choices?.[0];
   return parseQuery(choice?.message?.content, {
     provider: cfg.provider,
     finish: choice?.finish_reason,
-    thinking: !!(choice?.message?.reasoning_content || choice?.message?.reasoning),
+    thinking: !!(
+      choice?.message?.reasoning_content || choice?.message?.reasoning
+    ),
   });
 };
 
 export const describeImage = (cfg, prompt, image) =>
-  cfg.provider === ProviderId.Ollama ? askOllama(cfg, prompt, image) : askOpenAI(cfg, prompt, image);
+  cfg.provider === ProviderId.Ollama
+    ? askOllama(cfg, prompt, image)
+    : askOpenAI(cfg, prompt, image);

@@ -9,7 +9,9 @@ export const duration = (ms) => {
   const minutes = Math.floor(seconds / 60);
   if (minutes < 60) return `${minutes}m ${seconds % 60}s`;
   const hours = Math.floor(minutes / 60);
-  return hours < 24 ? `${hours}h ${minutes % 60}m` : `${Math.floor(hours / 24)}d ${hours % 24}h`;
+  return hours < 24
+    ? `${hours}h ${minutes % 60}m`
+    : `${Math.floor(hours / 24)}d ${hours % 24}h`;
 };
 
 export const Left = ({ until }, { t }) => {
@@ -26,7 +28,9 @@ export const Empty = ({ icon, children }) => (
 
 export const Header = ({ about, children }, { t }) => (
   <header class="line wrap">
-    <span class="mark"><Icon name="tower-broadcast" /></span>
+    <span class="mark">
+      <Icon name="tower-broadcast" />
+    </span>
     <div class="facts">
       <h2>{t("heading")}</h2>
       <small>{about}</small>

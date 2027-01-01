@@ -3,7 +3,14 @@ import { reasoningEffortField } from "./fields.ts";
 import { withExtras } from "./headers.ts";
 import { readSse } from "./sse.ts";
 import { parseToolArgs } from "./tool-args.ts";
-import { ChatRole, ChunkKind, GEMINI_DEFAULT_BASE, ProviderId, ReasoningEffort, ToolChoice } from "./types.ts";
+import {
+  ChatRole,
+  ChunkKind,
+  GEMINI_DEFAULT_BASE,
+  ProviderId,
+  ReasoningEffort,
+  ToolChoice,
+} from "./types.ts";
 
 const LOG_NS = "ai-summary:gemini";
 const LEGACY_MODEL = /^(models\/)?gemini-(1|2)(\.|-)/;

@@ -11,7 +11,8 @@ const SNIPPET_LENGTH = 500;
 const TITLE_LENGTH = 200;
 const PICTURE_FILE = /\.(jpe?g|png|webp|gif)/i;
 const HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; degoog/1.0; +https://github.com/degoog)",
+  "User-Agent":
+    "Mozilla/5.0 (compatible; degoog/1.0; +https://github.com/degoog)",
   Accept: "application/rss+xml, application/xml, text/xml",
 };
 
@@ -42,7 +43,8 @@ const _asList = (text) => {
   }
 };
 
-const _isWeb = (url) => typeof url === "string" && /^https?:/.test(url) && URL.canParse(url);
+const _isWeb = (url) =>
+  typeof url === "string" && /^https?:/.test(url) && URL.canParse(url);
 
 export const feedsOf = ({ settings }) => {
   const own = settings.urls.flatMap(_asList).filter(_isWeb);
@@ -58,13 +60,26 @@ const _firstText = ($entry, names) => {
 };
 
 const _widest = (pictures) =>
-  pictures.toSorted((a, b) => (Number.parseInt(b.width, 10) || 0) - (Number.parseInt(a.width, 10) || 0))[0]?.url;
+  pictures.toSorted(
+    (a, b) =>
+      (Number.parseInt(b.width, 10) || 0) - (Number.parseInt(a.width, 10) || 0),
+  )[0]?.url;
 
 const _picture = ($entry) => {
-  const attributes = (name) => $entry.find(name).get().map(({ attribs }) => attribs);
-  const media = attributes("media\\:content").filter(({ medium, url = "" }) => medium === "image" || PICTURE_FILE.test(url));
-  const enclosed = attributes("enclosure").find(({ type = "" }) => type.startsWith("image/"));
-  const $inText = load(_firstText($entry, ["content\\:encoded", "description", "content"]));
+  const attributes = (name) =>
+    $entry
+      .find(name)
+      .get()
+      .map(({ attribs }) => attribs);
+  const media = attributes("media\\:content").filter(
+    ({ medium, url = "" }) => medium === "image" || PICTURE_FILE.test(url),
+  );
+  const enclosed = attributes("enclosure").find(({ type = "" }) =>
+    type.startsWith("image/"),
+  );
+  const $inText = load(
+    _firstText($entry, ["content\\:encoded", "description", "content"]),
+  );
   return [
     _widest(media),
     attributes("media\\:thumbnail")[0]?.url,
@@ -83,27 +98,42 @@ const _date = (text) => {
 
 const _read = (xml, feed) => {
   const $ = load(xml, { xmlMode: true });
-  const source = [$("channel > title"), $("feed > title")].map(($title) => $title.first().text().trim()).find(Boolean);
-  const entries = $("channel > item, feed > entry").get().flatMap((entry) => {
-    const $entry = $(entry);
-    const title = _firstText($entry, ["title"]) || _firstText($entry, ["content"]).slice(0, TITLE_LENGTH);
-    const $link = $entry.find("link").first();
-    const url = $link.attr("href") || $link.text().trim();
-    if (!title || !_isWeb(url)) return [];
-    return [{
-      title,
-      url,
-      snippet: _plain(_firstText($entry, ["description", "summary", "content"])).slice(0, SNIPPET_LENGTH),
-      source: source || new URL(feed).hostname,
-      thumbnail: _picture($entry),
-      pubDate: _date(_firstText($entry, ["pubDate", "published", "updated"])),
-    }];
-  });
+  const source = [$("channel > title"), $("feed > title")]
+    .map(($title) => $title.first().text().trim())
+    .find(Boolean);
+  const entries = $("channel > item, feed > entry")
+    .get()
+    .flatMap((entry) => {
+      const $entry = $(entry);
+      const title =
+        _firstText($entry, ["title"]) ||
+        _firstText($entry, ["content"]).slice(0, TITLE_LENGTH);
+      const $link = $entry.find("link").first();
+      const url = $link.attr("href") || $link.text().trim();
+      if (!title || !_isWeb(url)) return [];
+      return [
+        {
+          title,
+          url,
+          snippet: _plain(
+            _firstText($entry, ["description", "summary", "content"]),
+          ).slice(0, SNIPPET_LENGTH),
+          source: source || new URL(feed).hostname,
+          thumbnail: _picture($entry),
+          pubDate: _date(
+            _firstText($entry, ["pubDate", "published", "updated"]),
+          ),
+        },
+      ];
+    });
   return entries.slice(0, MAX_ITEMS);
 };
 
 const _fetchFeed = async (feed, ctx) => {
-  const response = await ctx.fetch(feed, { headers: HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const response = await ctx.fetch(feed, {
+    headers: HEADERS,
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
   if (!response.ok) throw new Error(`The feed answered ${response.status}`);
   return _read(await response.text(), feed).map((item) => ({
     ...item,

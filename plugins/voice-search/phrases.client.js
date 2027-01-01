@@ -3,7 +3,10 @@ const CHUNKS_BEFORE = 6;
 const WARMUP_CHUNKS = 5;
 const QUIETEST_SPEECH = 0.006;
 
-export const phraseFinder = ({ vadThreshold, pauseMs, maxPhraseSeconds }, { onSpeech, onGrowing, onEnd }) => {
+export const phraseFinder = (
+  { vadThreshold, pauseMs, maxPhraseSeconds },
+  { onSpeech, onGrowing, onEnd },
+) => {
   let noise = 0;
   let heard = 0;
   let before = [];
@@ -12,7 +15,10 @@ export const phraseFinder = ({ vadThreshold, pauseMs, maxPhraseSeconds }, { onSp
   const isSpeech = (loudness) => {
     heard += 1;
     if (heard === 1) noise = loudness;
-    return heard > WARMUP_CHUNKS && loudness > Math.max(QUIETEST_SPEECH, noise * vadThreshold);
+    return (
+      heard > WARMUP_CHUNKS &&
+      loudness > Math.max(QUIETEST_SPEECH, noise * vadThreshold)
+    );
   };
 
   const wait = (samples, loudness, isLoud) => {
@@ -36,7 +42,8 @@ export const phraseFinder = ({ vadThreshold, pauseMs, maxPhraseSeconds }, { onSp
     } else {
       phrase.silentMs += CHUNK_MS;
     }
-    const isTooLong = phrase.chunks.length * CHUNK_MS >= maxPhraseSeconds * 1000;
+    const isTooLong =
+      phrase.chunks.length * CHUNK_MS >= maxPhraseSeconds * 1000;
     if (phrase.silentMs < pauseMs && !isTooLong) {
       onGrowing(phrase);
       return;

@@ -152,7 +152,8 @@ export const mcpEnabled = (config) => Boolean(config?.url);
 export const listTools = async (config, signal) => {
   const fresh = state.tools && state.key === _keyOf(config) && Date.now() - state.toolsAt < TOOLS_TTL_MS;
   if (fresh) return state.tools;
-  if (Date.now() - state.failedAt < FAILURE_COOLDOWN_MS) throw _trouble("MCP recently unavailable");
+  if (Date.now() - state.failedAt < FAILURE_COOLDOWN_MS)
+    throw _trouble("MCP recently unavailable");
   let result;
   try {
     result = await _request(config, "tools/list", {}, signal, LIST_TIMEOUT_MS);

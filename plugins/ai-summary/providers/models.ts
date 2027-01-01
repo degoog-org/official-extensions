@@ -43,7 +43,10 @@ const askJson = async (url, headers, config) => {
       headers: withExtras({ Accept: "application/json", ...headers }, config),
       signal: abort.signal,
     });
-    if (!res.ok) throw Object.assign(new Error("no list"), { code: `status ${res.status}` });
+    if (!res.ok)
+      throw Object.assign(new Error("no list"), {
+        code: `status ${res.status}`,
+      });
     return await res.json();
   } finally {
     clearTimeout(timer);
@@ -85,7 +88,11 @@ const fromLmStudio = async (_providerId, config) => {
 
 const fromGemini = async (providerId, config) => {
   const base = openAIBase(providerId, config.baseUrl);
-  const data = await askJson(`${base}/models`, geminiKey(config.apiKey), config);
+  const data = await askJson(
+    `${base}/models`,
+    geminiKey(config.apiKey),
+    config,
+  );
   return (data?.models ?? [])
     .filter((entry) => typeof entry?.name === "string")
     .map((entry) => {

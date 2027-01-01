@@ -221,7 +221,12 @@ const _resolveOrt = async () => {
 };
 
 const _download = async (url, dest, sha256) =>
-  Boolean(await saveOnce({ name: basename(dest), url, path: dest, sum: sha256 }, _fetch));
+  Boolean(
+    await saveOnce(
+      { name: basename(dest), url, path: dest, sum: sha256 },
+      _fetch,
+    ),
+  );
 
 const _serveFile = (path, type) =>
   new Response(Bun.file(path), {

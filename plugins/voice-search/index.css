@@ -12,7 +12,8 @@ button[aria-pressed="true"] {
   inset: 100% -1px auto;
   z-index: 100;
   padding: 0.5rem calc(0.75rem + 1px) 0.75rem;
-  border-radius: 0 0 var(--degoog-search-bar-radius, 1.5rem) var(--degoog-search-bar-radius, 1.5rem);
+  border-radius: 0 0 var(--degoog-search-bar-radius, 1.5rem)
+    var(--degoog-search-bar-radius, 1.5rem);
   background: var(--search-bar-bg);
   color: var(--text-primary);
   box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);

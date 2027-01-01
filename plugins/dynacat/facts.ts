@@ -43,7 +43,8 @@ export const num = (value, digits = 0) => {
   });
 };
 
-export const clampPct = (value) => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+export const clampPct = (value) =>
+  Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
 
 export const duration = (seconds) => {
   const total = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -87,4 +88,6 @@ export const containerTone = (stateIcon) => {
 };
 
 export const isScalar = (value) =>
-  typeof value === "string" || typeof value === "number" || typeof value === "boolean";
+  typeof value === "string" ||
+  typeof value === "number" ||
+  typeof value === "boolean";

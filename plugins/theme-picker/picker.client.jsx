@@ -11,7 +11,9 @@ const Name = ({ theme }, { t }) => (
 
 const Theme = ({ theme, onClick }) => (
   <Card
-    image={theme.thumbnail || <b class="initial">{theme.name.trim().slice(0, 1)}</b>}
+    image={
+      theme.thumbnail || <b class="initial">{theme.name.trim().slice(0, 1)}</b>
+    }
     title={<Name theme={theme} />}
     aria-current={theme.isActive ? "true" : null}
     onClick={onClick}
@@ -22,9 +24,17 @@ const Theme = ({ theme, onClick }) => (
 
 const Opener = ({ label, onClick }, { t }) =>
   label ? (
-    <Button aria-haspopup="dialog" onClick={onClick}>{label}</Button>
+    <Button aria-haspopup="dialog" onClick={onClick}>
+      {label}
+    </Button>
   ) : (
-    <Button variant="icon" title={t("script.title")} aria-label={t("script.title")} aria-haspopup="dialog" onClick={onClick}>
+    <Button
+      variant="icon"
+      title={t("script.title")}
+      aria-label={t("script.title")}
+      aria-haspopup="dialog"
+      onClick={onClick}
+    >
       <Icon name="palette" hidden />
     </Button>
   );
@@ -47,18 +57,26 @@ export default function Picker({ label }, { el, state, t }) {
   const close = () => {
     state.open = false;
   };
-  const use = (theme) => (theme.isActive ? close() : window.degoog.themes.set(theme.id));
+  const use = (theme) =>
+    theme.isActive ? close() : window.degoog.themes.set(theme.id);
 
   return (
     <>
       <Opener label={label} onClick={open} />
-      <Dialog class="picker" open={state.open} title={t("script.title")} onClose={close}>
+      <Dialog
+        class="picker"
+        open={state.open}
+        title={t("script.title")}
+        onClose={close}
+      >
         {state.themes === null && <p>{t("script.failed")}</p>}
         {state.themes && (
           <>
             <p>{t("script.hint")}</p>
             <Grid columns={3} min="15rem">
-              {state.themes.map((theme) => <Theme theme={theme} onClick={() => use(theme)} />)}
+              {state.themes.map((theme) => (
+                <Theme theme={theme} onClick={() => use(theme)} />
+              ))}
             </Grid>
           </>
         )}

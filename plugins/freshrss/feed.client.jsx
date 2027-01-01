@@ -6,8 +6,11 @@ const WAITING = 6;
 
 const _mixed = (items) => {
   const bySource = new Map();
-  for (const item of items) bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
-  const turns = [...bySource.values()].flatMap((own) => own.map((item, turn) => ({ item, turn })));
+  for (const item of items)
+    bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
+  const turns = [...bySource.values()].flatMap((own) =>
+    own.map((item, turn) => ({ item, turn })),
+  );
   return turns.sort((a, b) => a.turn - b.turn).map(({ item }) => item);
 };
 
@@ -26,7 +29,12 @@ const Article = ({ item, canMark }, { state, post, t, ago }) => {
       href={item.url}
     >
       {canMark && (
-        <Button class="read" title={t("markRead")} aria-label={t("markRead")} onClick={read}>
+        <Button
+          class="read"
+          title={t("markRead")}
+          aria-label={t("markRead")}
+          onClick={read}
+        >
           <Icon name="check" />
         </Button>
       )}
@@ -37,8 +45,15 @@ const Article = ({ item, canMark }, { state, post, t, ago }) => {
 export default function Feed({ onDesktop, unreadOnly }, { state, t }) {
   if (state.items?.length === 0) return null;
   return (
-    <Grid scroll="desktop" waiting={WAITING} label={t("latest")} class={onDesktop ? "" : "only-phone"}>
-      {state.items?.map((item) => <Article key={item.id} item={item} canMark={unreadOnly} />)}
+    <Grid
+      scroll="desktop"
+      waiting={WAITING}
+      label={t("latest")}
+      class={onDesktop ? "" : "only-phone"}
+    >
+      {state.items?.map((item) => (
+        <Article key={item.id} item={item} canMark={unreadOnly} />
+      ))}
     </Grid>
   );
 }

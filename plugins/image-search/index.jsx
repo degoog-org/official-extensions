@@ -1,12 +1,31 @@
 import { extension } from "degoog";
 import { DEVICES, DTYPES, FIELDS, wanted, WEAK_MODES } from "./fields.ts";
 import Pick from "./pick.client.jsx";
-import { modelFile, ORT_FILES, prepareRanking, rankingConfig, RUNTIME_NAMES, runtimeFile } from "./ranking.ts";
-import { connect, describes, fieldOptions, imageQuery, prepareVision } from "./vision.ts";
+import {
+  modelFile,
+  ORT_FILES,
+  prepareRanking,
+  rankingConfig,
+  RUNTIME_NAMES,
+  runtimeFile,
+} from "./ranking.ts";
+import {
+  connect,
+  describes,
+  fieldOptions,
+  imageQuery,
+  prepareVision,
+} from "./vision.ts";
 
 let _core;
 
-const _route = (path, handler, doc) => ({ method: "get", path, rateLimit: false, handler, doc });
+const _route = (path, handler, doc) => ({
+  method: "get",
+  path,
+  rateLimit: false,
+  handler,
+  doc,
+});
 
 export default extension({
   name: "Image search",
@@ -60,23 +79,37 @@ export default extension({
         },
       },
     }),
-    _route("/runtime", (request, { query }) => runtimeFile(request, query.f ?? ""), {
-      summary: "api.runtime.summary",
-      description: "api.runtime.description",
-      query: {
-        type: "object",
-        properties: { f: { type: "string", enum: RUNTIME_NAMES, description: "api.runtime.f" } },
-        required: ["f"],
+    _route(
+      "/runtime",
+      (request, { query }) => runtimeFile(request, query.f ?? ""),
+      {
+        summary: "api.runtime.summary",
+        description: "api.runtime.description",
+        query: {
+          type: "object",
+          properties: {
+            f: {
+              type: "string",
+              enum: RUNTIME_NAMES,
+              description: "api.runtime.f",
+            },
+          },
+          required: ["f"],
+        },
+        response: "binary",
       },
-      response: "binary",
-    }),
+    ),
     _route("/model", (request, { query }) => modelFile(request, query), {
       summary: "api.model.summary",
       description: "api.model.description",
       query: {
         type: "object",
         properties: {
-          f: { type: "string", example: "config.json", description: "api.model.f" },
+          f: {
+            type: "string",
+            example: "config.json",
+            description: "api.model.f",
+          },
           m: { type: "string", description: "api.model.m" },
           r: { type: "string", description: "api.model.r" },
         },

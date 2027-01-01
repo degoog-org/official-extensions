@@ -1,4 +1,5 @@
-const MODEL_ADDRESS = /^https:\/\/huggingface\.co\/[^/]+\/[^/]+\/resolve\/[^/]+\/(.+)$/;
+const MODEL_ADDRESS =
+  /^https:\/\/huggingface\.co\/[^/]+\/[^/]+\/resolve\/[^/]+\/(.+)$/;
 const NOISES = /\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|♪+/g;
 const ENGLISH_ONLY = /\.en$/i;
 const IN_PAGE = ["blob:", "data:"];
@@ -14,8 +15,11 @@ const _ownFetch = (route) => (input, init) => {
   const [, name] = MODEL_ADDRESS.exec(address) ?? [];
   if (name) return fetch(`${route}model?f=${encodeURIComponent(name)}`, init);
   const { origin, protocol } = new URL(address, self.location.href);
-  if (origin === self.location.origin || IN_PAGE.includes(protocol)) return fetch(input, init);
-  return Promise.reject(new Error(`${origin} is another site, nothing is loaded from there`));
+  if (origin === self.location.origin || IN_PAGE.includes(protocol))
+    return fetch(input, init);
+  return Promise.reject(
+    new Error(`${origin} is another site, nothing is loaded from there`),
+  );
 };
 
 const _progress = () => {
@@ -23,21 +27,34 @@ const _progress = () => {
   return ({ status, file, loaded = 0, total = 0 }) => {
     if (status !== "progress" || !file?.endsWith(".onnx")) return;
     files.set(file, { loaded, total });
-    const sum = (key) => [...files.values()].reduce((all, each) => all + each[key], 0);
+    const sum = (key) =>
+      [...files.values()].reduce((all, each) => all + each[key], 0);
     if (sum("total")) {
-      self.postMessage({ type: "model", model: { percent: Math.round((sum("loaded") / sum("total")) * 100) } });
+      self.postMessage({
+        type: "model",
+        model: { percent: Math.round((sum("loaded") / sum("total")) * 100) },
+      });
     }
   };
 };
 
-const _hasGpu = async () => Boolean(await self.navigator.gpu?.requestAdapter().catch(() => null));
+const _hasGpu = async () =>
+  Boolean(await self.navigator.gpu?.requestAdapter().catch(() => null));
 
-const _load = async (route, { model, revision, device, gpuDtype, wasmDtype }) => {
-  const { env, pipeline } = await import(`${route}runtime?f=transformers.min.js`);
+const _load = async (
+  route,
+  { model, revision, device, gpuDtype, wasmDtype },
+) => {
+  const { env, pipeline } = await import(
+    `${route}runtime?f=transformers.min.js`
+  );
   env.allowLocalModels = false;
   env.useBrowserCache = true;
   env.fetch = _ownFetch(route);
-  Object.assign(env.backends.onnx.wasm, { wasmPaths: `${route}ort/`, numThreads: 1 });
+  Object.assign(env.backends.onnx.wasm, {
+    wasmPaths: `${route}ort/`,
+    numThreads: 1,
+  });
   const open = (on, dtype) =>
     pipeline("automatic-speech-recognition", model, {
       revision,
@@ -51,7 +68,10 @@ const _load = async (route, { model, revision, device, gpuDtype, wasmDtype }) =>
       return await open("webgpu", gpuDtype);
     } catch (err) {
       if (device === "webgpu") throw err;
-      console.warn("[voice-search] WebGPU doesn't work here, using WebAssembly", err);
+      console.warn(
+        "[voice-search] WebGPU doesn't work here, using WebAssembly",
+        err,
+      );
     }
   } else if (device === "webgpu") {
     throw new Error("this browser has no WebGPU");
@@ -63,7 +83,10 @@ const _start = async ({ route, config }) => {
   const recognize = await _load(route, config);
   const isEnglishOnly = ENGLISH_ONLY.test(config.model);
   return async ({ sound, language }) => {
-    const { text } = await recognize(sound, isEnglishOnly ? {} : { language: language || null, task: "transcribe" });
+    const { text } = await recognize(
+      sound,
+      isEnglishOnly ? {} : { language: language || null, task: "transcribe" },
+    );
     return text.replace(NOISES, " ").replace(/\s+/g, " ").trim();
   };
 };

@@ -36,7 +36,8 @@ export const parseHeaders = (raw) => {
   return pairs;
 };
 
-export const geminiKey = (apiKey) => (apiKey ? { "x-goog-api-key": apiKey } : {});
+export const geminiKey = (apiKey) =>
+  apiKey ? { "x-goog-api-key": apiKey } : {};
 
 export const withExtras = (base, config) => {
   const pairs = parseHeaders(config?.extraHeaders);

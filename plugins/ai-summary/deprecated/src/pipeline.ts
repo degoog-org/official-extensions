@@ -1,4 +1,9 @@
-import { adapterSupportsTools, ChunkKind, pickAdapter, sessionTag } from "../providers/index.ts";
+import {
+  adapterSupportsTools,
+  ChunkKind,
+  pickAdapter,
+  sessionTag,
+} from "../providers/index.ts";
 import { listTools, mcpEnabled } from "./mcp.ts";
 import { newSourceBook, runToolLoop } from "./tools.ts";
 

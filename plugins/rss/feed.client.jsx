@@ -18,8 +18,15 @@ const Article = ({ item }, { ago }) => (
 export default function Feed({ onDesktop }, { state, t }) {
   if (state.items?.length === 0) return null;
   return (
-    <Grid scroll="desktop" waiting={WAITING} label={t("latest")} class={onDesktop ? "" : "only-phone"}>
-      {state.items?.map((item) => <Article key={item.id} item={item} />)}
+    <Grid
+      scroll="desktop"
+      waiting={WAITING}
+      label={t("latest")}
+      class={onDesktop ? "" : "only-phone"}
+    >
+      {state.items?.map((item) => (
+        <Article key={item.id} item={item} />
+      ))}
     </Grid>
   );
 }
@@ -33,7 +40,10 @@ export async function mount({ feeds, onDesktop }, { state, api }) {
   const showNext = async () => {
     for (const feed of waiting) {
       const { results } = await api("feed", { feed });
-      const own = results.map((item, place) => ({ ...item, id: `${feed}-${place}` }));
+      const own = results.map((item, place) => ({
+        ...item,
+        id: `${feed}-${place}`,
+      }));
       if (own.length) state.items = mixed([...(state.items ?? []), ...own]);
     }
   };
