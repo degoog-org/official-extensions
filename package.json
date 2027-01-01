@@ -221,7 +221,7 @@
       "path": "themes/degoog-docs",
       "name": "Degoog Docs",
       "description": "Matches the degoog documentation site.",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "path": "themes/zen",
