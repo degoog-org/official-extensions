@@ -239,7 +239,7 @@
       "path": "themes/pokemon",
       "name": "Pokemon",
       "description": "Starter-inspired: Pikachu (yellow), Bulbasaur (green), Charmander (orange), Squirtle (blue).",
-      "version": "1.3.2"
+      "version": "1.4.0"
     },
     {
       "path": "themes/dynacat",
