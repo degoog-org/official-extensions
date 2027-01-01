@@ -180,7 +180,7 @@
       "path": "plugins/custom-bangs",
       "name": "Custom Bangs",
       "description": "Define your own bang shortcuts that redirect to any site, optionally injecting your query into a URL template. Type !<shortcut> terms, leading or trailing.",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
     },
