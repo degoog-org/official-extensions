@@ -4,6 +4,10 @@
     font-weight: 640;
   }
 
+  .app {
+    align-content: start;
+  }
+
   .icon {
     border-radius: var(--r-in);
   }
