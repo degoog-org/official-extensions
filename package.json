@@ -214,6 +214,14 @@
       "version": "1.2.0",
       "type": "command",
       "minDegoogVersion": "1.1.0"
+    },
+    {
+      "path": "plugins/community-store",
+      "name": "Community store",
+      "description": "Browse, install and update every extension the community has made, with !community.",
+      "version": "1.0.0",
+      "type": "command",
+      "minDegoogVersion": "1.4.0"
     }
   ],
   "themes": [
