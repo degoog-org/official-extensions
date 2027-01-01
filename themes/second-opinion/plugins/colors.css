@@ -2,7 +2,7 @@
   .degoog-badge {
     padding: 0;
     background: none;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     font-weight: 400;
     color: var(--text-secondary);
     white-space: normal;

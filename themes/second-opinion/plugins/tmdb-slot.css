@@ -39,7 +39,7 @@
 
   .tm-meta {
     margin: 0.375rem 0 0;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     line-height: 1.45;
     text-transform: none;
     letter-spacing: 0;
@@ -83,7 +83,7 @@
   }
 
   .tm-count {
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
   }
 
   .tm-season-poster {
@@ -138,7 +138,7 @@
     }
 
     small {
-      font-size: max(0.8125rem, 12px);
+      font-size: 0.8125rem;
     }
   }
 
@@ -151,7 +151,7 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     line-height: 1.35;
     white-space: normal;
   }

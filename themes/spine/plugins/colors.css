@@ -18,7 +18,7 @@
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: min(var(--r), 8px);
+    border-radius: min(var(--r), 0.5rem);
     background: rgb(0 0 0 / 0.72);
   }
 }

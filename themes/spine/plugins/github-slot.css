@@ -37,7 +37,7 @@
   }
 
   .gh-avatar:not(.degoog-image--round) {
-    border-radius: min(var(--r), 8px);
+    border-radius: min(var(--r), 0.5rem);
   }
 
   .degoog-badge {

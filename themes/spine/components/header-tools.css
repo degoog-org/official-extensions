@@ -11,8 +11,8 @@ html .spine .degoog-header-tools > [data-ext] .spine-tool:hover {
 }
 
 :root:root .spine .degoog-header-tools > [data-ext] .spine-tool:focus-visible {
-  outline: 2px solid var(--col-ink);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--col-ink);
+  outline-offset: 0.125rem;
 }
 
 @media (max-width: 767px), (max-height: 499px) and (pointer: coarse) {
@@ -23,11 +23,19 @@ html .spine .degoog-header-tools > [data-ext] .spine-tool:hover {
 }
 
 @media (max-width: 479px) {
-  :root:is([data-spine-size="large"], [data-spine-size="largest"])
+  :root[data-spine-size="large"]
     .spine
     .degoog-header-tools
     > [data-ext]
     .spine-tool {
-    width: 44px;
+    width: 2.45rem;
+  }
+
+  :root[data-spine-size="largest"]
+    .spine
+    .degoog-header-tools
+    > [data-ext]
+    .spine-tool {
+    width: 2.2rem;
   }
 }

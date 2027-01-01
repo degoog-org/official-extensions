@@ -21,7 +21,7 @@
   .degoog-card-above {
     order: 1;
     margin: 0.25rem 0 0;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
   }
 
   .degoog-panel--slot-title {

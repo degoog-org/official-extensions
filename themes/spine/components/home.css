@@ -14,7 +14,7 @@
   }
 
   .degoog-card-above {
-    font-size: max(12px, 0.8125rem);
+    font-size: 0.8125rem;
   }
 
   .degoog-panel--slot-title {
@@ -35,7 +35,7 @@
     }
 
     @media (max-width: 767px) {
-      grid-auto-columns: min(280px, 100%);
+      grid-auto-columns: min(17.5rem, 100%);
     }
   }
 }

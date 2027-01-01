@@ -18,7 +18,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--text-link);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--text-link);
+    outline-offset: 0.125rem;
   }
 }

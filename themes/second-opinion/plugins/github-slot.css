@@ -1,6 +1,6 @@
 [data-ext$="github-slot"] {
   h4 {
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     font-weight: 440;
   }
 
@@ -34,7 +34,7 @@
   .degoog-badge {
     padding: 0;
     background: none;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     color: var(--text-primary);
   }
 

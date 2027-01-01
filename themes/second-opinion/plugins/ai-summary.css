@@ -17,7 +17,7 @@
   .ai-sites {
     padding: 0;
     background: none;
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
     font-weight: 440;
     color: var(--text-secondary);
   }
@@ -57,7 +57,7 @@
   }
 
   .ai-cite span {
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
   }
 
   :is(.ai-more, .ai-less) {
@@ -91,7 +91,7 @@
   }
 
   .ai-site small {
-    font-size: max(0.8125rem, 12px);
+    font-size: 0.8125rem;
   }
 
   .ai-question {
