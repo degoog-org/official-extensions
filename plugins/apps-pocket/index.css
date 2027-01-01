@@ -12,29 +12,21 @@
   background: var(--bg-hover);
 }
 
-.icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  overflow: hidden;
+.app .icon {
   border-radius: 0.625rem;
 }
 
-.icon img {
-  width: 100%;
-}
-
-.icon img + b {
-  display: none;
+.app .icon > img {
+  object-fit: contain;
 }
 
 .icon b {
   display: grid;
   place-items: center;
-  width: 100%;
+  width: 2.5rem;
   aspect-ratio: 1;
   background: var(--bg);
+  color: var(--text-primary);
   font-size: 1.125rem;
   text-transform: uppercase;
 }

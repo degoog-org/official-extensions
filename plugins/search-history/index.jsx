@@ -1,4 +1,4 @@
-import { extension, Icon } from "degoog";
+import { Button, extension, Icon } from "degoog";
 import { editHistory, readHistory } from "./history.ts";
 
 const PER_PAGE = 20;
@@ -49,9 +49,14 @@ const Row = ({ item }, ctx) => (
       <div class="result-url-row">
         <span class="result-favicon result-favicon--clock"><Icon name="fa-regular fa-clock" /></span>
         <cite class="result-cite">{_when(item.timestamp)}</cite>
-        <a href={`${ctx.apiBase}/delete?id=${encodeURIComponent(item.id)}&return=bang`} class="history-delete-btn" aria-label={ctx.t("delete")}>
+        <Button
+          variant="icon"
+          class="history-delete-btn"
+          href={`${ctx.apiBase}/delete?id=${encodeURIComponent(item.id)}&return=bang`}
+          aria-label={ctx.t("delete")}
+        >
           <Icon name="fa-regular fa-trash-can" />
-        </a>
+        </Button>
       </div>
       <a class="result-title" href={_searchAddress(ctx, item.entry ?? "")}>{String(item.entry ?? "")}</a>
     </div>

@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Icon, extension } from "degoog";
+import { Badge, Card, Grid, Icon, Image, extension } from "degoog";
 
 const GITHUB_HOST = "github.com";
 const GITHUB_API = "https://api.github.com";
@@ -63,23 +63,16 @@ const _formatCount = (n) => {
   return String(n);
 };
 
-const Heading = ({ image, letter, round, name, under, children }) => {
-  const shape = round ? "gh-avatar gh-avatar--round" : "gh-avatar";
-  return (
-    <span class="gh-head">
-      {image ? (
-        <img class={shape} src={image} alt="" loading="lazy" />
-      ) : (
-        <span class={shape} aria-hidden="true">{letter}</span>
-      )}
-      <span class="gh-names">
-        <span>{name}</span>
-        {under && <small>{under}</small>}
-      </span>
-      {children}
+const Heading = ({ image, letter, round, name, under, children }) => (
+  <span class="gh-head">
+    <Image class="gh-avatar" src={image} round={round} width={40} height={40} fallback={letter} aria-hidden="true" />
+    <span class="gh-names">
+      <span>{name}</span>
+      {under && <small>{under}</small>}
     </span>
-  );
-};
+    {children}
+  </span>
+);
 
 const Repo = ({ owner, repo, data }, ctx) => (
   <Card

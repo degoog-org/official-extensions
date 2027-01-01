@@ -1,4 +1,4 @@
-import { extension, Grid, Popover } from "degoog";
+import { extension, Grid, Image, Popover } from "degoog";
 import { appsIn } from "./apps.ts";
 
 const _isOpenTo = ({ settings, authenticated }) => !settings.gateBehindAuth || authenticated;
@@ -17,10 +17,13 @@ const Dots = () => (
 
 const App = ({ app }) => (
   <a class="app" href={app.url} target="_blank" rel="noopener noreferrer">
-    <span class="icon">
-      {app.picture && <img src={app.picture} alt="" loading="lazy" onerror="this.remove()" />}
-      <b aria-hidden="true">{app.label.slice(0, 1)}</b>
-    </span>
+    <Image
+      class="icon"
+      src={app.picture}
+      width={40}
+      height={40}
+      fallback={<b aria-hidden="true">{app.label.slice(0, 1)}</b>}
+    />
     <span class="label">{app.label}</span>
   </a>
 );
@@ -28,7 +31,7 @@ const App = ({ app }) => (
 const Apps = ({ apps }, { t }) => (
   <>
     <h3>{t("apps")}</h3>
-    {apps.length ? <Grid columns={3} min="4rem">{apps.map((app) => <App app={app} />)}</Grid> : <p>{t("empty")}</p>}
+    <Grid columns={3} min="4rem" empty={t("empty")}>{apps.map((app) => <App app={app} />)}</Grid>
   </>
 );
 

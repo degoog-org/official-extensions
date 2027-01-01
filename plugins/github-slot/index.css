@@ -12,18 +12,7 @@
 }
 
 .gh-avatar {
-  display: inline-grid;
-  place-content: center;
   flex: none;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  object-fit: cover;
-  border-radius: var(--degoog-radius);
-  background: var(--degoog-tint);
-}
-
-.gh-avatar--round {
-  border-radius: 50%;
 }
 
 .gh-desc {
