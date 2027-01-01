@@ -72,8 +72,6 @@ export const shortAddress = (url) => {
   return (hostname + pathname).replace(/\/$/, "");
 };
 
-const _isOn = (url, instanceUrl) => URL.parse(url)?.host === URL.parse(instanceUrl.trim())?.host;
-
 const _toItem = (ctx) => (entry) => {
   const url = entry.canonical?.[0]?.href || entry.alternate?.[0]?.href || "";
   if (!URL.canParse(url) || !/^https?:/.test(url)) return [];
@@ -87,7 +85,7 @@ const _toItem = (ctx) => (entry) => {
     url,
     snippet: _plain(html).slice(0, SUMMARY_LENGTH),
     source: entry.origin?.title || shortAddress(url),
-    thumbnail: image && !_isOn(image, ctx.settings.instanceUrl) ? ctx.signProxyUrl(image) : "",
+    thumbnail: image ? ctx.signProxyUrl(image) : "",
     favicon: ctx.signFaviconUrl(url),
     pubDate: entry.published ? new Date(entry.published * 1000).toISOString() : null,
   }];
