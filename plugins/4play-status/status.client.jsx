@@ -4,9 +4,9 @@ import { Captchas, Proxies, Sessions } from "./lists.client.jsx";
 import { duration, Empty, Header, Locked } from "./parts.client.jsx";
 import { Tiles } from "./tiles.client.jsx";
 
-const WEB_ADDRESS = /^https?:\/\//i;
+const BARE_HOST = /^[\w.-]+(:\d+)?(\/.*)?$/;
 
-const _address = (typed) => (typed && !WEB_ADDRESS.test(typed) ? `http://${typed}` : typed);
+const _address = (typed = "") => (BARE_HOST.test(typed) ? `http://${typed}` : typed);
 
 const LIVE = { true: "live.on", false: "live.off" };
 
