@@ -1,4 +1,5 @@
-const NUMBERS = "\\[[ \\t]*N?\\d+(?:[,\\s]*N?\\d+)*[ \\t]*\\]";
+const NUMBERS =
+  "(?:\\[[ \\t]*N?\\d+(?:(?:[,\\s]+N?|N)\\d+)*[ \\t]*\\]|【[ \\t]*\\d+(?:[,\\s]+\\d+)*[ \\t]*(?:†[^【】\\n]*)?】)";
 const CITED = new RegExp(`${NUMBERS}(?:[ \\t]*,?[ \\t]*${NUMBERS})*`, "g");
 const STRAY_CITE = /(^|[^\w\]])[ \t]*\[(?:N|S\d+)\][ \t]*(?=(.?))/gm;
 const INNER_TAG =
@@ -40,7 +41,8 @@ const _highlight = (text) =>
     }),
   );
 
-const _numbersIn = (text) => (text.match(/\d+/g) ?? []).map(Number);
+const _numbersIn = (text) =>
+  (text.replace(/†[^】]*/g, "").match(/\d+/g) ?? []).map(Number);
 
 export const citedIn = (text) =>
   new Set((text.match(CITED) ?? []).flatMap(_numbersIn));

@@ -17,8 +17,9 @@
   const CHAT_URL = `${API_BASE}/chat`;
   const ANIMATIONS_URL = `${API_BASE}/animations.js`;
   const MAX_SOURCES = 6;
-  const CITE_GROUP = "\\[[ \\t]*N?\\d+(?:[,\\s]*N?\\d+)*[ \\t]*\\]";
+  const CITE_GROUP = "(?:\\[[ \\t]*N?\\d+(?:(?:[,\\s]+N?|N)\\d+)*[ \\t]*\\]|【[ \\t]*\\d+(?:[,\\s]+\\d+)*[ \\t]*(?:†[^【】\\n]*)?】)";
   const CITE_RUN_RE = new RegExp(`${CITE_GROUP}(?:[ \\t]*,?[ \\t]*${CITE_GROUP})*`, "g");
+  const citeNumbers = (run) => run.replace(/†[^】]*/g, "").match(/\d+/g) || [];
   const HIGHLIGHT_MAX = 200;
   const HIGHLIGHT_RE = /==([^=]+)==/g;
   const STRAY_CITE_RE = /(^|[^\w\]])[ \t]*\[(?:N|S\d+)\][ \t]*(?=(.?))/gm;
@@ -169,7 +170,7 @@
   const injectCites = (text) => {
     if (!sources.length) return text;
     return shelterCode(text, (safe) => safe.replace(CITE_RUN_RE, (run) => {
-      const picked = pickSrcs(run.match(/\d+/g) || []);
+      const picked = pickSrcs(citeNumbers(run));
       return picked.length ? citeChip(picked) : run;
     }));
   };
@@ -406,7 +407,7 @@
   const sitesLabel = (n) =>
     n === 1 ? t("ai-summary-slot.site", { n }) : t("ai-summary-slot.sites", { n });
 
-  const citedIn = (text) => new Set((text.match(CITE_RUN_RE) || []).flatMap((run) => run.match(/\d+/g) || []).map(Number));
+  const citedIn = (text) => new Set((text.match(CITE_RUN_RE) || []).flatMap(citeNumbers).map(Number));
 
   const sumCount = (list) => list.reduce((n, r) => n + (Number(r.count) || 0), 0);
 
