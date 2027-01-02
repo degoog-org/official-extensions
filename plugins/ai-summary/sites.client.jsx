@@ -46,7 +46,7 @@ export const SiteCard = ({ source, children }) => (
   <Card
     class="ai-site"
     href={source.url}
-    title={source.title || nameOf(source)}
+    title={<span>{source.title || nameOf(source)}</span>}
     above={
       <>
         <Favicon source={source} size="14" /> {nameOf(source)}
