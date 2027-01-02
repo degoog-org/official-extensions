@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light dark;
+  --font: "Golos Text", "Noto Sans Hebrew Spine", "Noto Sans Arabic Spine", "Hiragino Sans", "Noto Sans", sans-serif;
+  --r: 12px;
+  --chip-r: min(var(--r), 10px);
+  --field-r: min(var(--r), 16px);
+  --store-card-radius: var(--r);
+  --store-control-radius: var(--chip-r);
+  --inset: calc(var(--r) * 0.5);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --control: 2.75rem;
+  --pill: 2.25rem;
+  --measure: clamp(46rem, 52vw, 52rem);
+  --gutter: clamp(1.25rem, 2.6vw, 3.5rem);
+  --pad: 1.15rem;
+  --col-w: clamp(17rem, 25vw, 23rem);
+  --col: light-dark(#0e4b38, #123a2d);
+  --col-ink: light-dark(#f4f9f6, #edf5f1);
+  --col-soft: light-dark(#b9dacb, #a8cab9);
+  --base-link: light-dark(#0a684a, #7fd5b0);
+  --primary-rgb: 40, 140, 104;
+  --mint: #7fd5b0;
+  --col-note: light-dark(color-mix(in srgb, var(--mint) 52%, #ffffff), color-mix(in srgb, var(--mint) 90%, #ffffff));
+  --base-bg: light-dark(color-mix(in srgb, var(--col) 7%, #ffffff), color-mix(in srgb, var(--col) 9%, #1a1b1d));
+  --base-bg-light: light-dark(#ffffff, color-mix(in srgb, var(--col) 10%, #292b2e));
+  --base-bg-hover: light-dark(color-mix(in srgb, var(--col) 13%, #ffffff), color-mix(in srgb, var(--col) 10%, #35383c));
+  --base-border: light-dark(color-mix(in srgb, var(--col) 24%, #ffffff), #4a4e54);
+  --base-border-light: light-dark(color-mix(in srgb, var(--col) 13%, #ffffff), #3a3d42);
+  --base-text: light-dark(#17191c, #e8e9eb);
+  --base-muted: light-dark(#53575e, #adb1b8);
+  --base-visited: light-dark(#5b4b7a, #bfb2d9);
+  --danger: light-dark(#b3261e, #ffb4ab);
+  --warning: light-dark(#8a5a00, #f2c06b);
+  --success: light-dark(#0a6b4c, #7cd2ad);
+  --color-danger: var(--danger);
+  --white: #ffffff;
+  --overlay-bg: light-dark(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.66));
+  --brand-yellow: #d9a400;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-spine-colour="harbour"] {
+  --col: light-dark(#163e78, #172d51);
+  --col-ink: light-dark(#f3f7fd, #eef3fb);
+  --col-soft: light-dark(#c2d5f3, #b1c5e6);
+  --base-link: light-dark(#1a53ab, #98bcf7);
+  --primary-rgb: 70, 120, 200;
+  --mint: #98bcf7;
+}
+
+:root[data-spine-colour="oxblood"] {
+  --col: light-dark(#6b1d2c, #47191f);
+  --col-ink: light-dark(#fdf4f5, #faeef0);
+  --col-soft: light-dark(#f0c5cb, #dfb5bc);
+  --base-link: light-dark(#9d2138, #f4a0ad);
+  --primary-rgb: 200, 80, 100;
+  --mint: #f4a0ad;
+}
+
+:root[data-spine-colour="aubergine"] {
+  --col: light-dark(#45245a, #311e40);
+  --col-ink: light-dark(#f8f3fb, #f4eef8);
+  --col-soft: light-dark(#dac7e7, #cab6d9);
+  --base-link: light-dark(#71329e, #cda8ec);
+  --primary-rgb: 150, 90, 190;
+  --mint: #cda8ec;
+}
+
+:root[data-spine-colour="petrol"] {
+  --col: light-dark(#0b4652, #11373f);
+  --col-ink: light-dark(#f1f8f9, #ebf5f6);
+  --col-soft: light-dark(#b6dbe0, #a7ccd2);
+  --base-link: light-dark(#0a6274, #80ccdc);
+  --primary-rgb: 40, 135, 155;
+  --mint: #80ccdc;
+}
+
+:root[data-spine-colour="graphite"] {
+  --col: light-dark(#2a2d32, #0f1012);
+  --col-ink: light-dark(#f5f6f7, #eef0f2);
+  --col-soft: light-dark(#c4c8cf, #b0b5bd);
+  --base-link: light-dark(#2b4d80, #b4c8e8);
+  --primary-rgb: 90, 120, 170;
+  --mint: #b4c8e8;
+}
+
+:root[data-spine-size="small"] { font-size: 93.75%; }
+:root[data-spine-size="large"] { font-size: 112.5%; }
+:root[data-spine-size="largest"] { font-size: 125%; }
+
+:root,
+.spine .ac-dropdown,
+.spine .tools-field-menu,
+:root:root .spine .apps-pocket-panel,
+.spine > #image-filters-bar .sidebar-accordion-body,
+.spine > #image-filters-bar .degoog-accordion-body,
+.spine #image-filters-bar .degoog-img-filter-group > .degoog-accordion-body,
+.spine-slab .ac-dropdown,
+#main-home > [data-ext] .degoog-card,
+[data-ext] :is(.degoog-popover, dialog.ext-modal) {
+  --bg: var(--base-bg);
+  --bg-light: var(--base-bg-light);
+  --bg-hover: var(--base-bg-hover);
+  --border: var(--base-border);
+  --border-light: var(--base-border-light);
+  --text-primary: var(--base-text);
+  --text-secondary: var(--base-muted);
+  --text-cite: var(--base-muted);
+  --text-snippet: var(--base-text);
+  --text-link: var(--base-link);
+  --text-link-visited: var(--base-visited);
+  --primary: var(--base-link);
+  --primary-hover: var(--base-link);
+  --brand-blue: var(--base-link);
+  --search-bar-bg: var(--base-bg);
+  --search-bar-bg-hover: var(--base-bg-light);
+  --modal-footer: var(--base-bg-light);
+  --btn-bg: var(--base-bg-light);
+  --btn-text: var(--base-text);
+  --degoog-search-bar-radius: var(--field-r);
+  --ink-on-primary: light-dark(#ffffff, #10141a);
+  --field-bg: light-dark(color-mix(in srgb, var(--col) 9%, #ffffff), color-mix(in srgb, var(--col) 6%, #16171a));
+  --field-edge: light-dark(color-mix(in srgb, var(--col) 45%, #ffffff), color-mix(in srgb, var(--col) 30%, #8a9096));
+}
+
+#main-home > [data-ext] .degoog-card:not(.degoog-card .degoog-card),
+[data-ext] :is(.degoog-popover, dialog.ext-modal) {
+  --degoog-quiet: var(--text-secondary);
+  --danger: light-dark(#b3261e, #ffb4ab);
+  --warning: light-dark(#8a5a00, #f2c06b);
+  color: var(--text-primary);
+}
+
+.spine,
+.spine-slab,
+#main-home > [data-ext],
+:is(.result-actions-menu, .result-actions-toast) {
+  --col-field: light-dark(color-mix(in srgb, var(--col) 82%, #ffffff), color-mix(in srgb, var(--col) 84%, #ffffff));
+  --col-hover: light-dark(color-mix(in srgb, var(--col) 74%, #ffffff), color-mix(in srgb, var(--col) 76%, #ffffff));
+  --col-hint: color-mix(in srgb, var(--col-soft) 45%, var(--col-ink));
+  --bg: var(--col);
+  --bg-light: var(--col-field);
+  --bg-hover: var(--col-hover);
+  --border: var(--col-field);
+  --border-light: var(--col-field);
+  --text-primary: var(--col-ink);
+  --text-secondary: var(--col-soft);
+  --text-cite: var(--col-soft);
+  --text-link: var(--col-ink);
+  --text-link-visited: var(--col-ink);
+  --primary: var(--col-ink);
+  --primary-hover: var(--col-ink);
+  --brand-blue: var(--col-ink);
+  --search-bar-bg: var(--col-field);
+  --search-bar-bg-hover: var(--col-field);
+  --btn-bg: var(--col-field);
+  --btn-text: var(--col-ink);
+  --danger: color-mix(in srgb, #ffb4ab 85%, var(--col-ink));
+  --warning: #f7cf87;
+  color: var(--col-ink);
+}

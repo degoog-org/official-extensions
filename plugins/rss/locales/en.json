@@ -26,12 +26,17 @@
         "summary": "Latest feed items",
         "description": "One page of items from every configured feed, newest first. Answers 401 when the feeds are gated behind auth and the caller is not signed in.",
         "page": "Page number, 20 items per page.",
-        "cardTemplate": "HTML template the home page uses to render each item."
+        "cardTemplate": "HTML template the home page uses to render each item.",
+        "feed": "Number of one feed in the list, starting at 0, to get all its items at once."
       },
       "stream": {
         "summary": "Stream feed items",
         "description": "Server-sent events: init with the display settings and card template, items as each feed arrives, then done. Reads up to 20 feeds."
       }
     }
-  }
+  },
+  "title": "RSS Feeds",
+  "latest": "Latest",
+  "none": "No RSS results found.",
+  "noneFor": "No RSS results found for {query}."
 }

@@ -1,0 +1,48 @@
+.ac-item--history {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.ac-item--history .ac-item-icon--clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+}
+
+.ac-item--history .ac-item-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-item--history .ac-item-delete {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  opacity: 0.8;
+  font-size: 1rem;
+}
+
+.ac-item--history .ac-item-delete:hover {
+  opacity: 1;
+  background: var(--bg-hover);
+  color: var(--danger);
+}

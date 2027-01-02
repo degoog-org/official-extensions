@@ -91,7 +91,11 @@ Gemini 3 models take a thinking level instead of a token budget, and none of the
 
 ## Adding a provider
 
-Each provider lives in one file under `providers/`. Its adapter exports `stream` plus a `settings` block with the label, what it requires, a short note for the settings dialog, and any extra fields it uses. Shared fields like **Token limit parameter** and **Reasoning effort** are in `providers/fields.js`. The settings dialog is built from those blocks, so a field shows for exactly the providers that list it.
+Each provider lives in one file under `providers/`. Its adapter exports `stream` plus a `settings` block with the label, what it requires, a short note for the settings dialog, and any extra fields it uses. Shared fields like **Token limit parameter** and **Reasoning effort** are in `providers/fields.ts`. The settings dialog is built from those blocks, so a field shows for exactly the providers that list it.
+
+Call the API with `send` and log a failure with `troubleIn` or `tellFailure`, all in `providers/send.ts`. They write the status or error code to the log, and leave out the address, the key and the text of the error, because some APIs repeat the question in it.
+
+If you set `DEGOOG_OUTGOING_ALLOWED_HOSTS`, add the host of your model and of your MCP server to it. Otherwise degoog refuses the requests.
 
 ## Extra request headers
 

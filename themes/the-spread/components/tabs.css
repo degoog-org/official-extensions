@@ -1,0 +1,30 @@
+#app [data-ext] .degoog-tabs {
+  gap: var(--s5);
+
+  > .degoog-tab {
+    position: relative;
+    min-height: var(--control);
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &.active {
+      color: var(--ink);
+    }
+
+    &.active::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 0.125rem;
+      background: var(--mark);
+    }
+
+    &:focus-visible {
+      border-radius: var(--r-s);
+      outline: 0.1875rem solid var(--ink);
+      outline-offset: -0.1875rem;
+    }
+  }
+}

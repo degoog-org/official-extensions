@@ -1,0 +1,9 @@
+{
+  "help": {
+    "title": "Two ways to use a DuckDuckGo bang",
+    "anywhere": "works in the search bar, with any bang DuckDuckGo knows.",
+    "command": "does the same as a command."
+  },
+  "opening": "Opening DuckDuckGo.",
+  "continue": "Continue if nothing happens"
+}

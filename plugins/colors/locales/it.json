@@ -2,6 +2,14 @@
   "colors-command": {
     "description": "Genera una palette di cinque colori. Spazio per mescolare, clic per bloccare.",
     "title": "Colori",
-    "hint": "Spazio per mescolare · clic per bloccare · clic hex per copiare"
+    "hint": "Spazio per mescolare · clic per bloccare · clic hex per copiare",
+    "style": "Stile della palette",
+    "palette": "Palette di colori",
+    "copy": "Copia il colore hex",
+    "all": "Tutti",
+    "vibrant": "Vivaci",
+    "pastel": "Pastello",
+    "dark": "Scuri",
+    "neon": "Neon"
   }
 }

@@ -1,0 +1,60 @@
+#app
+  #results-main
+  .results-slot-panel:has([data-ext$="github-slot"])
+  > .results-slot-panel-title {
+  margin: 0 0 var(--s2);
+  padding: 0;
+}
+
+#app #results-main [data-ext$="github-slot"] {
+  h4 {
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+
+  .degoog-strip > div {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s3);
+    inline-size: auto;
+  }
+
+  .gh-card {
+    border-radius: var(--r-s);
+    background: var(--field);
+  }
+
+  .gh-card .degoog-panel--slot-title {
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .gh-card:not(:has(.degoog-image--round)) .degoog-card-link {
+    color: var(--mark);
+  }
+
+  .gh-names small {
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  .gh-avatar {
+    border-radius: var(--r-s);
+  }
+
+  .gh-avatar > span {
+    background: var(--field-2);
+    color: var(--ink-3);
+  }
+
+  .degoog-badge {
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 0.8125rem;
+  }
+
+  .degoog-badge + .degoog-badge {
+    margin-inline-start: var(--s3);
+  }
+}

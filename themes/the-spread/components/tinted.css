@@ -1,0 +1,20 @@
+#app
+  #results-main
+  :is(
+    [data-ext$="tmdb-slot"],
+    [data-ext$="ai-summary"],
+    [data-ext$="define"],
+    [data-ext$="weather"],
+    .results-slot-panel:has([data-ext$="github-slot"])
+  ) {
+  --degoog-tint: var(--tint-2);
+  --degoog-behind: var(--tint);
+  --degoog-quiet: var(--ink-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--s4);
+  border-radius: var(--r);
+  background: var(--tint);
+}

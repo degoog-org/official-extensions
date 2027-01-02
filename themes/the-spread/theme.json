@@ -1,0 +1,50 @@
+{
+  "name": "The Spread",
+  "author": "fccview",
+  "description": "EXPERIMENTAL - Large type and numbered results, with the first one set bigger, like a newspaper spread",
+  "toolkit": 1,
+  "css": "style.css",
+  "html": {
+    "layout": "layout.html",
+    "index": "index.html",
+    "search": "search.html"
+  },
+  "templates": {
+    "result": "templates/result.html"
+  },
+  "settingsSchema": [
+    {
+      "key": "accent",
+      "label": "Colour",
+      "type": "select",
+      "options": ["cherry", "cobalt", "fern", "saffron", "lagoon", "graphite"],
+      "optionLabels": ["Cherry", "Cobalt", "Fern", "Saffron", "Lagoon", "Graphite"],
+      "description": "Used on extension panels and accents. Works in light and dark."
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": "12",
+      "description": "From square to very round, in pixels."
+    },
+    {
+      "key": "textSize",
+      "label": "Text size",
+      "type": "select",
+      "options": ["regular", "small", "large", "larger", "largest"],
+      "optionLabels": ["Regular", "Small", "Large", "Larger", "Largest"],
+      "description": "Scales all text and spacing."
+    }
+  ],
+  "cssVarsFromSettings": {
+    "radius": { "name": "--r", "unit": "px" }
+  },
+  "dataAttrsFromSettings": {
+    "accent": "spread-accent",
+    "textSize": "spread-size"
+  }
+}

@@ -1,0 +1,40 @@
+.app {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.375rem;
+  border-radius: var(--degoog-radius);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.app:hover {
+  background: var(--bg-hover);
+}
+
+.app .icon {
+  border-radius: 0.625rem;
+}
+
+.app .icon > img {
+  object-fit: contain;
+}
+
+.icon b {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,3 +1,13 @@
+/**
+ * @fccview here - this file is deprecated, please don't maintain it.
+ * Sorry for the mess, but I really wanted to make the extension system neater
+ * whilst making sure nothing broke for anyone using the old one
+ * so this is only here for old degoog versions and old themes.
+ *
+ * The one you want is index.jsx
+ *
+ * We plan on removing the old extension system in March 2027, this file goes with it.
+ */
 (function () {
   const apiBaseFromRoot = (root) => String(root?.dataset?.apiBase || "").trim();
   const apiBaseFromScript = () => {
@@ -484,7 +494,10 @@
 
     const testTransport = async () => {
       testBtn.disabled = true;
-      setTestResult("Fetching https://example.com through the transport...", "");
+      setTestResult(
+        "Fetching https://www.iana.org/help/example-domains through the transport...",
+        "",
+      );
       try {
         const res = await fetch(`${apiBase}/ping`, { method: "POST" });
         if (res.status === 401) {
@@ -495,10 +508,10 @@
         if (!res.ok) throw new Error(data?.error || `status ${res.status}`);
         const via = data?.transport ? ` via ${data.transport}` : "";
         if (data?.ok) {
-          setTestResult(`example.com reached${via}.`, "success");
+          setTestResult(`iana.org reached${via}.`, "success");
         } else {
           setTestResult(
-            `example.com failed${via}: ${data?.message || "no reason given"}`,
+            `iana.org failed${via}: ${data?.message || "no reason given"}`,
             "danger",
           );
         }

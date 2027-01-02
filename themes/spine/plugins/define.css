@@ -1,0 +1,14 @@
+[data-ext$="define"] {
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  h3 small {
+    font-size: 0.9375rem;
+  }
+
+  .meaning {
+    margin-block-start: var(--space-4);
+  }
+}

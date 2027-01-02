@@ -1,0 +1,44 @@
+[data-ext$="github-slot"] {
+  h4 {
+    font-size: 0.8125rem;
+    font-weight: 440;
+  }
+
+  .degoog-strip > div {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    inline-size: auto;
+  }
+
+  .gh-card .degoog-card-link {
+    color: var(--text-link);
+  }
+
+  .gh-card:has(.degoog-image--round) .degoog-card-link {
+    color: inherit;
+  }
+
+  .gh-avatar > span {
+    background: var(--bg-hover);
+  }
+
+  .gh-avatar:not(.degoog-image--round) {
+    border-radius: var(--r-small);
+  }
+
+  .gh-desc small {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+  }
+
+  .degoog-badge {
+    padding: 0;
+    background: none;
+    font-size: 0.8125rem;
+    color: var(--text-primary);
+  }
+
+  .degoog-badge + .degoog-badge {
+    margin-inline-start: 0.5rem;
+  }
+}

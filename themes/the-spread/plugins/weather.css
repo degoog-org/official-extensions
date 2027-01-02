@@ -1,0 +1,103 @@
+#app #results-main [data-ext$="weather"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s6);
+
+  > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  > h3 {
+    margin: 0 0 var(--s2);
+    font-size: 1rem;
+    color: var(--mark);
+  }
+
+  .sky {
+    flex: 0 1 auto;
+    gap: var(--s3);
+    margin: 0 0 var(--s4);
+  }
+
+  .sky > i {
+    font-size: 2.5rem;
+  }
+
+  .sky strong {
+    font-size: 2.25rem;
+    font-weight: 750;
+    line-height: 1.1;
+  }
+
+  .sky small {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .degoog-columns {
+    flex: 1 1 26rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2) var(--s3);
+  }
+
+  @container ext (min-width: 26rem) {
+    .degoog-columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .degoog-stat-value {
+    font-size: 0.875rem;
+  }
+
+  h4 {
+    margin: var(--s4) 0 var(--s2);
+    font-size: 0.875rem;
+    color: var(--ink);
+  }
+
+  h4 small {
+    color: var(--ink-2);
+  }
+
+  .week {
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .degoog-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+    margin: 0;
+  }
+
+  .degoog-accordion {
+    margin: 0;
+    border-radius: var(--r);
+    background: var(--tint-2);
+  }
+
+  .degoog-accordion-toggle {
+    min-height: var(--control);
+    padding: 0 var(--s3);
+    border-radius: var(--r);
+    font-size: 0.875rem;
+  }
+
+  .degoog-accordion:is(:hover, [open]) {
+    background: var(--field);
+  }
+
+  .weekday {
+    grid-template-columns: 0.8fr 0.7fr 1.2fr 1fr;
+    white-space: nowrap;
+  }
+
+  .weekday > i {
+    font-size: 1.25rem;
+  }
+}

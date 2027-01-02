@@ -1,0 +1,33 @@
+[data-ext$="engine-stats"] {
+  .es-command {
+    padding: 0;
+  }
+
+  .degoog-columns > .degoog-card {
+    padding: 0;
+    background: none;
+  }
+
+  .degoog-table tbody > tr {
+    background: none;
+  }
+
+  .degoog-table :is(th, td) {
+    padding-inline: var(--space-2);
+    font-size: 0.8125rem;
+  }
+
+  .degoog-table :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .es-foot {
+    margin: 0;
+  }
+}
+
+#results-page
+  .spine-page:has([data-ext$="engine-stats"])
+  > :is(#results-meta, #results-layout) {
+  max-width: none;
+}

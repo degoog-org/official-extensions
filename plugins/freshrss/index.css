@@ -1,0 +1,22 @@
+.read {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .only-phone {
+    display: none;
+  }
+
+  .read {
+    opacity: 0;
+  }
+
+  .article:hover .read,
+  .read:focus-visible {
+    opacity: 1;
+  }
+}

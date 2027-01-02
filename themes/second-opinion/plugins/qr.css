@@ -1,0 +1,16 @@
+[data-ext$="qr"] {
+  figure {
+    align-items: center;
+  }
+
+  img {
+    width: 12rem;
+    height: 12rem;
+    border-radius: var(--r-pic);
+  }
+
+  figcaption {
+    font-size: 0.9375rem;
+    font-weight: 640;
+  }
+}

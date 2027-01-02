@@ -1,0 +1,8 @@
+[data-ext] .settings-num {
+  border-radius: var(--r-in);
+  background: var(--field);
+}
+
+[data-ext] .settings-num-input.degoog-input {
+  background: none;
+}

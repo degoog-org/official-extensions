@@ -5,6 +5,8 @@ export const CATEGORY = "video";
 
 export const TIME_MAP = { hour: "h", day: "d", week: "w", month: "m", year: "y" };
 
+export const SAFE_MAP = { off: "none", moderate: "moderate", on: "heavy" };
+
 export const READY_SELECTOR = "#debug";
 export const ANUBIS_MARKER = 'id="anubis_challenge"';
 

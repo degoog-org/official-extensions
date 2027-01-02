@@ -1,0 +1,78 @@
+#media-preview-panel a.btn {
+  min-height: 2.25rem;
+}
+
+#media-preview-panel .media-preview-header-actions :is(.media-preview-nav, .media-preview-close) {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin-block: -0.375rem;
+}
+
+#media-preview-panel .media-preview-link {
+  position: relative;
+  margin-block: -0.625rem;
+  padding-block: 0.625rem;
+}
+
+:root:root :is(.glance-ai-expand, .glance-ai-sources-toggle) {
+  position: relative;
+}
+
+:root:root :is(.glance-ai-expand, .glance-ai-sources-toggle)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 2.25rem);
+  height: max(100%, 2.375rem);
+  translate: -50% -50%;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  :root:root :is(.uuid-copy, .image-search-command-pick) {
+    min-height: 2.25rem;
+  }
+
+  :root:root
+    :is(
+      .glance-link,
+      .imdb-title-link,
+      .tmdb-accordion-summary,
+      .colors-hex,
+      .history-delete-btn,
+      .es-tab,
+      a.result-title,
+      .home-footer-bottom a,
+      .dyn-row
+    ) {
+    position: relative;
+  }
+
+  :root:root a.dyn-row-title::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
+  }
+
+  :root:root
+    :is(
+      .glance-link,
+      .imdb-title-link,
+      .tmdb-accordion-summary,
+      .colors-hex,
+      .history-delete-btn,
+      .es-tab,
+      a.result-title,
+      .home-footer-bottom a
+    )::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.25rem);
+    height: max(100%, 2.375rem);
+    translate: -50% -50%;
+  }
+}

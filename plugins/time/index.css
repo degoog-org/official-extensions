@@ -1,0 +1,40 @@
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.face {
+  flex: none;
+  width: clamp(5rem, 24cqi, 8.5rem);
+  fill: none;
+  stroke: var(--degoog-quiet);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hand {
+  stroke: var(--text-primary);
+  stroke-width: 4;
+}
+
+.pin {
+  fill: var(--primary);
+  stroke: none;
+}
+
+h3,
+.clock p {
+  margin-block: 0;
+}
+
+.time {
+  font-size: clamp(2.25rem, 11cqi, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.time small {
+  font-size: 0.5em;
+}

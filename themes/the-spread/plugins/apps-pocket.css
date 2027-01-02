@@ -1,0 +1,15 @@
+#app [data-ext$="apps-pocket"] .degoog-popover {
+  .app:is(:hover, :focus-visible) {
+    background: var(--pop-on);
+  }
+
+  .label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

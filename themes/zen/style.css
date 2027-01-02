@@ -23,6 +23,8 @@
 }
 
 :root {
+  --store-card-radius: 16px;
+  --store-control-radius: 12px;
   --bg: #f2f0e3;
   --bg-light: #ebe8d8;
   --bg-hover: #e4e1cf;
@@ -247,6 +249,10 @@ a:hover {
   justify-content: center;
   padding: 20px;
   margin-top: -10vh; 
+}
+
+:root[data-home-cards] #main-home:has(> [data-ext]) {
+  margin-top: 0;
 }
 
 #home-logo {

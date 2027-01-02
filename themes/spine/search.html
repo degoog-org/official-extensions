@@ -1,0 +1,49 @@
+<div id="app">
+  <div id="results-page">
+    <div class="spine">
+      <div class="spine-top">
+        <div class="spine-head">
+          <a href="/" class="results-logo">degoog</a>
+          <div id="results-header"></div>
+        </div>
+        <div class="results-search-bar degoog-search-bar degoog-search-bar--results" id="results-search-bar">
+          <input type="text" class="search-input" id="results-search-input" data-refine="{{t:spine.refine}}" autocomplete="off" dir="auto" aria-label="{{t:nojs.search-label}}" />
+          <div class="ac-dropdown" id="ac-dropdown-results"></div>
+          <div class="spine-bar-row">
+            <div id="search-bar-actions-results" class="search-bar-actions"></div>
+            <button type="button" class="degoog-icon-btn" style="display: none" id="results-search-clear-btn" aria-label="{{t:settings-page.ext-filter.clear}}">
+              <i class="fa-solid fa-times" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="search-submit-btn degoog-icon-btn spine-go" id="results-search-btn" aria-label="{{t:settings-page.server.group-search}}">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="spine-sheet">
+        <div id="results-tabs"></div>
+        <div id="sidebar-col">
+          <div id="slot-above-sidebar"></div>
+          <div id="results-sidebar"></div>
+          <div id="slot-below-sidebar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="spine-page">
+      <div id="results-meta"></div>
+      <div id="slot-full-width-above-results"></div>
+      <div id="results-layout">
+        <div id="results-main">
+          <div id="at-a-glance"></div>
+          <div id="slot-above-results"></div>
+          <div id="results-list"></div>
+          <div id="pagination"></div>
+          <div id="slot-below-results"></div>
+        </div>
+        <div id="media-preview-panel"></div>
+        <div id="image-filters-bar" class="degoog-scrollbar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="img-lightbox"></div>

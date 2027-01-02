@@ -1,0 +1,163 @@
+{
+  "name": "Dynacat",
+  "description": "Pulls widget data from a Dynacat dashboard through its read-only API and shows the widgets you care about on the Degoog home page.",
+  "settings": {
+    "baseUrl": {
+      "label": "Dynacat URL",
+      "description": "Base URL of your Dynacat instance. Its config needs `api.enabled: true`."
+    },
+    "apiToken": {
+      "label": "API token",
+      "description": "Value of `api.token` from the Dynacat config."
+    },
+    "page": {
+      "label": "Default page",
+      "description": "Dynacat page to start from. The page dropdown on the dashboard overrides this once you pick one."
+    },
+    "showOnHome": {
+      "label": "Show on home page",
+      "description": "Render the dashboard under the search bar."
+    },
+    "showOnMobile": {
+      "label": "Show on mobile"
+    },
+    "refreshSeconds": {
+      "label": "Refresh interval (seconds)",
+      "description": "How long degoog caches widget data before asking Dynacat again."
+    },
+    "gateBehindAuth": {
+      "label": "Gate behind auth",
+      "description": "Only people signed in to Settings see the dashboard, on the home page and through the bang, and can change its page or layout."
+    },
+    "username": {
+      "label": "Username",
+      "description": "Only needed for pages restricted with `allowed-users`."
+    },
+    "password": {
+      "label": "Password"
+    }
+  },
+  "options": {
+    "loadPages": "Load pages",
+    "emptyHint": "Enter the Dynacat URL and token, then load the pages.",
+    "page": "{name} ({count} widgets)"
+  },
+  "notices": {
+    "setUrl": "Set the Dynacat URL first.",
+    "noPages": "Dynacat returned no readable pages."
+  },
+  "errors": {
+    "401": "Dynacat rejected the credentials",
+    "404": "Not found, check the API is enabled and the page exists",
+    "429": "Dynacat rate limit reached",
+    "other": "Dynacat responded with {status}",
+    "noPage": "No page given"
+  },
+  "command": {
+    "notConfigured": "Dynacat is not configured. Set the instance URL and token in settings, then pick a page on the home page dashboard.",
+    "noMatch": "No widgets match.",
+    "noMatchFor": "No widgets match \"{query}\".",
+    "unreachable": "Could not reach Dynacat: {reason}"
+  },
+  "board": {
+    "page": "Page",
+    "choosePage": "Choose a page",
+    "refresh": "Refresh",
+    "customize": "Customize",
+    "editing": "Editing",
+    "pickPage": "Pick a Dynacat page to build your dashboard from.",
+    "signInPage": "Sign in to Settings to pick a Dynacat page.",
+    "nothingEditor": "Nothing picked yet. Use Customize to choose widgets.",
+    "nothingVisitor": "Nothing picked yet. Sign in to Settings to choose widgets.",
+    "pickerTitle": "Pick what matters",
+    "pickerHint": "Toggle, resize and reorder the widgets pulled from Dynacat.",
+    "width": "Card width",
+    "up": "Move up",
+    "down": "Move down",
+    "cancel": "Cancel",
+    "save": "Save",
+    "error": "error"
+  },
+  "widget": {
+    "unreachable": "unreachable",
+    "memory": "Memory",
+    "disk": "disk",
+    "uptime": "up {time}",
+    "now": "now",
+    "rain": "rain",
+    "feels": "Feels like {temperature}°",
+    "up": "{count} up",
+    "down": "{count} down",
+    "running": "{count} running",
+    "stopped": "{count} stopped",
+    "points": "{count} points",
+    "comments": "{count} comments",
+    "noServers": "No servers reported.",
+    "noMarkets": "No market data.",
+    "noSites": "No sites configured.",
+    "noContainers": "No containers.",
+    "noPosts": "No posts.",
+    "noItems": "No feed items.",
+    "noVideos": "No videos.",
+    "noReleases": "No releases.",
+    "noWatches": "No watches.",
+    "nothingToShow": "No displayable data.",
+    "noData": "No data returned.",
+    "broken": "Could not render this widget."
+  },
+  "weather": {
+    "0": "Clear sky",
+    "1": "Mainly clear",
+    "2": "Partly cloudy",
+    "3": "Overcast",
+    "45": "Fog",
+    "48": "Rime fog",
+    "51": "Drizzle",
+    "53": "Drizzle",
+    "55": "Drizzle",
+    "56": "Drizzle",
+    "57": "Drizzle",
+    "61": "Rain",
+    "63": "Moderate rain",
+    "65": "Heavy rain",
+    "66": "Freezing rain",
+    "67": "Freezing rain",
+    "71": "Snow",
+    "73": "Moderate snow",
+    "75": "Heavy snow",
+    "77": "Snow grains",
+    "80": "Rain",
+    "81": "Moderate rain",
+    "82": "Heavy rain",
+    "85": "Snow",
+    "86": "Snow",
+    "95": "Thunderstorm",
+    "96": "Thunderstorm",
+    "99": "Thunderstorm"
+  },
+  "api": {
+    "cards": {
+      "summary": "Dashboard widgets",
+      "description": "Widgets of the selected Dynacat page, plus the list of pages. Errors reaching Dynacat come back in the error field with a 200 status.",
+      "force": "Send 1 to skip the cache and ask Dynacat again.",
+      "page": "Slug of the selected page.",
+      "widgets": "Number of widgets on the page.",
+      "body": "What the widget shows, by kind."
+    },
+    "page": {
+      "summary": "Select the dashboard page",
+      "description": "Saves which Dynacat page the home page dashboard and the bang show.",
+      "page": "Slug of the Dynacat page."
+    },
+    "layout": {
+      "summary": "Save the widget layout",
+      "description": "Replaces the saved order, visibility and width of the widgets on a page and makes it the selected page. Widgets left out of the list go back to their default place, visible and single width.",
+      "page": "Slug of the Dynacat page, defaults to the selected page.",
+      "cards": "Widgets in the order to show them."
+    },
+    "saved": {
+      "page": "Slug of the page the change applies to.",
+      "error": "Present when ok is false."
+    }
+  }
+}

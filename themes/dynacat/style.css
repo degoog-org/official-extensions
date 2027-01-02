@@ -10,6 +10,8 @@
   --degoog-search-bar-radius: 5px;
 
   --dc-radius: 5px;
+  --store-card-radius: var(--dc-radius);
+  --store-control-radius: var(--dc-radius);
   --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas,
     "Liberation Mono", Menlo, monospace;
 }
@@ -43,6 +45,7 @@
   --search-bar-bg: #17171c;
   --search-bar-bg-hover: #1e1e24;
   --btn-bg: #1e1e24;
+  --dc-field: #28282f;
 
   --overlay-bg: rgba(10, 10, 13, 0.72);
   --white: #f4f4f7;
@@ -50,6 +53,7 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
+    --dc-field: initial;
     --dc-accent: #852eb8;
     --dc-accent-hover: #70279b;
     --dc-accent-rgb: 133, 46, 184;
@@ -85,6 +89,7 @@
 }
 
 [data-theme="light"] {
+  --dc-field: initial;
   --dc-accent: #852eb8;
   --dc-accent-hover: #70279b;
   --dc-accent-rgb: 133, 46, 184;
@@ -206,6 +211,14 @@ body *:not(i):not(svg):not(path):not(.fa):not([class*="fa-"]) {
 
 .degoog-input {
   outline: none !important;
+}
+
+[data-ext] :is(.degoog-input:not(.settings-num-input), .settings-num) {
+  background: var(--dc-field, var(--degoog-tint));
+}
+
+[data-ext] .degoog-range {
+  --degoog-tint: var(--dc-field, inherit);
 }
 
 .degoog-search-bar .degoog-input,

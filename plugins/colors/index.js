@@ -1,55 +1,11 @@
 /**
- * @fccview here!
- * This is something I toyed with years ago when i first saw the "coolors" website.
- * I recently resurfaced and cloned my old codepen: https://codepen.io/riofriz/pen/PwzEYqX and
- * decided to bring it into degoog for the fun of it.
- * 
- * Hope you like my take on the tool!
+ * @fccview here - this file is deprecated, please don't maintain it.
+ * Sorry for the mess, but I really wanted to make the extension system neater
+ * whilst making sure nothing broke for anyone using the old one
+ * so this is only here for old degoog versions and old themes.
+ *
+ * The one you want is index.jsx
+ *
+ * We plan on removing the old extension system in March 2027, this file goes with it.
  */
-
-let template = "";
-
-const _esc = (s) => {
-  if (typeof s !== "string") return "";
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-};
-
-const _encodeSeeds = (args) => {
-  const tokens = args.trim().split(/\s+/).filter(Boolean);
-  if (!tokens.length) return "";
-  return tokens.map((t) => encodeURIComponent(t)).join("|");
-};
-
-export default {
-  isClientExposed: false,
-  name: "Colors",
-  description: "Generate a five-color palette. Space to shuffle, click to lock.",
-  trigger: "colors",
-  aliases: ["coolors", "palette", "colour", "colours"],
-  naturalLanguagePhrases: [
-    "color palette",
-    "colour palette",
-    "generate colors",
-    "random palette",
-    "coolors",
-  ],
-
-  settingsSchema: [],
-
-  init(ctx) {
-    template = ctx.template;
-  },
-
-  execute(args) {
-    const seeds = _encodeSeeds(args);
-    const html = template.replace("{{seeds}}", _esc(seeds));
-    return {
-      title: "Colors",
-      html,
-    };
-  },
-};
+export { default } from "./deprecated/index.ts";

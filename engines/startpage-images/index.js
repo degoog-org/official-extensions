@@ -26,7 +26,7 @@ export default class StartpageImagesEngine {
   challenges = ["anubis"];
   name = "Startpage Images";
   bangShortcut = "spi";
-  safeSearch = "off";
+  safeSearch = "moderate";
 
   settingsSchema = SETTINGS_SCHEMA;
 
@@ -36,8 +36,7 @@ export default class StartpageImagesEngine {
 
   _resolveSafe(context) {
     const nsfw = context?.imageFilter?.nsfw;
-    if (nsfw === "on" || nsfw === "moderate") return "on";
-    if (nsfw === "off") return "off";
+    if (nsfw === "on" || nsfw === "moderate" || nsfw === "off") return nsfw;
     return this.safeSearch;
   }
 

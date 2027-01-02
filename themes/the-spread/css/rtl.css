@@ -1,0 +1,117 @@
+[dir="rtl"] #app :is(code, pre, .help-trigger, .colors-hex, .gh-slot-user-login, .gh-slot-repo-name, .gh-slot-repo-lang, .weather-value, .weather-hour-temp, .weather-hour-precip, .weather-day-temps, .math-calc-expr, .math-calc-result, .math-calc-keys, .define-phonetic, td:has(> .es-muted)) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] #app :is(.glance-ai-rail-tags, .related-search-link, .gh-slot-user-name, .gh-slot-user-stats span, .weather-week-heading, .define-list li, .command-result p, .es-foot, .gh-slot-desc:not([dir]), .fourplay-hero-text, .ac-item-text, #search-input, #results-search-input, .result-title:not(:has(> bdi))),
+[dir="rtl"] body.settings-page-body .settings-row-desc {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir="rtl"] #app :is(.gh-slot-repo-name, .gh-slot-user-login, .gh-slot-repo-lang, .math-calc-expr, .math-calc-result, .define-phonetic, .password-value code, td:has(> .es-muted)) {
+  text-align: right;
+}
+
+[dir="rtl"] #app :is(#results-page, #main-home) :is(.result-title, .result-snippet, .result-cite, .home-feed-card-title, .glance-ai-rail-title, .gh-slot-desc)[dir="ltr"] {
+  text-align: right;
+}
+
+[dir="rtl"] #app #results-list .result-actions {
+  margin-left: 0;
+}
+
+[dir="rtl"] #app #results-main .history-delete-btn {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] #app #results-main .colors-toolbar {
+  padding-left: 1rem;
+  padding-right: 0;
+}
+
+[dir="rtl"] #app #results-main .define-list {
+  margin-left: 0;
+  margin-right: 1rem;
+  padding-left: 0;
+  padding-right: 0.5rem;
+}
+
+[dir="rtl"] #app #results-page .imdb-cast-strip {
+  padding-right: 0;
+}
+
+[dir="rtl"] #app .help-search-wrap .search-icon {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+[dir="rtl"] #app :is(#results-page, #main-home) .spread-cut::before {
+  content: "";
+  float: right;
+  width: 1.1em;
+  height: calc(var(--spread-lines) * 1lh);
+  shape-outside: inset(calc((var(--spread-lines) - 1) * 1lh) 0 0 0);
+}
+
+[dir="rtl"] #app #results-main .weather-week-hint {
+  margin-right: 0;
+  margin-left: 0.4rem;
+}
+
+[dir="rtl"] #app .dyn-root .dyn-weather-text > * {
+  text-align: right;
+}
+
+[dir="rtl"] #app #results-page #results-list .result-snippet[dir="ltr"] .result-date {
+  float: right;
+  direction: rtl;
+  margin-right: 0;
+  margin-left: 0.45em;
+}
+
+[dir="rtl"] #app #results-page #results-list .result-snippet.spread-cut .result-date {
+  margin-right: -1.1em;
+}
+
+@media (max-width: 499px) {
+  [dir="rtl"] #app #results-main .colors-command .box .colors-hex {
+    text-align: right;
+  }
+}
+
+[dir="rtl"] #app #results-list .result-actions-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] #app :is(.fourplay-tile-label, .fourplay-tile-value, .fourplay-tile-sub, .fourplay-session-origin, .fourplay-session-meta, .fourplay-modal-note, .fourplay-title, .fourplay-subtitle, .dyn-picker-title, .dyn-picker-hint, .dyn-pick-title, .dyn-pick-type) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir="rtl"] #app :is(.fourplay-tile-value, .fourplay-section-head [data-show-tagalong]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] #app :is(.fourplay-session-state, .fourplay-route, .fourplay-test-result),
+[dir="rtl"] :is(#confirm-modal, #result-prompt) :is(.ext-modal-title, .ext-modal-desc, .ext-modal-body) {
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] #app .fourplay-test-result,
+[dir="rtl"] :is(#confirm-modal, #result-prompt) :is(.ext-modal-title, .ext-modal-desc, .ext-modal-body) {
+  text-align: right;
+}
+
+[dir="rtl"] #app .fourplay-section-head :is([data-show-tagalong], [data-clear-captchas]) {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] #app .fourplay-footer {
+  direction: ltr;
+  text-align: right;
+}

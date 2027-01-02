@@ -1,0 +1,72 @@
+@import url("css/tokens.css");
+@import url("css/header.css");
+@import url("css/tabs.css");
+@import url("css/results.css");
+@import url("css/panels.css");
+@import url("css/sidebar.css");
+@import url("css/home.css");
+@import url("css/media.css");
+@import url("css/picture.css");
+@import url("css/taps.css");
+@import url("css/signed.css");
+@import url("css/rtl.css");
+@import url("css/corners.css");
+@import url("css/settings.css");
+@import url("css/motion.css");
+@import url("css/suggest.css");
+@import url("css/focus.css");
+@import url("components/card.css");
+@import url("components/header-tools.css");
+@import url("components/input.css");
+@import url("components/popover.css");
+@import url("components/result.css");
+@import url("components/slots.css");
+@import url("components/tabs.css");
+@import url("components/tinted.css");
+@import url("plugins/4play-status.css");
+@import url("plugins/ai-summary.css");
+@import url("plugins/apps-pocket.css");
+@import url("plugins/colors.css");
+@import url("plugins/define.css");
+@import url("plugins/dynacat.css");
+@import url("plugins/engine-stats.css");
+@import url("plugins/github-slot.css");
+@import url("plugins/math-slot.css");
+@import url("plugins/password.css");
+@import url("plugins/qr.css");
+@import url("plugins/rss.css");
+@import url("plugins/theme-picker.css");
+@import url("plugins/tmdb-slot.css");
+@import url("plugins/weather.css");
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/MonaSansVF[wdth,opsz,wght].woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spread Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 89%;
+}
+
+@font-face {
+  font-family: "Spread Arabic";
+  src: url("fonts/notosansarabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Spread Hebrew";
+  src: url("fonts/notosanshebrew.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0591-05F4, U+FB1D-FB4F;
+}

@@ -3,6 +3,8 @@ export const BASE_URL = "https://www.startpage.com";
 export const SEARCH_URL = `${BASE_URL}/sp/search`;
 export const CATEGORY = "pics";
 
+export const SAFE_MAP = { off: "none", moderate: "moderate", on: "heavy" };
+
 export const READY_SELECTOR = "#debug";
 export const ANUBIS_MARKER = 'id="anubis_challenge"';
 

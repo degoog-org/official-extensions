@@ -1,0 +1,25 @@
+#results-page #results-list > .command-result[data-ext] {
+  --degoog-tint: var(--bg);
+  --degoog-behind: var(--bg-light);
+  padding: var(--pad);
+
+  &:is(
+    :has(> .degoog-result),
+    [data-ext$="search-history"],
+    [data-ext$="theme-picker"],
+    [data-ext$="apps-pocket"],
+    [data-ext$="voice-search"]
+  ) {
+    --degoog-tint: var(--bg-light);
+    --degoog-behind: var(--bg);
+    padding: 0 var(--pad);
+    background: none;
+  }
+}
+
+:where(#results-list > .command-result[data-ext]) .degoog-card {
+  --degoog-tint: var(--bg-light);
+  --degoog-behind: var(--bg);
+  background: var(--bg);
+  box-shadow: none;
+}

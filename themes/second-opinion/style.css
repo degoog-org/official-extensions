@@ -1,0 +1,265 @@
+@import url("css/settings.css");
+@import url("components/accordion.css");
+@import url("components/card.css");
+@import url("components/header-tools.css");
+@import url("components/number.css");
+@import url("components/popover.css");
+@import url("components/result.css");
+@import url("components/tabs.css");
+@import url("plugins/4play-status.css");
+@import url("plugins/ai-summary.css");
+@import url("plugins/apps-pocket.css");
+@import url("plugins/colors.css");
+@import url("plugins/define.css");
+@import url("plugins/engine-stats.css");
+@import url("plugins/github-slot.css");
+@import url("plugins/math-slot.css");
+@import url("plugins/password.css");
+@import url("plugins/qr.css");
+@import url("plugins/rss.css");
+@import url("plugins/theme-picker.css");
+@import url("plugins/time.css");
+@import url("plugins/tmdb-slot.css");
+@import url("plugins/weather.css");
+
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/arrow.ttf") format("truetype");
+  font-weight: 200 800;
+  unicode-range: U+2197;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/noto-sans-arabic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/noto-sans-hebrew.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+
+:root {
+  color-scheme: light dark;
+  --icon-tone: 0.62;
+  --bg: light-dark(#e9edf0, #2b2f34);
+  --bg-light: light-dark(#ffffff, #3a4047);
+  --bg-hover: light-dark(#d9dfe4, #49515a);
+  --border: light-dark(#c3cbd2, #59616b);
+  --border-light: light-dark(#d9dfe4, #49515a);
+  --text-primary: light-dark(#1d2126, #f1f3f5);
+  --text-secondary: light-dark(#4f5761, #c5cbd2);
+  --danger: light-dark(#b3261e, #ffb3ab);
+  --warning: light-dark(#8a5a00, #f3cc78);
+  --success: light-dark(#1b6b3a, #93dbab);
+  --empty: light-dark(#c3cbd2, #59616b);
+  --shade: light-dark(rgba(20, 26, 32, 0.18), rgba(0, 0, 0, 0.45));
+  --field: light-dark(#dfe5e9, #23272b);
+  --pop: light-dark(#ffffff, #424952);
+  --pop-hover: light-dark(#e9edf0, #525b65);
+  --pop-shadow: 0 0 0 1px var(--border), 0 0.75rem 2.5rem var(--shade);
+  --overlay-bg: light-dark(rgba(20, 26, 32, 0.45), rgba(0, 0, 0, 0.6));
+
+  --accent: light-dark(#1747c9, #abc5ff);
+  --on-accent: light-dark(#ffffff, #152a63);
+  --deep: light-dark(#1747c9, #2a4eae);
+  --primary-rgb: 90, 130, 225;
+
+  --primary: var(--accent);
+  --primary-hover: color-mix(in srgb, var(--accent) 86%, var(--text-primary));
+  --brand-blue: var(--accent);
+  --brand-yellow: var(--warning);
+  --white: var(--on-accent);
+  --text-link: var(--accent);
+  --text-link-visited: var(--accent);
+  --text-cite: var(--text-primary);
+  --text-snippet: var(--text-primary);
+  --btn-bg: var(--bg-light);
+  --btn-text: var(--text-primary);
+  --search-bar-bg: var(--bg-light);
+  --search-bar-bg-hover: var(--bg-light);
+  --modal-footer: var(--bg-light);
+
+  --r: 8px;
+  --r-in: calc(var(--r) * 0.65);
+  --r-pic: min(var(--r), 1rem);
+  --r-small: min(var(--r), 0.25rem);
+  --degoog-search-bar-radius: var(--r);
+  --radius-md: var(--r-in);
+  --store-card-radius: var(--r);
+  --store-control-radius: var(--r-in);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --icon-tone: 1.48; }
+}
+
+html[data-theme="light"] { color-scheme: light; --icon-tone: 0.62; }
+html[data-theme="dark"] { color-scheme: dark; --icon-tone: 1.48; }
+
+html[data-accent="green"] {
+  --accent: light-dark(#0b6638, #8fdfae);
+  --on-accent: light-dark(#ffffff, #0c3a20);
+  --deep: light-dark(#0b6638, #1a6b40);
+  --primary-rgb: 60, 160, 105;
+}
+
+html[data-accent="teal"] {
+  --accent: light-dark(#00646e, #80dde6);
+  --on-accent: light-dark(#ffffff, #063a40);
+  --deep: light-dark(#00646e, #0d6771);
+  --primary-rgb: 40, 150, 162;
+}
+
+html[data-accent="cherry"] {
+  --accent: light-dark(#b51243, #ffb3c4);
+  --on-accent: light-dark(#ffffff, #5c0a24);
+  --deep: light-dark(#b51243, #a02249);
+  --primary-rgb: 214, 80, 120;
+}
+
+html[data-accent="plum"] {
+  --accent: light-dark(#7f2a86, #eeb7f2);
+  --on-accent: light-dark(#ffffff, #47124c);
+  --deep: light-dark(#7f2a86, #803a87);
+  --primary-rgb: 170, 90, 178;
+}
+
+html[data-accent="graphite"] {
+  --accent: light-dark(#1d2126, #f1f3f5);
+  --on-accent: light-dark(#ffffff, #1d2126);
+  --deep: light-dark(#1d2126, #5a626b);
+  --primary-rgb: 125, 135, 146;
+}
+
+
+html[data-size="small"] { font-size: 87.5%; }
+html[data-size="large"] { font-size: 115%; }
+html[data-size="huge"] { font-size: 130%; }
+
+* {
+  font-family: "Atkinson Hyperlegible Next", "Helvetica Neue", "Noto Sans", sans-serif;
+}
+
+code,
+pre,
+kbd,
+samp,
+:is(code, pre) * {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: rgba(var(--primary-rgb), 0.35);
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--accent);
+  outline-offset: 0.1875rem;
+}
+
+:is(a, button, summary, [tabindex], [role="button"]):not(input, textarea):focus-visible { outline: 0.1875rem solid var(--ring, var(--accent)) !important; }
+
+:is(.settings-nav-item, .filter-tab, .help-tab, .weather-week-row, .colors-style, .tools-field-toggle):focus-visible { outline-offset: -0.1875rem !important; }
+
+:is(.home-feed-card, .imdb-cast-card, .image-card)[class]:focus-visible { outline: 0 !important; }
+:is(.home-feed-card, .imdb-cast-card, .image-card):focus-visible :is(.home-feed-card-img, .home-feed-card-favicon-wrap, .imdb-cast-photo-wrap, .image-thumb-wrap) { outline: 0.25rem solid var(--accent); outline-offset: -0.25rem; }
+:is(.home-feed-card, .imdb-cast-card, .image-card):focus-visible :is(.home-feed-card-title, .imdb-cast-name, .image-title) { text-decoration: underline; text-underline-offset: 0.1875rem; }
+
+:is(.results-tab, .tmdb-tab-btn, .so-engine, .result-title, .glance-link, .related-search-link, .glance-ai-expand, .tools-toggle, .engine-retry-link, .imdb-title-link, .settings-page-back, .glance-ai-sources-toggle):focus-visible { border-radius: var(--r-small); }
+:where(a, button, summary, [tabindex], [role="button"]):focus-visible { border-radius: var(--r-small); }
+.tmdb-tab-btn[class]:focus-visible { outline-offset: 0.1875rem !important; }
+
+.settings-page-back[class]:focus-visible { outline-offset: 0.25rem !important; }
+.settings-accordion-button[class]:focus-visible { outline: 0 !important; }
+.settings-accordion-toggle[class]:has(.settings-accordion-button:focus-visible) { outline: 0.1875rem solid var(--accent); outline-offset: -0.1875rem; }
+
+.store-card-meta { overflow: clip; overflow-clip-margin: 0.375rem; }
+
+.degoog-panel,
+.degoog-dropdown {
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: none;
+}
+
+.degoog-dropdown {
+  background: var(--pop);
+  box-shadow: var(--pop-shadow);
+  padding: 0.375rem;
+}
+
+.degoog-menu-item {
+  border-radius: var(--r-in);
+  font-size: 0.9375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  text-align: start;
+}
+
+.degoog-menu-item:is(:hover, :focus) {
+  background: var(--pop-hover);
+}
+
+.degoog-menu-item--option.active {
+  font-weight: 640;
+}
+
+.degoog-menu-item--option.active::before {
+  order: 3;
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+.degoog-btn {
+  border-radius: var(--r-in);
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+
+.degoog-btn--primary,
+.degoog-btn--primary:hover {
+  color: var(--on-accent);
+}
+
+.degoog-input,
+select.degoog-input {
+  min-height: 2.75rem;
+  border: 0;
+  background-color: var(--field);
+  border-radius: var(--r-in);
+}
+
+.degoog-badge {
+  border-radius: var(--r-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

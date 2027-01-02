@@ -38,6 +38,17 @@
         "placeholder": "thumbnail",
         "description": "Campo per l'immagine di anteprima (opzionale)"
       }
+    },
+    "messages": {
+      "notConfiguredBefore": "Meilisearch non è configurato. Vai in",
+      "settingsLink": "Impostazioni -> Plugin",
+      "notConfiguredAfter": "per impostare l'URL e gli indici di Meilisearch.",
+      "usage": "Uso:",
+      "indexes": "Indici:",
+      "noResults": "Nessun risultato per \"{term}\"",
+      "failed": "Impossibile connettersi a Meilisearch. Controlla la configurazione.",
+      "results": "Meilisearch: {term}, {count} risultati",
+      "page": ", pagina {page} di {pages}"
     }
   }
 }

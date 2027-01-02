@@ -1,3 +1,13 @@
+/**
+ * @fccview here - this file is deprecated, please don't maintain it.
+ * Sorry for the mess, but I really wanted to make the extension system neater
+ * whilst making sure nothing broke for anyone using the old one
+ * so this is only here for old degoog versions and old themes.
+ *
+ * The one you want is index.jsx
+ *
+ * We plan on removing the old extension system in March 2027, this file goes with it.
+ */
 (function () {
   const glanceEl = document.getElementById("at-a-glance");
   if (!glanceEl) return;
@@ -7,8 +17,9 @@
   const CHAT_URL = `${API_BASE}/chat`;
   const ANIMATIONS_URL = `${API_BASE}/animations.js`;
   const MAX_SOURCES = 6;
-  const CITE_GROUP = "\\[[ \\t]*N?\\d+(?:[,\\s]*N?\\d+)*[ \\t]*\\]";
+  const CITE_GROUP = "(?:\\[[ \\t]*N?\\d+(?:(?:[,\\s]+N?|N)\\d+)*[ \\t]*\\]|【[ \\t]*\\d+(?:[,\\s]+\\d+)*[ \\t]*(?:†[^【】\\n]*)?】)";
   const CITE_RUN_RE = new RegExp(`${CITE_GROUP}(?:[ \\t]*,?[ \\t]*${CITE_GROUP})*`, "g");
+  const citeNumbers = (run) => run.replace(/†[^】]*/g, "").match(/\d+/g) || [];
   const HIGHLIGHT_MAX = 200;
   const HIGHLIGHT_RE = /==([^=]+)==/g;
   const STRAY_CITE_RE = /(^|[^\w\]])[ \t]*\[(?:N|S\d+)\][ \t]*(?=(.?))/gm;
@@ -159,7 +170,7 @@
   const injectCites = (text) => {
     if (!sources.length) return text;
     return shelterCode(text, (safe) => safe.replace(CITE_RUN_RE, (run) => {
-      const picked = pickSrcs(run.match(/\d+/g) || []);
+      const picked = pickSrcs(citeNumbers(run));
       return picked.length ? citeChip(picked) : run;
     }));
   };
@@ -396,7 +407,7 @@
   const sitesLabel = (n) =>
     n === 1 ? t("ai-summary-slot.site", { n }) : t("ai-summary-slot.sites", { n });
 
-  const citedIn = (text) => new Set((text.match(CITE_RUN_RE) || []).flatMap((run) => run.match(/\d+/g) || []).map(Number));
+  const citedIn = (text) => new Set((text.match(CITE_RUN_RE) || []).flatMap(citeNumbers).map(Number));
 
   const sumCount = (list) => list.reduce((n, r) => n + (Number(r.count) || 0), 0);
 
@@ -603,6 +614,11 @@
     const { signal } = wiring;
     expandBtn?.addEventListener("click", () => applyExpand(true, true), { signal });
     collapseBtn?.addEventListener("click", () => applyExpand(false), { signal });
+    bodyEl?.addEventListener("focusin", ({ target: focused }) => {
+      if (!bodyEl.classList.contains("glance-ai-body--clamped") || !focused.matches(":focus-visible")) return;
+      applyExpand(true);
+      bodyEl.scrollTop = 0;
+    }, { signal });
     robot?.addEventListener("click", () => {
       if (target.dataset.state !== "done") return;
       if (squashed) return applyExpand(true);
@@ -815,15 +831,15 @@
   glanceEl.addEventListener("error", dropBrokenIcon, true);
   popEl.addEventListener("error", dropBrokenIcon, true);
 
-  glanceEl.addEventListener("mouseover", (e) => {
-    if (pinnedCite) return;
+  glanceEl.addEventListener("pointerover", (e) => {
+    if (pinnedCite || e.pointerType === "touch") return;
     const cite = e.target.closest(".glance-ai-cite");
     if (cite) openPop(cite, false);
     else if (!popEl.contains(e.target)) closePop();
   });
 
-  glanceEl.addEventListener("mouseout", (e) => {
-    if (pinnedCite) return;
+  glanceEl.addEventListener("pointerout", (e) => {
+    if (pinnedCite || e.pointerType === "touch") return;
     const cite = e.target.closest(".glance-ai-cite");
     if (!cite || cite.contains(e.relatedTarget)) return;
     closePop();

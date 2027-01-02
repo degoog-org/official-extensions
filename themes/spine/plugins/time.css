@@ -1,0 +1,10 @@
+[data-ext$="time"] {
+  h3 {
+    font-size: 0.9375rem;
+  }
+
+  .time {
+    font-size: 2.25rem;
+    font-weight: 700;
+  }
+}

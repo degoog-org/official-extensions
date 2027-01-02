@@ -19,6 +19,8 @@
 
 :root,
 [data-theme="dark"] {
+  --store-card-radius: 12px;
+  --store-control-radius: 8px;
   --bg: #1a1a24;
   --bg-light: #252532;
   --bg-hover: #353548;

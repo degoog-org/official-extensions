@@ -1,0 +1,18 @@
+{
+  "theme-picker-command": {
+    "name": "Selettore temi",
+    "description": "Aggiunge un'icona tavolozza accanto a quella delle impostazioni. Apre una finestra con l'anteprima di ogni tema installato, e cliccandone uno lo usi in questo browser.",
+    "command": {
+      "title": "Temi",
+      "open": "Scegli un tema"
+    },
+    "script": {
+      "title": "Temi",
+      "hint": "Cambia il tema solo in questo browser.",
+      "close": "Chiudi",
+      "default": "Predefinito",
+      "active": "In uso",
+      "failed": "Impossibile caricare i temi."
+    }
+  }
+}

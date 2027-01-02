@@ -1,0 +1,124 @@
+{
+  "title": "Store della community",
+  "unreachable": "L'elenco delle estensioni non è raggiungibile. Riprova tra un minuto.",
+  "all": "Tutte",
+  "kindsLabel": "Tipo di estensione",
+  "kinds": {
+    "plugin": "Plugin",
+    "theme": "Temi",
+    "engine": "Motori",
+    "transport": "Trasporti",
+    "autocomplete": "Suggerimenti",
+    "favicon": "Favicon",
+    "shortcut": "Scorciatoie"
+  },
+  "kind": {
+    "plugin": "Plugin",
+    "theme": "Tema",
+    "engine": "Motore",
+    "transport": "Trasporto",
+    "autocomplete": "Suggerimenti",
+    "favicon": "Favicon",
+    "shortcut": "Scorciatoia"
+  },
+  "types": {
+    "command": "Bang",
+    "slot": "Pannello",
+    "search-result-tab": "Scheda dei risultati",
+    "searchBar": "Barra di ricerca",
+    "interceptor": "Intercettore",
+    "web": "Web",
+    "images": "Immagini",
+    "videos": "Video",
+    "news": "Notizie",
+    "file": "File",
+    "maps": "Mappe",
+    "code": "Codice",
+    "podcasts": "Podcast"
+  },
+  "sorts": {
+    "newest": "Prima le nuove",
+    "added": "Aggiunte di recente",
+    "updated": "Aggiornate di recente",
+    "name": "Per nome"
+  },
+  "searchHint": "Cerca estensioni",
+  "searchLabel": "Cerca tra le estensioni della community",
+  "typeLabel": "Tipo",
+  "anyType": "Ogni tipo",
+  "storeLabel": "Store",
+  "anyStore": "Tutti gli store",
+  "sortLabel": "Ordine",
+  "addedAgo": "Aggiunta {when}",
+  "updatedAgo": "Aggiornata {when}",
+  "oneExtension": "{count} estensione",
+  "manyExtensions": "{count} estensioni",
+  "by": "Di {name}",
+  "none": "Qui non c'è niente. Prova un altro tipo o un altro store.",
+  "noneFor": "Nessun risultato per \"{words}\".",
+  "more": "Mostra altre",
+  "gone": "Questa estensione non è più nell'elenco della community.",
+  "shotOf": "Schermata di {name}",
+  "shotNumber": "Schermata {number}",
+  "source": "Sorgente",
+  "facts": {
+    "author": "Autore",
+    "version": "Versione",
+    "kind": "Tipo",
+    "added": "Aggiunta",
+    "updated": "Aggiornata",
+    "needs": "Richiede",
+    "keys": "Tasti",
+    "brings": "Installa anche da",
+    "store": "Store",
+    "path": "Cartella"
+  },
+  "install": "Installa",
+  "installNamed": "Installa {name}",
+  "update": "Aggiorna",
+  "remove": "Rimuovi",
+  "busy": {
+    "install": "Installo",
+    "update": "Aggiorno",
+    "remove": "Rimuovo"
+  },
+  "ask": {
+    "install": "Aggiungere questo store e installare {name}?",
+    "confirm": "Aggiungi e installa",
+    "others": "Porta con sé anche:",
+    "remove": "Rimuovere {name}?",
+    "settings": "Si cancellano anche le sue impostazioni."
+  },
+  "failed": {
+    "install": "Non è stato possibile installare {name}. {reason}",
+    "update": "Non è stato possibile aggiornare {name}. {reason}",
+    "remove": "Non è stato possibile rimuovere {name}. {reason}",
+    "notThere": "{name} non è più nel suo store.",
+    "signedOut": "La sessione è scaduta. Accedi di nuovo alle Impostazioni, poi riprova."
+  },
+  "filters": "Filtri",
+  "findStore": "Cerca uno store",
+  "noStore": "Nessuno store per \"{words}\".",
+  "picked": "{count} scelti",
+  "clear": "Azzera",
+  "newsTitle": "Nuove e aggiornate",
+  "showAll": "Vedi tutte",
+  "showAllOf": "Vedi tutte ({count})",
+  "typeBy": "{type} di {name}",
+  "updateNamed": "Aggiorna {name}",
+  "removeNamed": "Rimuovi {name}",
+  "api": {
+    "shelves": {
+      "summary": "Cerca tra le estensioni della community",
+      "asked": "Cosa cercare, scritto come dopo !community, per esempio \"themes sort:added dark\""
+    },
+    "page": {
+      "summary": "Un'estensione con il suo README",
+      "id": "L'indirizzo dell'estensione, per esempio \"codeberg.org/owner/store/plugins/name\""
+    },
+    "news": {
+      "summary": "L'estensione più recente di ogni store"
+    }
+  },
+  "homeTitle": "Estensioni nuove e aggiornate"
+}

@@ -1,0 +1,7 @@
+{
+  "highlight-terms-command": {
+    "name": "Highlight Terms",
+    "description": "Wraps query-matching words in <strong> on result titles and snippets.",
+    "about": "Query terms are automatically highlighted in result titles and snippets on every search page."
+  }
+}

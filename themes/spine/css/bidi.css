@@ -1,0 +1,151 @@
+[dir="rtl"]
+  :is(
+    .colors-hex,
+    .gh-slot-repo-name,
+    .gh-slot-user-name,
+    .gh-slot-user-login,
+    .gh-slot-user-stats > *,
+    .gh-slot-stars,
+    .password-value code,
+    .uuid-value,
+    .weather-temp,
+    .weather-value,
+    .weather-week-heading,
+    .weather-hour-temp,
+    .weather-hour-precip,
+    .es-table td,
+    .dyn-weather-temp,
+    .dyn-row-value,
+    .dyn-row-side,
+    .help-trigger,
+    .define-phonetic,
+    .define-list li,
+    .password-hint,
+    .es-foot,
+    .apps-pocket-bang,
+    .fourplay-hero-text,
+    .fourplay-subtitle,
+    .fourplay-tile-value,
+    .fourplay-tile-sub,
+    .fourplay-section-title,
+    .fourplay-session-origin,
+    .fourplay-session-meta,
+    .fourplay-session-state,
+    .fourplay-route,
+    .fourplay-btn,
+    .fourplay-footer,
+    .fourplay-modal-note,
+    .fourplay-test-result,
+    .image-search-command p
+  ) {
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"]
+  :is(
+    .gh-slot-repo-name,
+    .gh-slot-user-name,
+    .gh-slot-user-login,
+    .uuid-value,
+    .weather-temp,
+    .weather-week-heading,
+    .es-table td,
+    .define-phonetic,
+    .define-list li,
+    .password-hint,
+    .es-foot,
+    .apps-pocket-bang,
+    .fourplay-subtitle,
+    .fourplay-tile-value,
+    .fourplay-tile-sub,
+    .fourplay-session-origin,
+    .fourplay-session-meta,
+    .fourplay-footer,
+    .fourplay-modal-note,
+    .fourplay-test-result
+  ) {
+  text-align: right;
+}
+
+[dir="rtl"] :is(.math-calc-keys, .math-calc-screen) {
+  direction: ltr;
+}
+
+:root[dir="rtl"] #results-page .math-calc :is(.math-calc-expr, .math-calc-result) {
+  text-align: right;
+}
+
+:root[dir="rtl"] #results-page .help-search-wrap > .search-icon {
+  margin-inline: 0 0.75rem;
+}
+
+:root[dir="rtl"]
+  :is(
+    .gh-slot-result .gh-slot-desc,
+    #at-a-glance .glance-ai .glance-ai-rail-title,
+    #results-page .tmdb-season-overview,
+    #results-list[data-plugin] .result-item:not([data-result-url]) .result-snippet
+  ) {
+  direction: ltr;
+  text-align: right;
+}
+
+:root[dir="rtl"]
+  :is(
+    .gh-slot-result .gh-slot-desc,
+    #at-a-glance .glance-ai .glance-ai-rail-title,
+    #results-page .tmdb-season-overview,
+    #results-list[data-plugin] .result-item:not([data-result-url]) .result-snippet
+  )[data-cut]::before {
+  content: "";
+  float: right;
+  width: 1.1em;
+  height: 2lh;
+  shape-outside: inset(1lh 0 0 0);
+}
+
+:root[dir="rtl"] #results-page .tmdb-season-overview[data-cut]::before {
+  height: 3lh;
+  shape-outside: inset(2lh 0 0 0);
+}
+
+:root[dir="rtl"] #results-list[data-plugin] .result-snippet .result-date {
+  float: right;
+  margin: 0 0 0 10px;
+  direction: rtl;
+}
+
+:root[dir="rtl"] #results-list[data-plugin] .result-snippet[data-cut] .result-date {
+  margin-right: -1.1em;
+}
+
+@media (max-width: 479px) {
+  :root[dir="rtl"] #results-list[data-plugin] .result-item:not([data-result-url]) .result-snippet[data-cut]::before {
+    height: 3lh;
+    shape-outside: inset(2lh 0 0 0);
+  }
+}
+
+[dir="rtl"] #results-page .search-history-result .history-delete-btn {
+  margin-inline: auto 0;
+}
+
+[dir="rtl"] #results-page :is(.weather-day-precip i, .glance-ai .fa-robot) {
+  margin-inline: 0 0.2rem;
+}
+
+[dir="rtl"] #results-page .weather-result .weather-hourly-scroll {
+  margin-inline: 0 -4px;
+}
+
+[dir="rtl"] #results-page .weather-result .weather-hourly-strip {
+  padding-inline: 0 4px;
+}
+
+[dir="rtl"] #results-page .colors-command .colors-toolbar {
+  padding-inline: 0 1rem;
+}
+
+[dir="rtl"] #results-page .define-list {
+  margin-inline: 1rem 0;
+}

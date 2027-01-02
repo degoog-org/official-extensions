@@ -1,0 +1,15 @@
+.picker {
+  width: min(60rem, calc(100vw - 2rem));
+}
+
+.initial {
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.about {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

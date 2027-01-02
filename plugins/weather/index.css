@@ -1,0 +1,40 @@
+.sky {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1.5rem;
+}
+
+.sky > i,
+.sky strong {
+  font-size: 2rem;
+}
+
+.sky > i,
+.weekday > i,
+.hour > i {
+  color: var(--primary);
+}
+
+h4 {
+  margin-block-start: 1.5rem;
+}
+
+.week {
+  padding: 0;
+}
+
+.weekday {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  text-align: start;
+}
+
+.hour {
+  display: grid;
+  place-items: start center;
+  align-content: start;
+  gap: 0.25rem;
+}

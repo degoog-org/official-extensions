@@ -1,0 +1,102 @@
+@media (max-width: 767px), (pointer: coarse) {
+  #app :is(.results-logo, .tools-toggle, .glance-link, .imdb-title-link, .es-tab, .history-delete-btn, .dyn-btn, .engine-retry-link, .result-actions-toggle, .degoog-img-sidebar-close, .tmdb-season-link, .ac-item-delete),
+  body.settings-page-body .settings-page-back {
+    position: relative;
+  }
+
+  #app :is(.results-logo, .tools-toggle, .glance-link, .imdb-title-link, .es-tab, .history-delete-btn, .dyn-btn, .engine-retry-link, .result-actions-toggle, .degoog-img-sidebar-close, .tmdb-season-link, .ac-item-delete)::after,
+  body.settings-page-body .settings-page-back::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - 36px) / 2));
+  }
+
+  #app #results-tabs .results-tab::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - 36px) / 2));
+  }
+
+  #app .result-actions-item,
+  #app #results-layout .related-search-link {
+    box-sizing: border-box;
+    min-height: 36px;
+  }
+
+  #app #media-preview-panel a.media-preview-link {
+    position: relative;
+    margin-block: -9px;
+    padding-block: 9px;
+  }
+
+  #app #results-main .colors-command .box .colors-hex {
+    min-height: 36px;
+  }
+
+  #app #results-main .math-calc-expr {
+    margin-block: -9px;
+    padding-block: 9px;
+  }
+
+  #app #home-footer a[href] {
+    margin-inline: -6px;
+    padding: 10px 6px;
+  }
+
+  #app #results-main .weather-week-row {
+    align-content: center;
+    min-height: 36px;
+  }
+
+  #app .dyn-root .dyn-row:has(a.dyn-row-title) {
+    position: relative;
+  }
+
+  #app .dyn-root .dyn-row a.dyn-row-title::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
+  }
+
+  #app .dyn-root .dyn-row:first-child a.dyn-row-title::after {
+    top: 0;
+  }
+
+  #app .dyn-root .dyn-row:last-child a.dyn-row-title::after {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 499px) {
+  #app #results-main .colors-boxes.boxes {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  #app #results-main .colors-command .box {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 56px;
+    padding-inline: var(--s2) var(--s3);
+  }
+
+  #app #results-main .colors-command .box .colors-hex {
+    position: static;
+    order: -1;
+    min-width: 90px;
+    min-height: 44px;
+    text-align: start;
+    transform: none;
+  }
+
+  #app #results-main .colors-command .box .colors-lock {
+    position: static;
+    translate: none;
+  }
+}

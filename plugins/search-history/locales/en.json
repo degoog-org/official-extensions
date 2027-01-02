@@ -35,6 +35,8 @@
         "id": "Id of the entry to delete.",
         "return": "Set to bang to be redirected to !history afterwards."
       }
-    }
+    },
+    "empty": "No history yet.",
+    "delete": "Delete"
   }
 }

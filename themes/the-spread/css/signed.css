@@ -1,0 +1,238 @@
+#app .result-actions-item {
+  box-sizing: border-box;
+  min-height: max(36px, 2.25rem);
+}
+
+#app .result-actions-toast {
+  border: 0;
+  border-radius: var(--r-s);
+  padding: 0.45rem 0.7rem;
+  background: var(--pop);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+  font-size: max(14px, 0.875rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[dir="rtl"] #app .result-actions-toast {
+  right: auto;
+  left: 0;
+}
+
+:is(#confirm-modal, #result-prompt, .fourplay-modal-overlay) .ext-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: max(36px, 2.25rem);
+  min-height: max(36px, 2.25rem);
+  margin-block: -0.375rem;
+  margin-inline-end: -0.5rem;
+  font-size: 1.375rem;
+}
+
+:is(#confirm-modal, #result-prompt) .ext-modal-footer {
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+:is(#confirm-modal, #result-prompt) .ext-modal-footer button {
+  min-width: 6rem;
+  min-height: max(36px, 2.5rem);
+}
+
+:is(#confirm-modal, #result-prompt) .ext-modal-footer button.btn--primary {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+#app .fourplay-modal-overlay .ext-modal-body > * ~ * {
+  border-top: 0;
+  padding-top: 0;
+}
+
+#result-prompt .ext-field-input {
+  box-sizing: border-box;
+  min-height: var(--field-h);
+}
+
+:is(#result-prompt, .fourplay-modal-overlay) .ext-modal-body > * ~ * {
+  border-top: 0;
+  padding-top: 0;
+}
+
+#app #main-home .dyn-root .dyn-bar :is(.dyn-btn, .dyn-select) {
+  min-height: max(36px, 2.25rem);
+}
+
+#app #main-home .dyn-root .dyn-bar .dyn-select {
+  box-sizing: border-box;
+  appearance: none;
+  min-height: var(--field-h);
+  padding-inline: var(--s3) var(--s6);
+}
+
+#app #main-home .dyn-root .dyn-page-select {
+  position: relative;
+}
+
+#app #main-home .dyn-root .dyn-page-select::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--s3);
+  top: calc(50% - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--ink-2);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8 9 9 9-9'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+#app #main-home .dyn-root .dyn-bar .dyn-btn:disabled {
+  opacity: 1;
+  background: var(--field-2);
+  color: var(--ink-2);
+}
+
+#app .dyn-root .dyn-pick-toggle input {
+  flex-shrink: 0;
+  width: max(18px, 1.125rem);
+  height: max(18px, 1.125rem);
+  margin: 0;
+}
+
+#app .dyn-root :is(.dyn-page-select-label, .dyn-picker-hint) {
+  font-size: max(12px, 0.75rem);
+}
+
+#app .fourplay-footer {
+  display: block;
+}
+
+#app .fourplay-tile.degoog-panel {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+#app .fourplay-modal-overlay .fourplay-session.degoog-panel {
+  background: var(--field-2);
+}
+
+#app .fourplay-actions {
+  flex-wrap: wrap;
+}
+
+#app .fourplay-btn {
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: max(36px, 2.25rem);
+  padding-inline: var(--s3);
+  background: var(--field);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+#app :is(.fourplay-session, .ext-modal) .fourplay-btn {
+  background: var(--field-2);
+}
+
+#app .fourplay-btn:hover:not(:disabled) {
+  background: var(--field-2);
+}
+
+#app .fourplay-btn--danger,
+#app .fourplay-btn--danger:hover:not(:disabled) {
+  color: var(--danger);
+}
+
+#app :is(.fourplay-btn--firefox, .fourplay-hero .fourplay-btn),
+#app :is(.fourplay-btn--firefox, .fourplay-hero .fourplay-btn):hover:not(:disabled) {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+#app .fourplay-refresh,
+#app .degoog-icon-btn.fourplay-session-clear {
+  flex-shrink: 0;
+  width: max(36px, 2.25rem);
+  height: max(36px, 2.25rem);
+}
+
+#app .fourplay-btn.fourplay-session-clear {
+  width: auto;
+  height: auto;
+}
+
+#app :is(.fourplay-tile-label, .fourplay-tile-sub, .fourplay-footer, .fourplay-session-meta, .fourplay-subtitle),
+#app .fourplay-command .degoog-badge {
+  font-size: max(12px, 0.75rem);
+}
+
+#app .fourplay-session .degoog-badge {
+  background: var(--bg);
+}
+
+#app .fourplay-session-routes .degoog-badge {
+  padding: 0.2rem 0.5rem;
+}
+
+@media (max-width: 599px) {
+  #app .fourplay-header {
+    position: relative;
+  }
+
+  #app .fourplay-heading {
+    padding-inline-end: calc(max(36px, 2.25rem) + var(--s3));
+  }
+
+  #app .fourplay-refresh {
+    position: absolute;
+    top: 0.25rem;
+    inset-inline-end: 0;
+  }
+
+  #app .fourplay-tiles.degoog-grid > .col-12 {
+    grid-column: span 6;
+  }
+
+  #app .fourplay-tiles.degoog-grid {
+    gap: var(--s3);
+  }
+
+  #app .fourplay-tile.degoog-panel {
+    padding: var(--s3) var(--s4);
+  }
+
+  #app .fourplay-session.degoog-panel {
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+    padding: var(--s3) var(--s4);
+  }
+
+  #app .fourplay-session-info {
+    flex: 1 1 calc(100% - 2rem);
+  }
+
+  #app .fourplay-session:has(> .degoog-icon-btn) .fourplay-session-info {
+    flex-basis: calc(100% - 0.5rem - max(36px, 2.25rem) - 2 * var(--s3));
+  }
+
+  #app .fourplay-session-state.degoog-badge {
+    order: 2;
+    margin-inline: calc(0.5rem + var(--s3)) auto;
+  }
+
+  #app .fourplay-session .fourplay-btn {
+    order: 3;
+  }
+}
+
+@media (max-width: 359px) {
+  #app .fourplay-session-state.degoog-badge {
+    order: 4;
+  }
+
+  #app .fourplay-session-state + .fourplay-btn {
+    margin-inline-start: calc(0.5rem + var(--s3));
+  }
+}

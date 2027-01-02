@@ -36,9 +36,20 @@
       "minVotes": {
         "label": "Voti minimi",
         "description": "Nasconde film e serie con meno voti TMDB di questo valore, così i titoli poco noti con lo stesso nome restano fuori. Parole come \"film\" o \"serie\" nella ricerca saltano il controllo. I titoli non ancora usciti vengono sempre mostrati. 0 mostra tutto."
+      },
+      "jellyfinUrl": {
+        "label": "URL di Jellyfin",
+        "placeholder": "https://your-jellyfin-server.com",
+        "description": "Facoltativo. I film e le serie della tua libreria hanno un pulsante che li apre in Jellyfin. Chiunque faccia una ricerca qui può vedere il pulsante e questo indirizzo."
+      },
+      "jellyfinKey": {
+        "label": "Chiave API di Jellyfin",
+        "placeholder": "La tua chiave API di Jellyfin",
+        "description": "Creane una in Jellyfin da Dashboard > API Keys."
       }
     },
     "template": {
+      "matches": "Corrispondenze",
       "director": "Regia",
       "writer": "Sceneggiatura",
       "createdBy": "Ideata da",
@@ -51,7 +62,46 @@
       "episode": "episodio",
       "episodes": "episodi",
       "topBilledCast": "Cast principale",
-      "seriesCast": "Cast della serie"
+      "seriesCast": "Cast della serie",
+      "movie": "Film",
+      "tvSeries": "Serie TV",
+      "tv": "TV",
+      "filmography": "Filmografia",
+      "seasonsHeading": "Stagioni",
+      "seasonNumber": "Stagione",
+      "person": "persona",
+      "people": "persone",
+      "viewEpisodes": "Vedi gli episodi"
+    },
+    "screen": {
+      "story": "Trama",
+      "cast": "Cast",
+      "episodes": "Episodi",
+      "bestEpisodes": "Episodi migliori",
+      "watch": "Dove vederlo",
+      "collection": "Saga",
+      "similar": "Simili",
+      "knownFor": "Lavori più noti",
+      "career": "Carriera",
+      "newest": "Più recenti",
+      "life": "Biografia",
+      "others": "Altre corrispondenze",
+      "originalTitle": "Titolo originale",
+      "comesOut": "Esce il {date}",
+      "nextEpisode": "Prossimo episodio il {date}",
+      "trailer": "Trailer",
+      "openJellyfin": "Apri in Jellyfin",
+      "inJellyfin": "Nel tuo Jellyfin",
+      "yours": "Tuo",
+      "stream": "Streaming",
+      "free": "Gratis",
+      "rent": "Noleggio o acquisto",
+      "justWatch": "Disponibilità in {region}, da JustWatch.",
+      "ratedEpisode": "{season}, episodio {episode}, voto {score}",
+      "episode": "{season}, episodio {episode}",
+      "readMore": "Leggi tutto",
+      "back": "Torna a {name}",
+      "failed": "Non si è caricato. Riprova tra poco."
     }
   }
 }

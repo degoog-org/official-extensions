@@ -2,6 +2,7 @@
   "name": "Dynacat Theme",
   "description": "The Dynacat dashboard palette ported to degoog: violet-tinted neutrals, one purple accent, monospace type and flat 5px corners. Follows the built-in light and dark toggle.",
   "css": "style.css",
+  "toolkit": 1,
   "settingsSchema": [
     {
       "key": "customLogo",

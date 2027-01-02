@@ -1,0 +1,124 @@
+{
+  "title": "Community store",
+  "unreachable": "The list of extensions can't be reached right now. Try again in a minute.",
+  "all": "All",
+  "kindsLabel": "Kind of extension",
+  "kinds": {
+    "plugin": "Plugins",
+    "theme": "Themes",
+    "engine": "Engines",
+    "transport": "Transports",
+    "autocomplete": "Autocomplete",
+    "favicon": "Favicons",
+    "shortcut": "Shortcuts"
+  },
+  "kind": {
+    "plugin": "Plugin",
+    "theme": "Theme",
+    "engine": "Engine",
+    "transport": "Transport",
+    "autocomplete": "Autocomplete",
+    "favicon": "Favicon",
+    "shortcut": "Shortcut"
+  },
+  "types": {
+    "command": "Bang",
+    "slot": "Panel",
+    "search-result-tab": "Results tab",
+    "searchBar": "Search bar",
+    "interceptor": "Interceptor",
+    "web": "Web",
+    "images": "Images",
+    "videos": "Videos",
+    "news": "News",
+    "file": "Files",
+    "maps": "Maps",
+    "code": "Code",
+    "podcasts": "Podcasts"
+  },
+  "sorts": {
+    "newest": "Newest first",
+    "added": "Recently added",
+    "updated": "Recently updated",
+    "name": "By name"
+  },
+  "searchHint": "Search extensions",
+  "searchLabel": "Search the community's extensions",
+  "typeLabel": "Type",
+  "anyType": "Any type",
+  "storeLabel": "Store",
+  "anyStore": "All stores",
+  "sortLabel": "Order",
+  "addedAgo": "Added {when}",
+  "updatedAgo": "Updated {when}",
+  "oneExtension": "{count} extension",
+  "manyExtensions": "{count} extensions",
+  "by": "By {name}",
+  "none": "Nothing here. Try another kind or store.",
+  "noneFor": "Nothing found for \"{words}\".",
+  "more": "Show more",
+  "gone": "This extension isn't in the community list anymore.",
+  "shotOf": "Screenshot of {name}",
+  "shotNumber": "Screenshot {number}",
+  "source": "Source",
+  "facts": {
+    "author": "Author",
+    "version": "Version",
+    "kind": "Kind",
+    "added": "Added",
+    "updated": "Updated",
+    "needs": "Needs",
+    "keys": "Keys",
+    "brings": "Also installs from",
+    "store": "Store",
+    "path": "Folder"
+  },
+  "install": "Install",
+  "installNamed": "Install {name}",
+  "update": "Update",
+  "remove": "Remove",
+  "busy": {
+    "install": "Installing",
+    "update": "Updating",
+    "remove": "Removing"
+  },
+  "ask": {
+    "install": "Add this store and install {name}?",
+    "confirm": "Add and install",
+    "others": "It also brings in:",
+    "remove": "Remove {name}?",
+    "settings": "What you saved in its settings goes too."
+  },
+  "failed": {
+    "install": "{name} couldn't be installed. {reason}",
+    "update": "{name} couldn't be updated. {reason}",
+    "remove": "{name} couldn't be removed. {reason}",
+    "notThere": "{name} isn't in its store anymore.",
+    "signedOut": "You're signed out. Sign in to Settings again, then try once more."
+  },
+  "filters": "Filters",
+  "findStore": "Find a store",
+  "noStore": "No store matches \"{words}\".",
+  "picked": "{count} picked",
+  "clear": "Clear",
+  "newsTitle": "New and updated",
+  "showAll": "Show all",
+  "showAllOf": "Show all {count}",
+  "typeBy": "{type} by {name}",
+  "updateNamed": "Update {name}",
+  "removeNamed": "Remove {name}",
+  "api": {
+    "shelves": {
+      "summary": "Search the community's extensions",
+      "asked": "What to look for, written like after !community, such as \"themes sort:added dark\""
+    },
+    "page": {
+      "summary": "One extension with its README",
+      "id": "The address of the extension, such as \"codeberg.org/owner/store/plugins/name\""
+    },
+    "news": {
+      "summary": "The newest extension of each store"
+    }
+  },
+  "homeTitle": "New and updated extensions"
+}

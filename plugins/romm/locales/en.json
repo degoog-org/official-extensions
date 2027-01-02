@@ -30,6 +30,18 @@
         "description": "A game cover fetched from RomM during a search and kept for 30 minutes.",
         "id": "Id from the cover URL in the search results."
       }
+    },
+    "messages": {
+      "title": "RomM Search",
+      "notConfiguredBefore": "RomM isn't set up yet. Go to",
+      "settingsLink": "Settings -> Plugins",
+      "notConfiguredAfter": "and add your RomM URL with an API token, or a username and password for the older login.",
+      "usage": "Usage:",
+      "noResults": "No results found for \"{term}\"",
+      "failed": "Failed to connect to RomM. Check your URL and credentials.",
+      "results": "RomM: {term}, {count} results",
+      "page": ", page {page} of {pages}",
+      "unknown": "Unknown"
     }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "name": "Second Opinion",
+  "author": "fccview",
+  "description": "EXPERIMENTAL - Shows beside each result which engines found it. The more engines aggregate, the heavier the title, and you can leave an engine out without searching again by filtering from the UI",
+  "css": "style.css",
+  "toolkit": 1,
+  "settingsSchema": [
+    {
+      "key": "accent",
+      "label": "Colour",
+      "type": "select",
+      "options": ["blue", "green", "teal", "cherry", "plum", "graphite"],
+      "default": "blue",
+      "description": "Every colour has a light and a dark version."
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": "8",
+      "description": "0 is square, 24 is the roundest."
+    },
+    {
+      "key": "size",
+      "label": "Text size",
+      "type": "select",
+      "options": ["normal", "small", "large", "huge"],
+      "optionLabels": ["Normal", "Small", "Large", "Extra large"],
+      "default": "normal",
+      "description": "Spacing grows and shrinks with the text."
+    }
+  ],
+  "dataAttrsFromSettings": {
+    "accent": "accent",
+    "size": "size"
+  },
+  "cssVarsFromSettings": {
+    "radius": { "name": "--r", "unit": "px" }
+  },
+  "html": {
+    "layout": "layout.html",
+    "index": "index.html",
+    "search": "search.html"
+  },
+  "templates": {
+    "home-header": "templates/home-header.html",
+    "home-logo": "templates/home-logo.html",
+    "home-search": "templates/home-search.html",
+    "search-header": "templates/search-header.html",
+    "result": "templates/result.html",
+    "image-card": "templates/image-card.html"
+  }
+}

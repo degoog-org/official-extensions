@@ -1,0 +1,19 @@
+[data-ext] .result-item .result-engines > .degoog-badge {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+
+  &:has(+ .degoog-badge)::after {
+    content: ",";
+  }
+
+  + .degoog-badge {
+    margin-inline-start: 0.25rem;
+  }
+}

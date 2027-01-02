@@ -1,0 +1,19 @@
+#app #main-home [data-ext$="dynacat"] {
+  .dynacat-board {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  h2 {
+    font-size: 0.875rem;
+  }
+
+  .degoog-btn {
+    min-height: var(--control);
+    font-weight: 600;
+  }
+
+  .dynacat-select {
+    font-size: 0.8125rem;
+  }
+}

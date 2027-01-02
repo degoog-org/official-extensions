@@ -1,0 +1,41 @@
+:root:root #main-home > [data-ext] {
+  width: min(66rem, 100%);
+  max-width: none;
+}
+
+#main-home > [data-ext] {
+  .degoog-card {
+    --degoog-tint: var(--bg-light);
+    --degoog-behind: var(--bg);
+    border: 0;
+    border-radius: var(--r);
+    background: var(--bg);
+    box-shadow: none;
+  }
+
+  .degoog-card-above {
+    font-size: 0.8125rem;
+  }
+
+  .degoog-panel--slot-title {
+    font-size: 0.9375rem;
+  }
+
+  .degoog-strip > div {
+    --shown: 4;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(
+      (100% - var(--shown) * var(--degoog-gap) - 3rem) / var(--shown)
+    );
+    inline-size: auto;
+    padding-inline: 0;
+
+    @media (max-width: 1079px) {
+      --shown: 3;
+    }
+
+    @media (max-width: 767px) {
+      grid-auto-columns: min(17.5rem, 100%);
+    }
+  }
+}

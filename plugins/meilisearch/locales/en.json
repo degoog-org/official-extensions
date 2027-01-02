@@ -38,6 +38,17 @@
         "placeholder": "thumbnail",
         "description": "Document field for the result thumbnail image (optional)"
       }
+    },
+    "messages": {
+      "notConfiguredBefore": "Meilisearch is not configured. Go to",
+      "settingsLink": "Settings -> Plugins",
+      "notConfiguredAfter": "to set up your Meilisearch URL and indexes.",
+      "usage": "Usage:",
+      "indexes": "Indexes:",
+      "noResults": "No results found for \"{term}\"",
+      "failed": "Failed to connect to Meilisearch. Check your configuration.",
+      "results": "Meilisearch: {term}, {count} results",
+      "page": ", page {page} of {pages}"
     }
   }
 }

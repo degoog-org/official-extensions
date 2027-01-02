@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("fonts/GolosText.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Hebrew Spine";
+  src: url("fonts/NotoSansHebrew.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0591-05F4, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic Spine";
+  src: url("fonts/NotoSansArabic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}

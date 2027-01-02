@@ -1,0 +1,50 @@
+#app .degoog-header-tools {
+  gap: 0;
+
+  > [data-ext] .header-link {
+    display: grid;
+    place-items: center;
+    width: var(--control);
+    height: var(--control);
+    padding: 0;
+    border-radius: var(--r);
+    color: var(--ink-3);
+
+    > i {
+      font-size: 1.25rem;
+    }
+
+    &:hover {
+      background: var(--field);
+      color: var(--ink);
+    }
+
+    &:focus-visible {
+      outline: 0.1875rem solid var(--ink);
+      outline-offset: -0.1875rem;
+    }
+
+    @media (max-width: 767px) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+}
+
+#app .header-right > .degoog-header-tools {
+  margin-inline-end: -0.75rem;
+}
+
+#app #results-header > .degoog-header-tools {
+  margin-inline-end: -0.5rem;
+
+  @media (max-width: 767px) {
+    margin-inline-end: -0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  #app #results-header > .degoog-header-tools ~ .settings-gear {
+    position: static;
+  }
+}

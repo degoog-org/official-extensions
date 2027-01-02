@@ -1,0 +1,244 @@
+#results-page {
+  display: grid;
+  grid-template-columns: var(--col-w) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  min-height: 100dvh;
+}
+
+#results-page > .spine {
+  grid-column: 1;
+  position: sticky;
+  top: var(--inset);
+  height: calc(100dvh - 2 * var(--inset));
+  margin-block: var(--inset);
+  margin-inline: var(--inset) 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--r);
+  z-index: 20;
+}
+
+.spine .spine-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4);
+  position: relative;
+  z-index: 2;
+}
+
+.spine #results-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  position: static;
+}
+
+.spine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.spine .results-logo {
+  margin: 0;
+  padding: 0;
+  align-self: center;
+  color: var(--col-ink);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.spine .results-logo :is(span, .logo-letter) {
+  font-family: var(--font);
+}
+
+.spine-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+html .spine :is(.spine-tools, .spine-tools .apps-pocket-wrapper) > :is(a, button) {
+  color: var(--col-soft);
+}
+
+html .spine :is(.spine-tools, .spine-tools .apps-pocket-wrapper) > :is(a, button):hover {
+  background: var(--col-field);
+  color: var(--col-ink);
+}
+
+.spine #results-search-bar {
+  flex: none;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: var(--col-field);
+  border-radius: var(--field-r);
+}
+
+.spine #results-search-bar:focus-within {
+  box-shadow: 0 0 0 2px var(--col-ink);
+}
+
+.spine #results-search-input {
+  flex: none;
+  width: 100%;
+  height: calc(2.1875rem + var(--space-3) + var(--space-1));
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  font-size: var(--spine-fit, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--col-ink);
+  outline: none;
+  animation: none;
+}
+
+.spine-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.spine .spine-bar-row .search-bar-actions {
+  margin: 0;
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+html .spine .spine-bar-row .degoog-icon-btn {
+  margin: 0;
+}
+
+.spine .spine-bar-row #results-search-clear-btn {
+  width: var(--pill);
+  height: var(--pill);
+  color: var(--col-ink);
+  border-radius: var(--chip-r);
+}
+
+.spine .spine-bar-row #results-search-btn {
+  width: var(--pill);
+  height: var(--pill);
+}
+
+.spine-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  padding: var(--space-1) var(--space-4) var(--space-6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--col-field) transparent;
+}
+
+.ac-dropdown {
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  padding: 0.35rem;
+  background: var(--bg);
+  color: var(--text-primary);
+  border-radius: var(--field-r);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+:is(#results-search-bar, #search-bar-home).ac-open {
+  border-radius: var(--field-r);
+}
+
+.ac-dropdown .ac-item {
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--chip-r);
+  font-size: 1rem;
+  text-align: start;
+}
+
+.ac-dropdown .ac-item:is(:hover, .ac-active) {
+  background: var(--bg-hover);
+}
+
+.spine .spine-more {
+  display: none;
+}
+
+.spine .spine-tools {
+  margin-inline-end: calc((1rem - var(--pill)) / 2);
+}
+
+.spine #results-search-btn > * {
+  transform: translateY(1px);
+}
+
+.spine #results-header:has(.results-search-bar) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.spine .nojs-results-form {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+:root:root .spine :is(.spine-tools, .apps-pocket-wrapper) > :is(a, button):focus-visible {
+  outline: 2px solid var(--col-ink);
+  outline-offset: 2px;
+}
+
+.spine #results-search-input[data-cut]:not(:focus) {
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--space-3) - 24px), transparent calc(100% - var(--space-3)));
+}
+
+.spine #results-search-input[data-cut]:dir(rtl):not(:focus) {
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--space-3) - 24px), transparent calc(100% - var(--space-3)));
+}
+
+:is(.spine .spine-bar-row, #search-bar-home) button {
+  font-size: 0.8125rem;
+}
+
+:is(.spine .spine-bar-row, #search-bar-home, .spine .spine-tools, #home-settings-icons) button svg,
+:is(.spine .spine-tools, #home-settings-icons) a svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 768px) and (min-height: 500px), (min-width: 768px) and (pointer: fine) {
+  .spine #results-search-bar .degoog-ac-source {
+    display: none;
+  }
+
+  .spine #results-search-bar .degoog-ac-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

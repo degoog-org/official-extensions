@@ -1,0 +1,71 @@
+#app :is(.results-logo, .glance-link, .result-title, .related-search-link, .sidebar-accordion-toggle, .engine-stat-reason, .wiki-footer-link, .glance-ai-retry, .results-tab, .tmdb-tab-btn):focus-visible,
+#app .spell-check-notice a:focus-visible,
+#app #results-meta a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+#app .settings-gear:focus-visible {
+  outline-offset: -3px;
+}
+
+#app #results-tabs .tools-toggle:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+}
+
+#app #results-tabs .results-tab:focus-visible,
+#app #results-main .tmdb-tab-btn:focus-visible,
+#app #results-layout :is(.glance-link, .result-title, .related-search-link, .sidebar-accordion-toggle, .engine-stat-reason):focus-visible {
+  border-radius: var(--r-s);
+}
+
+#app #results-page #results-tabs {
+  margin-bottom: -8px;
+  padding-bottom: 8px;
+}
+
+#app #results-page #results-tabs .tools-wrap {
+  margin-bottom: 0;
+}
+
+#app #results-page #results-main .tmdb-tab-bar {
+  margin: -8px -8px calc(var(--s3) - 8px);
+  padding: 8px;
+}
+
+#app #results-page #results-main .imdb-cast-scroll {
+  margin: -8px;
+  padding: 8px;
+}
+
+#app #results-page #sidebar-col :is(.sidebar-panel, .results-slot-panel) {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+#app #results-page #results-layout > #sidebar-col {
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  #app #results-page #results-layout > #sidebar-col.is-sticky {
+    margin: -8px;
+    padding: 8px;
+  }
+}
+
+#app #results-main .tmdb-accordion-summary {
+  position: relative;
+  z-index: 1;
+  margin-inline: calc(-1 * var(--s2));
+  padding-inline: var(--s2);
+}
+
+#app #results-main .tmdb-accordion-summary:focus-visible {
+  border-radius: var(--r-s);
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+}
